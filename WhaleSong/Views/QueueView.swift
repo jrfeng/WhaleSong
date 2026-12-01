@@ -70,7 +70,7 @@ private struct QueueRowView: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            ArtworkImage(data: track.artworkData, size: 28)
+            ArtworkImage(data: track.artworkData, size: 28, title: track.artworkSeed)
                 .overlay(alignment: .bottomTrailing) {
                     if player.queueIndex == index {
                         Image(systemName: "speaker.wave.2.fill")

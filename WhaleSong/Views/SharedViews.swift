@@ -48,6 +48,8 @@ struct ArtworkImage: View {
     var data: Data?
     var size: CGFloat
     var symbol: String = "music.note"
+    /// 无封面时用它的首字母做占位图，并据此生成稳定的随机背景色
+    var title: String = ""
 
     var body: some View {
         Group {
@@ -57,15 +59,49 @@ struct ArtworkImage: View {
                     .interpolation(.medium)
                     .aspectRatio(contentMode: .fill)
             } else {
-                Image(systemName: symbol)
-                    .font(.system(size: size * 0.42))
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(.quaternary)
+                placeholder
             }
         }
         .frame(width: size, height: size)
         .clipShape(.rect(cornerRadius: size * 0.12))
+    }
+
+    private var placeholder: some View {
+        ZStack {
+            LinearGradient(
+                colors: placeholderColors,
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            if let initial = placeholderInitial {
+                Text(initial)
+                    .font(.system(size: size * 0.42, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.95))
+            } else {
+                Image(systemName: symbol)
+                    .font(.system(size: size * 0.42))
+                    .foregroundStyle(.white.opacity(0.85))
+            }
+        }
+    }
+
+    private var placeholderInitial: String? {
+        let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let first = trimmed.first else { return nil }
+        return String(first).uppercased()
+    }
+
+    /// 由标题/专辑名散列出的稳定色相，避免每次渲染都换颜色
+    private var placeholderColors: [Color] {
+        var hash: UInt64 = 5381
+        for scalar in title.unicodeScalars {
+            hash = (hash &* 33) &+ UInt64(scalar.value)
+        }
+        let hue = Double(hash % 360) / 360
+        return [
+            Color(hue: hue, saturation: 0.52, brightness: 0.84),
+            Color(hue: (hue + 0.08).truncatingRemainder(dividingBy: 1), saturation: 0.64, brightness: 0.58)
+        ]
     }
 }
 
@@ -157,8 +193,8 @@ struct GlassPanelSurface: ViewModifier {
 
 #Preview("封面占位") {
     HStack(spacing: 16) {
-        ArtworkImage(data: nil, size: 96)
-        ArtworkImage(data: nil, size: 48, symbol: "music.mic")
+        ArtworkImage(data: nil, size: 96, title: "Whale Song")
+        ArtworkImage(data: nil, size: 48, symbol: "music.mic", title: "Aurora")
     }
     .padding()
 }

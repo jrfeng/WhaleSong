@@ -48,7 +48,7 @@ struct PlayerBarView: View {
             Button {
                 showNowPlaying = true
             } label: {
-                ArtworkImage(data: player.currentTrack?.artworkData, size: 40)
+                ArtworkImage(data: player.currentTrack?.artworkData, size: 40, title: player.currentTrack?.artworkSeed ?? "")
             }
             .buttonStyle(.plain)
             .disabled(player.currentTrack == nil)

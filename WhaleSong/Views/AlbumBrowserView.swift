@@ -36,7 +36,7 @@ struct AlbumBrowserView: View {
                         onOpenAlbum(album.name)
                     } label: {
                         VStack(alignment: .leading, spacing: 6) {
-                            ArtworkImage(data: album.artworkData, size: 150)
+                            ArtworkImage(data: album.artworkData, size: 150, title: album.name)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             Text(album.name)
                                 .font(.subheadline.weight(.medium))
