@@ -5,7 +5,6 @@ import SwiftData
 /// 导入时按「文件路径 → 文件名 → 标题/艺术家/专辑」的顺序在资料库里匹配曲目。
 enum PlaylistTransfer {
     static let formatIdentifier = "WhaleSongPlaylist"
-    static let legacyFormatIdentifiers: Set<String> = ["NutMusicPlaylist"]
     static let currentVersion = 1
 
     struct Archive: Codable {
@@ -71,7 +70,7 @@ enum PlaylistTransfer {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         let archive = try decoder.decode(Archive.self, from: data)
-        guard archive.format == formatIdentifier || legacyFormatIdentifiers.contains(archive.format) else {
+        guard archive.format == formatIdentifier else {
             throw TransferError.invalidFormat
         }
 
