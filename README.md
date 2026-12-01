@@ -1,3 +1,5 @@
+# Whale Song · 鲸歌
+
 <p align="center">
   <a href="https://github.com/jrfeng/WhaleSong/releases/latest"><img src="https://img.shields.io/github/v/release/jrfeng/WhaleSong?label=%E4%B8%8B%E8%BD%BD&style=for-the-badge" alt="下载最新版"></a>
   &nbsp;
@@ -6,8 +8,6 @@
   <img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=for-the-badge" alt="GPL-3.0 License">
 </p>
 
-# Whale Song · 鲸歌
-
 <p align="right"><b>简体中文</b> · <a href="README.en.md">English</a></p>
 
 一个 macOS 本地音乐播放器。导入你的音乐文件夹，它负责整理、播放，并接管系统媒体键与「正在播放」。所有数据都在本机，不联网、不上传。
@@ -15,6 +15,14 @@
 <p align="center">
   <img src="assets/screenshots/main-window.jpg" width="880" alt="Whale Song 主窗口">
 </p>
+
+## 播放器截图
+
+播放界面支持 7 种频谱样式，可在播放界面右键或「设置」里切换。
+
+|播放器截图|频谱样式设置|
+|---|---|
+|![播放器截图](assets/screenshots/spectrum-mirrored.jpg)|![频谱样式设置](assets/screenshots/settings-spectrum.jpg)|
 
 ## 下载安装
 
@@ -67,14 +75,6 @@ xattr -dr com.apple.quarantine /Applications/WhaleSong.app
 - 原生 SwiftUI；macOS 26 及以上用系统液态玻璃，旧系统回退到系统材质；跟随浅色 / 深色
 - 中文 / 英文界面，可在「设置 → 通用 → 语言」切换（重启生效）
 - 没有封面的曲目可选「首字符 + 渐变背景」占位，或切换回默认音符图标（设置 → 播放 → 封面占位）
-
-## 播放器截图
-
-播放界面支持 7 种频谱样式，可在播放界面右键或「设置」里切换。
-
-|播放器截图|频谱样式设置|
-|---|---|
-|![播放器截图](assets/screenshots/spectrum-mirrored.jpg)|![频谱样式设置](assets/screenshots/settings-spectrum.jpg)|
 
 ## 从源码构建
 

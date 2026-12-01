@@ -1,3 +1,5 @@
+# Whale Song
+
 <p align="center">
   <a href="https://github.com/jrfeng/WhaleSong/releases/latest"><img src="https://img.shields.io/github/v/release/jrfeng/WhaleSong?label=Download&style=for-the-badge" alt="Download the latest release"></a>
   &nbsp;
@@ -6,8 +8,6 @@
   <img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=for-the-badge" alt="GPL-3.0 License">
 </p>
 
-# Whale Song
-
 <p align="right"><a href="README.md">简体中文</a> · <b>English</b></p>
 
 A local music player for macOS. Point it at your music folders and it takes care of organizing, playback, and the system media keys and Now Playing panel. Everything stays on your Mac — no network, no account, no telemetry.
@@ -15,6 +15,14 @@ A local music player for macOS. Point it at your music folders and it takes care
 <p align="center">
   <img src="assets/screenshots/main-window-en.jpg" width="880" alt="Whale Song main window">
 </p>
+
+## Player Screenshots
+
+Seven spectrum styles. Switch them by right-clicking in the player or in Settings.
+
+|Player Screenshot|Spectrum Style Setting|
+|---|---|
+|![Player Screenshot](assets/screenshots/spectrum-mirrored-en.jpg)|![Spectrum Style Setting](assets/screenshots/settings-spectrum-en.jpg)|
 
 ## Download
 
@@ -67,14 +75,6 @@ Requires macOS 14 or later.
 - Native SwiftUI; system liquid glass on macOS 26+, falling back to system materials on older systems; follows light and dark appearance
 - Chinese and English interface, switchable in *Settings → General → Language* (takes effect after relaunch)
 - Tracks without artwork can use an initial + gradient placeholder, or the default note icon (*Settings → Playback → Artwork Placeholder*)
-
-## Player Screenshots
-
-Seven spectrum styles. Switch them by right-clicking in the player or in Settings.
-
-|Player Screenshot|Spectrum Style Setting|
-|---|---|
-|![Player Screenshot](assets/screenshots/spectrum-mirrored-en.jpg)|![Spectrum Style Setting](assets/screenshots/settings-spectrum-en.jpg)|
 
 ## Build from source
 
