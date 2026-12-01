@@ -72,9 +72,9 @@ xattr -dr com.apple.quarantine /Applications/WhaleSong.app
 
 播放界面支持 7 种频谱样式，可在播放界面右键或「设置」里切换。
 
-｜播放器截图｜频谱样式设置｜
-｜---｜---｜
-｜![镜像](assets/screenshots/spectrum-mirrored.jpg)｜![频谱样式设置](assets/screenshots/settings-spectrum.jpg)｜
+|播放器截图|频谱样式设置|
+|---|---|
+|![播放器截图](assets/screenshots/spectrum-mirrored.jpg)|![频谱样式设置](assets/screenshots/settings-spectrum.jpg)|
 
 ## 从源码构建
 
