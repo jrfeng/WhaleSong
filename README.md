@@ -1,14 +1,14 @@
 # Whale Song · 鲸歌
 
-<p align="center">
+[English](README.en.md)|简体中文
+
+<p align="left">
   <a href="https://github.com/jrfeng/WhaleSong/releases/latest"><img src="https://img.shields.io/github/v/release/jrfeng/WhaleSong?label=%E4%B8%8B%E8%BD%BD&style=for-the-badge" alt="下载最新版"></a>
   &nbsp;
   <img src="https://img.shields.io/badge/macOS-14%2B-000000?style=for-the-badge" alt="macOS 14+">
   &nbsp;
   <img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=for-the-badge" alt="GPL-3.0 License">
 </p>
-
-<p align="right"><b>简体中文</b> · <a href="README.en.md">English</a></p>
 
 一个 macOS 本地音乐播放器。导入你的音乐文件夹，它负责整理、播放，并接管系统媒体键与「正在播放」。所有数据都在本机，不联网、不上传。
 
@@ -20,9 +20,11 @@
 
 播放界面支持 7 种频谱样式，可在播放界面右键或「设置」里切换。
 
-|播放器截图|频谱样式设置|
-|---|---|
-|![播放器截图](assets/screenshots/spectrum-mirrored.jpg)|![频谱样式设置](assets/screenshots/settings-spectrum.jpg)|
+![播放器截图](assets/screenshots/spectrum-mirrored.jpg)
+
+**频谱样式设置:**
+
+![频谱样式设置](assets/screenshots/settings-spectrum.jpg)|
 
 ## 下载安装
 
