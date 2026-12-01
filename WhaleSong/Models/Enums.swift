@@ -137,3 +137,21 @@ enum SidebarSelection: Hashable, Identifiable {
         }
     }
 }
+
+/// 没有内嵌封面时的占位图样式
+enum ArtworkPlaceholderStyle: String, CaseIterable, Identifiable {
+    case initial
+    case symbol
+
+    static let defaultsKey = "player.artworkPlaceholder"
+    static let defaultStyle: ArtworkPlaceholderStyle = .initial
+
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .initial: String(localized: "首字符 + 渐变背景")
+        case .symbol: String(localized: "默认图片")
+        }
+    }
+}

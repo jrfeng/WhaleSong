@@ -66,6 +66,7 @@ xattr -dr com.apple.quarantine /Applications/WhaleSong.app
 
 - 原生 SwiftUI；macOS 26 及以上用系统液态玻璃，旧系统回退到系统材质；跟随浅色 / 深色
 - 中文 / 英文界面，可在「设置 → 通用 → 语言」切换（重启生效）
+- 没有封面的曲目可选「首字符 + 渐变背景」占位，或切换回默认音符图标（设置 → 播放 → 封面占位）
 
 ## 播放器截图
 

@@ -10,6 +10,7 @@ struct SettingsView: View {
     @Environment(PlayerController.self) private var player
     @Environment(LibraryImporter.self) private var importer
     @AppStorage(SpectrumStyle.defaultsKey) private var spectrumStyle = SpectrumStyle.defaultStyle.rawValue
+    @AppStorage(ArtworkPlaceholderStyle.defaultsKey) private var artworkPlaceholder = ArtworkPlaceholderStyle.defaultStyle.rawValue
     @AppStorage(AppLanguage.defaultsKey) private var languageRaw = AppLanguage.system.rawValue
     @State private var showRestartAlert = false
 
@@ -92,6 +93,27 @@ struct SettingsView: View {
                 Text("播放界面")
             } footer: {
                 Text("也可以在播放界面右键快速切换频谱样式。")
+            }
+
+            Section {
+                Picker("无封面时", selection: Binding(
+                    get: { ArtworkPlaceholderStyle(rawValue: artworkPlaceholder) ?? ArtworkPlaceholderStyle.defaultStyle },
+                    set: { artworkPlaceholder = $0.rawValue }
+                )) {
+                    ForEach(ArtworkPlaceholderStyle.allCases) { style in
+                        Text(style.label).tag(style)
+                    }
+                }
+                LabeledContent("预览") {
+                    HStack(spacing: 8) {
+                        ArtworkImage(data: nil, size: 36, title: "Aurora")
+                        ArtworkImage(data: nil, size: 36, title: "Whale Song")
+                    }
+                }
+            } header: {
+                Text("封面占位")
+            } footer: {
+                Text("没有内嵌封面的曲目会使用所选占位图；首字符模式取歌曲名的第一个字。")
             }
 
             Section {

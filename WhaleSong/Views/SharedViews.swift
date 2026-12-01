@@ -51,6 +51,9 @@ struct ArtworkImage: View {
     /// 无封面时用它的首字母做占位图，并据此生成稳定的随机背景色
     var title: String = ""
 
+    @AppStorage(ArtworkPlaceholderStyle.defaultsKey) private var placeholderStyleRaw =
+        ArtworkPlaceholderStyle.defaultStyle.rawValue
+
     var body: some View {
         Group {
             if let data, let image = NSImage(data: data) {
@@ -58,15 +61,29 @@ struct ArtworkImage: View {
                     .resizable()
                     .interpolation(.medium)
                     .aspectRatio(contentMode: .fill)
+            } else if placeholderStyle == .initial {
+                initialPlaceholder
             } else {
-                placeholder
+                symbolPlaceholder
             }
         }
         .frame(width: size, height: size)
         .clipShape(.rect(cornerRadius: size * 0.12))
     }
 
-    private var placeholder: some View {
+    private var placeholderStyle: ArtworkPlaceholderStyle {
+        ArtworkPlaceholderStyle(rawValue: placeholderStyleRaw) ?? ArtworkPlaceholderStyle.defaultStyle
+    }
+
+    private var symbolPlaceholder: some View {
+        Image(systemName: symbol)
+            .font(.system(size: size * 0.42))
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(.quaternary)
+    }
+
+    private var initialPlaceholder: some View {
         ZStack {
             LinearGradient(
                 colors: placeholderColors,

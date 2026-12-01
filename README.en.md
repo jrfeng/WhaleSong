@@ -66,6 +66,7 @@ Requires macOS 14 or later.
 
 - Native SwiftUI; system liquid glass on macOS 26+, falling back to system materials on older systems; follows light and dark appearance
 - Chinese and English interface, switchable in *Settings → General → Language* (takes effect after relaunch)
+- Tracks without artwork can use an initial + gradient placeholder, or the default note icon (*Settings → Playback → Artwork Placeholder*)
 
 ## Player Screenshots
 
