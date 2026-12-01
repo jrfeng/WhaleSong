@@ -17,6 +17,7 @@ struct NowPlayingInfo: Equatable {
     var queueIndex: Int
     var queueCount: Int
     var isFavorite: Bool
+    var revision: Int
 
     init(
         track: Track,
@@ -24,7 +25,8 @@ struct NowPlayingInfo: Equatable {
         elapsed: Double,
         duration: Double,
         queueIndex: Int,
-        queueCount: Int
+        queueCount: Int,
+        revision: Int = 0
     ) {
         contentIdentifier = track.uid.uuidString
         title = track.displayTitle
@@ -38,6 +40,7 @@ struct NowPlayingInfo: Equatable {
         self.queueIndex = max(queueIndex, 0)
         self.queueCount = max(queueCount, 1)
         isFavorite = track.isFavorite
+        self.revision = revision
     }
 
     /// MPNowPlayingInfoCenter 需要的字典（封面另以 MPMediaItemArtwork 传入）
@@ -68,6 +71,7 @@ final class NowPlayingController {
     private let player: PlayerController
     private let context: ModelContext
     private let defaults: UserDefaults
+    private let publishDelay: Duration
     private let center = MPNowPlayingInfoCenter.default()
     private let commands = MPRemoteCommandCenter.shared()
 
@@ -81,11 +85,20 @@ final class NowPlayingController {
     private var artworkTrackID: UUID?
     private var artwork: MPMediaItemArtwork?
     private var isInstalled = false
+    private var publishTask: Task<Void, Never>?
+    private var commandsEnabled: Bool?
+    private var lastFavorite: Bool?
 
-    init(player: PlayerController, context: ModelContext, defaults: UserDefaults = .standard) {
+    init(
+        player: PlayerController,
+        context: ModelContext,
+        defaults: UserDefaults = .standard,
+        publishDelay: Duration = .milliseconds(150)
+    ) {
         self.player = player
         self.context = context
         self.defaults = defaults
+        self.publishDelay = publishDelay
         isEnabled = defaults.object(forKey: Self.enabledKey) as? Bool ?? true
         install()
     }
@@ -96,6 +109,7 @@ final class NowPlayingController {
         isEnabled = value
         defaults.set(value, forKey: Self.enabledKey)
         if value {
+            commandsEnabled = true
             setCommandsEnabled(true)
             lastInfo = nil
             update(
@@ -105,8 +119,12 @@ final class NowPlayingController {
                 duration: player.duration
             )
         } else {
+            publishTask?.cancel()
+            publishTask = nil
             center.nowPlayingInfo = nil
             center.playbackState = .stopped
+            commandsEnabled = false
+            lastFavorite = nil
             setCommandsEnabled(false)
             lastInfo = nil
             publishedTitle = nil
@@ -250,10 +268,16 @@ final class NowPlayingController {
 
     private func update(track: Track?, isPlaying: Bool, elapsed: Double, duration: Double) {
         guard isEnabled, let track else {
+            publishTask?.cancel()
+            publishTask = nil
             center.nowPlayingInfo = nil
             center.playbackState = .stopped
-            setCommandsEnabled(false)
+            if commandsEnabled != false {
+                commandsEnabled = false
+                setCommandsEnabled(false)
+            }
             lastInfo = nil
+            lastFavorite = nil
             publishedTitle = nil
             return
         }
@@ -264,7 +288,8 @@ final class NowPlayingController {
             elapsed: elapsed,
             duration: duration,
             queueIndex: player.queueIndex,
-            queueCount: player.queue.count
+            queueCount: player.queue.count,
+            revision: player.playbackRevision
         )
 
         let needsPublish: Bool
@@ -273,7 +298,7 @@ final class NowPlayingController {
                 || lastInfo.isPlaying != info.isPlaying
                 || lastInfo.queueIndex != info.queueIndex
                 || lastInfo.isFavorite != info.isFavorite
-                || abs(lastInfo.elapsed - info.elapsed) >= 1.0
+                || lastInfo.revision != info.revision
                 || abs(lastInfo.duration - info.duration) > 0.5
         } else {
             needsPublish = true
@@ -282,15 +307,44 @@ final class NowPlayingController {
 
         lastInfo = info
         publishedTitle = info.title
+        schedulePublish(info, track: track)
+    }
 
+    /// MediaRemote 的写入是同步 XPC，放在主线程上紧挨着媒体键回调执行容易重入卡住；
+    /// 这里合并成一次，并延迟到命令事务结束之后再写。
+    private func schedulePublish(_ info: NowPlayingInfo, track: Track) {
+        let artwork = artwork(for: track)
+        publishTask?.cancel()
+        guard publishDelay > .zero else {
+            apply(info, artwork: artwork)
+            return
+        }
+        publishTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: publishDelay)
+            guard !Task.isCancelled, let self else { return }
+            self.apply(info, artwork: artwork)
+        }
+    }
+
+    private func apply(_ info: NowPlayingInfo, artwork: MPMediaItemArtwork?) {
         var dictionary = info.metadata
-        dictionary[MPMediaItemPropertyArtwork] = artwork(for: track)
+        dictionary[MPMediaItemPropertyArtwork] = artwork
         center.nowPlayingInfo = dictionary
-        center.playbackState = isPlaying ? .playing : .paused
-        commands.likeCommand.isActive = track.isFavorite
-        commands.dislikeCommand.isActive = !track.isFavorite
-        setCommandsEnabled(true)
+        center.playbackState = info.isPlaying ? .playing : .paused
         lastPublishedAt = .now
+        syncCommandState(favorite: info.isFavorite)
+    }
+
+    private func syncCommandState(favorite: Bool) {
+        if lastFavorite != favorite {
+            lastFavorite = favorite
+            commands.likeCommand.isActive = favorite
+            commands.dislikeCommand.isActive = !favorite
+        }
+        if commandsEnabled != true {
+            commandsEnabled = true
+            setCommandsEnabled(true)
+        }
     }
 
     private func artwork(for track: Track) -> MPMediaItemArtwork? {

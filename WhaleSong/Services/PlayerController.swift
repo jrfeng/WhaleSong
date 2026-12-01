@@ -34,6 +34,8 @@ final class PlayerController {
 
     /// 播放状态回调：供系统「正在播放」媒体中心（MPNowPlayingInfoCenter）同步
     var playbackObserver: ((_ track: Track?, _ isPlaying: Bool, _ elapsed: Double, _ duration: Double) -> Void)?
+    /// 切歌 / seek 时自增，供「正在播放」判断是否需要重新发布
+    private(set) var playbackRevision = 0
 
     private func notifyPlaybackObserver() {
         playbackObserver?(currentTrack, isPlaying, currentTime, duration)
@@ -147,6 +149,7 @@ final class PlayerController {
             Task { @MainActor in
                 self?.isSeeking = false
                 self?.currentTime = seconds
+                self?.playbackRevision &+= 1
                 self?.notifyPlaybackObserver()
             }
         }
@@ -359,6 +362,7 @@ final class PlayerController {
         currentTrack = track
         currentTime = 0
         duration = track.duration
+        playbackRevision &+= 1
 
         prepare(track: track, url: track.fileURL)
     }

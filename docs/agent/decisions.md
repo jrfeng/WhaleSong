@@ -66,6 +66,12 @@
 - 用 `environment(\.playbackOverlayVisible, showNowPlaying)` 把状态传下去，`TrackListView` / `AlbumBrowserView` / `ArtistBrowserView` 在覆盖层打开时提供空标题和空副标题。
 - 直接命令式地改 `window.title` / `window.subtitle` 无效：SwiftUI 会立刻从 navigationTitle 写回，已实测。
 
+### 17. 「正在播放」信息发布要节流
+- `PlayerController` 播放时每 0.25s 回调一次观察者；`NowPlayingController` 原先只要 elapsed 差 ≥1s 就重发 `MPNowPlayingInfoCenter`，实测约 **80 次/分钟**。
+- 这些写入是同步的 MediaRemote XPC，且经常紧挨着媒体键/控制中心的命令回调执行。曾出现主线程卡死、音频继续播放的事故：日志里最后一次发布在 17:18:58，之后 36 秒主线程没有任何日志，直到强制退出。
+- 现在只在**切歌 / seek**（`playbackRevision`）、播放状态、队列、收藏、时长变化时发布；发布合并成一次并延迟 150ms，避开命令事务。命令启用状态、收藏高亮也只在变化时同步。
+- 单元测试可注入 `publishDelay: .zero` 保持同步断言。
+
 ### 14. 侧栏图标用 inline text image
 - 侧栏行的图标不要用 `Label` / `Image(systemName:)`：Mission Control 缩放窗口时，**非选中行的图片图层会被快照丢掉**（文字还在），表现为图标闪烁；选中行因为是强调色渲染反而幸存。
 - 现在的做法：把 SF Symbol 先栅格化成模板 `NSImage`（`SymbolImage.raster`），再用 `Text(Image(...)) + Text("  ") + Text(title)` 放进文字流，图标跟着文字渲染器一起被快照。

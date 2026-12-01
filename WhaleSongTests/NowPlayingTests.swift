@@ -151,7 +151,7 @@ final class NowPlayingTests: XCTestCase {
         context.insert(track)
 
         let player = PlayerController(context: context, defaults: defaults)
-        let controller = NowPlayingController(player: player, context: context, defaults: defaults)
+        let controller = NowPlayingController(player: player, context: context, defaults: defaults, publishDelay: .zero)
         let center = MPNowPlayingInfoCenter.default()
 
         player.play(list: [track], startAt: 0)
