@@ -3,7 +3,7 @@
 [English](README.en.md) | 简体中文
 
 ![version](https://img.shields.io/badge/version-0.3.2-blue)
-![platform](https://img.shields.io/badge/macOS-14%2B-000000-blue)
+![required](https://img.shields.io/badge/required-macOS14+-blue)
 ![license](https://img.shields.io/badge/license-GPL--3.0-blue)
 
 一个 macOS 本地音乐播放器。导入你的音乐文件夹，它负责整理、播放，并接管系统媒体键与「正在播放」。所有数据都在本机，不联网、不上传。
