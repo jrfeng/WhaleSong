@@ -23,7 +23,7 @@
 **频谱样式设置:**
 
 <p align="center">
-  <img src="assets/screenshots/settings-spectrum.jpg" width="880" alt="Whale Song 主窗口">
+  <img src="assets/screenshots/settings-spectrum.jpg" width="500" alt="Whale Song 主窗口">
 </p>
 
 ## 下载安装
