@@ -20,7 +20,7 @@
 
 从 **[Releases](https://github.com/jrfeng/WhaleSong/releases/latest)** 下载最新的 `WhaleSong-x.y.zip`，解压后把 `WhaleSong.app` 拖进「应用程序」。
 
-App 是本地 ad-hoc 签名、未做公证，首次打开可能被 Gatekeeper 拦下——在访达里**右键 App →「打开」**即可，或者执行：
+App 是本地 ad-hoc 签名、未做公证，首次打开可能被 Gatekeeper 拦下——在访达里 **右键 App →「打开」** 即可，或者执行：
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/WhaleSong.app
