@@ -17,9 +17,26 @@ struct NowPlayingView: View {
     @State private var controlsVisible = true
     @State private var controlsHideTask: Task<Void, Never>?
     @AppStorage(SpectrumStyle.defaultsKey) private var spectrumStyleRaw = SpectrumStyle.defaultStyle.rawValue
+    @AppStorage(ArtworkPlaceholderStyle.defaultsKey) private var placeholderStyleRaw =
+        ArtworkPlaceholderStyle.defaultStyle.rawValue
 
     private var accentColor: Color {
         auroraPalette.first ?? .accentColor
+    }
+
+    /// 有封面时取封面主色；没有封面且用首字符占位时，用同一套占位色做极光
+    private func updateAuroraPalette() {
+        guard let track = player.currentTrack else {
+            auroraPalette = ArtworkPalette.fallback
+            return
+        }
+        if let data = track.artworkData, !data.isEmpty {
+            auroraPalette = ArtworkPalette.palette(for: data)
+        } else if ArtworkPlaceholderStyle(rawValue: placeholderStyleRaw) == .initial {
+            auroraPalette = ArtworkPlaceholder.colors(for: track.artworkPlaceholderSeed)
+        } else {
+            auroraPalette = ArtworkPalette.fallback
+        }
     }
 
     private var currentStyle: SpectrumStyle {
@@ -95,10 +112,13 @@ struct NowPlayingView: View {
                 .allowsHitTesting(closeVisible)
         }
         .onChange(of: player.currentTrack?.uid) { _, _ in
-            auroraPalette = ArtworkPalette.palette(for: player.currentTrack?.artworkData)
+            updateAuroraPalette()
+        }
+        .onChange(of: placeholderStyleRaw) { _, _ in
+            updateAuroraPalette()
         }
         .onAppear {
-            auroraPalette = ArtworkPalette.palette(for: player.currentTrack?.artworkData)
+            updateAuroraPalette()
             breathingIntensity = player.isPlaying ? 1 : 0
 
             let mainWindow = NSApp.windows.first { $0.identifier?.rawValue.hasPrefix("main") == true }

@@ -77,3 +77,31 @@ enum ArtworkPalette {
         return colors
     }
 }
+
+/// 「首字符 + 渐变背景」占位图的颜色与文字，供封面视图和播放界面共用
+enum ArtworkPlaceholder {
+    /// 由标题/专辑名散列出的稳定配色（3 个颜色，与播放界面的极光取色一致）
+    static func colors(for seed: String) -> [Color] {
+        let hue = hue(for: seed)
+        return [
+            Color(hue: hue, saturation: 0.52, brightness: 0.84),
+            Color(hue: (hue + 0.08).truncatingRemainder(dividingBy: 1), saturation: 0.64, brightness: 0.58),
+            Color(hue: (hue + 0.16).truncatingRemainder(dividingBy: 1), saturation: 0.55, brightness: 0.70)
+        ]
+    }
+
+    /// 占位图上的首字符；没有名字时返回 nil（回退到音符图标）
+    static func initial(for seed: String) -> String? {
+        let trimmed = seed.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let first = trimmed.first else { return nil }
+        return String(first).uppercased()
+    }
+
+    private static func hue(for seed: String) -> Double {
+        var hash: UInt64 = 5381
+        for scalar in seed.unicodeScalars {
+            hash = (hash &* 33) &+ UInt64(scalar.value)
+        }
+        return Double(hash % 360) / 360
+    }
+}

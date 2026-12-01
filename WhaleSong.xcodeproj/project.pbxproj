@@ -57,6 +57,7 @@
 		F5F31A7768F0FD3B874884FD /* TrackListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA9869CDC8BE1EA6448CBE1F /* TrackListView.swift */; };
 		3F440F28DB4A08FECB2BA58F /* WhaleSongApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D339D13BD66E3E91AD9BD46 /* WhaleSongApp.swift */; };
 		05A7B68CEB2565B34DE8A4BF /* AppLanguageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1301DB85151992BA8B1BB33 /* AppLanguageTests.swift */; };
+		BFD1AE81B1872CED4D7A94AB /* ArtworkPlaceholderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2960FDE14EA54DD832EEC212 /* ArtworkPlaceholderTests.swift */; };
 		FB2AE5553B0702B1A8E99CE6 /* CloudFileMonitorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F718801424AF61A80F8F551 /* CloudFileMonitorTests.swift */; };
 		3C18DA0AD155D9A5DE7A44D5 /* LibraryActionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 584E073A4FD79F5CCBF1F7C6 /* LibraryActionsTests.swift */; };
 		4DAB065FD4D1553F30F635FC /* LibraryImporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B228A40E32460404F519ED10 /* LibraryImporterTests.swift */; };
@@ -124,6 +125,7 @@
 		FA9869CDC8BE1EA6448CBE1F /* TrackListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackListView.swift; sourceTree = "<group>"; };
 		7D339D13BD66E3E91AD9BD46 /* WhaleSongApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhaleSongApp.swift; sourceTree = "<group>"; };
 		D1301DB85151992BA8B1BB33 /* AppLanguageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguageTests.swift; sourceTree = "<group>"; };
+		2960FDE14EA54DD832EEC212 /* ArtworkPlaceholderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkPlaceholderTests.swift; sourceTree = "<group>"; };
 		4F718801424AF61A80F8F551 /* CloudFileMonitorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudFileMonitorTests.swift; sourceTree = "<group>"; };
 		584E073A4FD79F5CCBF1F7C6 /* LibraryActionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryActionsTests.swift; sourceTree = "<group>"; };
 		B228A40E32460404F519ED10 /* LibraryImporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryImporterTests.swift; sourceTree = "<group>"; };
@@ -283,6 +285,7 @@
 			isa = PBXGroup;
 			children = (
 				D1301DB85151992BA8B1BB33 /* AppLanguageTests.swift */,
+				2960FDE14EA54DD832EEC212 /* ArtworkPlaceholderTests.swift */,
 				4F718801424AF61A80F8F551 /* CloudFileMonitorTests.swift */,
 				584E073A4FD79F5CCBF1F7C6 /* LibraryActionsTests.swift */,
 				B228A40E32460404F519ED10 /* LibraryImporterTests.swift */,
@@ -444,6 +447,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				05A7B68CEB2565B34DE8A4BF /* AppLanguageTests.swift in Sources */,
+				BFD1AE81B1872CED4D7A94AB /* ArtworkPlaceholderTests.swift in Sources */,
 				FB2AE5553B0702B1A8E99CE6 /* CloudFileMonitorTests.swift in Sources */,
 				3C18DA0AD155D9A5DE7A44D5 /* LibraryActionsTests.swift in Sources */,
 				4DAB065FD4D1553F30F635FC /* LibraryImporterTests.swift in Sources */,

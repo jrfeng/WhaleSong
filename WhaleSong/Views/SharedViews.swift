@@ -103,22 +103,11 @@ struct ArtworkImage: View {
     }
 
     private var placeholderInitial: String? {
-        let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let first = trimmed.first else { return nil }
-        return String(first).uppercased()
+        ArtworkPlaceholder.initial(for: title)
     }
 
-    /// 由标题/专辑名散列出的稳定色相，避免每次渲染都换颜色
     private var placeholderColors: [Color] {
-        var hash: UInt64 = 5381
-        for scalar in title.unicodeScalars {
-            hash = (hash &* 33) &+ UInt64(scalar.value)
-        }
-        let hue = Double(hash % 360) / 360
-        return [
-            Color(hue: hue, saturation: 0.52, brightness: 0.84),
-            Color(hue: (hue + 0.08).truncatingRemainder(dividingBy: 1), saturation: 0.64, brightness: 0.58)
-        ]
+        ArtworkPlaceholder.colors(for: title)
     }
 }
 
