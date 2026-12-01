@@ -129,5 +129,3 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 ## 许可证
 
 [GPL-3.0](LICENSE) © 2026 jrfeng
-
-0.3.2 及更早的版本仍按 MIT 许可证发布。

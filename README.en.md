@@ -129,5 +129,3 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 ## License
 
 [GPL-3.0](LICENSE) © 2026 jrfeng
-
-Versions 0.3.2 and earlier remain available under the MIT license.
