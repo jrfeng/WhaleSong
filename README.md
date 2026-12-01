@@ -1,6 +1,6 @@
 # Whale Song · 鲸歌
 
-[English](README.en.md)|简体中文
+[English](README.en.md) | 简体中文
 
 <p align="left">
   <a href="https://github.com/jrfeng/WhaleSong/releases/latest"><img src="https://img.shields.io/github/v/release/jrfeng/WhaleSong?label=%E4%B8%8B%E8%BD%BD&style=for-the-badge" alt="下载最新版"></a>
