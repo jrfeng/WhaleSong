@@ -67,15 +67,25 @@ Requires macOS 14 or later.
 - Native SwiftUI; system liquid glass on macOS 26+, falling back to system materials on older systems; follows light and dark appearance
 - Chinese and English interface, switchable in *Settings → General → Language* (takes effect after relaunch)
 
-## Screenshots
+## Player Screenshots
 
-| Now Playing | Queue and play queue |
-|---|---|
-| ![Now Playing](assets/screenshots/now-playing-en.jpg) | ![Queue](assets/screenshots/queue-en.jpg) |
+Seven spectrum styles. Switch them by right-clicking in the player or in Settings.
 
-| Albums | Settings |
-|---|---|
-| ![Albums](assets/screenshots/albums-en.jpg) | ![Settings](assets/screenshots/settings-en.jpg) |
+| Mirror | Blocks |
+|:--:|:--:|
+| ![Mirror](assets/screenshots/spectrum-mirrored-en.jpg) | ![Blocks](assets/screenshots/spectrum-blocks-en.jpg) |
+
+| Bars | Dots |
+|:--:|:--:|
+| ![Bars](assets/screenshots/spectrum-bars-en.jpg) | ![Dots](assets/screenshots/spectrum-dots-en.jpg) |
+
+| Ribbon | Ridges |
+|:--:|:--:|
+| ![Ribbon](assets/screenshots/spectrum-ribbon-en.jpg) | ![Ridges](assets/screenshots/spectrum-ridges-en.jpg) |
+
+| Radial | |
+|:--:|:--:|
+| ![Radial](assets/screenshots/spectrum-radial-en.jpg) | |
 
 ## Build from source
 
