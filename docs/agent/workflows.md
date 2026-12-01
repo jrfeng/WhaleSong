@@ -64,12 +64,15 @@ python3 Tools/generate_project.py
 
 前置：`dev` 上功能完成、测试全绿、**用户明确同意发版**。
 
+版本号共有三处，发版时必须一起改：`Info.plist` 的两个字段，以及两份 README 顶部的 `version` 徽章。
+
 ```bash
 # 1) 合并 dev -> main
 git checkout main && git merge --no-ff dev
 
-# 2) 改版本号（WhaleSong/Resources/Info.plist）
-#    CFBundleShortVersionString / CFBundleVersion
+# 2) 改版本号
+#    WhaleSong/Resources/Info.plist: CFBundleShortVersionString / CFBundleVersion
+#    README.md / README.en.md: version badge（badge/version-X.Y.Z-blue）
 
 # 3) 构建并确认版本
 ./build.sh
