@@ -1,3 +1,11 @@
+<p align="center">
+  <a href="https://github.com/jrfeng/WhaleSong/releases/latest"><img src="https://img.shields.io/github/v/release/jrfeng/WhaleSong?label=Download&style=for-the-badge" alt="Download the latest release"></a>
+  &nbsp;
+  <img src="https://img.shields.io/badge/macOS-14%2B-000000?style=for-the-badge" alt="macOS 14+">
+  &nbsp;
+  <img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=for-the-badge" alt="GPL-3.0 License">
+</p>
+
 # Whale Song
 
 <p align="right"><a href="README.md">简体中文</a> · <b>English</b></p>
@@ -6,14 +14,6 @@ A local music player for macOS. Point it at your music folders and it takes care
 
 <p align="center">
   <img src="assets/screenshots/main-window-en.jpg" width="880" alt="Whale Song main window">
-</p>
-
-<p align="center">
-  <a href="https://github.com/jrfeng/WhaleSong/releases/latest"><img src="https://img.shields.io/github/v/release/jrfeng/WhaleSong?label=Download&style=for-the-badge" alt="Download the latest release"></a>
-  &nbsp;
-  <img src="https://img.shields.io/badge/macOS-14%2B-000000?style=for-the-badge" alt="macOS 14+">
-  &nbsp;
-  <img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=for-the-badge" alt="GPL-3.0 License">
 </p>
 
 ## Download

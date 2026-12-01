@@ -1,3 +1,11 @@
+<p align="center">
+  <a href="https://github.com/jrfeng/WhaleSong/releases/latest"><img src="https://img.shields.io/github/v/release/jrfeng/WhaleSong?label=%E4%B8%8B%E8%BD%BD&style=for-the-badge" alt="下载最新版"></a>
+  &nbsp;
+  <img src="https://img.shields.io/badge/macOS-14%2B-000000?style=for-the-badge" alt="macOS 14+">
+  &nbsp;
+  <img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=for-the-badge" alt="GPL-3.0 License">
+</p>
+
 # Whale Song · 鲸歌
 
 <p align="right"><b>简体中文</b> · <a href="README.en.md">English</a></p>
@@ -6,14 +14,6 @@
 
 <p align="center">
   <img src="assets/screenshots/main-window.jpg" width="880" alt="Whale Song 主窗口">
-</p>
-
-<p align="center">
-  <a href="https://github.com/jrfeng/WhaleSong/releases/latest"><img src="https://img.shields.io/github/v/release/jrfeng/WhaleSong?label=%E4%B8%8B%E8%BD%BD&style=for-the-badge" alt="下载最新版"></a>
-  &nbsp;
-  <img src="https://img.shields.io/badge/macOS-14%2B-000000?style=for-the-badge" alt="macOS 14+">
-  &nbsp;
-  <img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=for-the-badge" alt="GPL-3.0 License">
 </p>
 
 ## 下载安装
