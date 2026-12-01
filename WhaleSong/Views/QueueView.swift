@@ -1,0 +1,126 @@
+import SwiftUI
+
+/// 播放列表（右侧栏内容）
+struct QueueView: View {
+    @Environment(PlayerController.self) private var player
+    @Binding var isPresented: Bool
+
+    var body: some View {
+        VStack(spacing: 0) {
+            header
+            Divider()
+            if player.queue.isEmpty {
+                emptyState
+            } else {
+                queueList
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(nsColor: .underPageBackgroundColor))
+    }
+
+    private var header: some View {
+        HStack(spacing: 8) {
+            Text("播放列表")
+                .font(.headline)
+            Text("\(player.queue.count) 首")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            Spacer()
+            Button("清空", role: .destructive) { player.clearQueue() }
+                .disabled(player.queue.isEmpty)
+            Button {
+                isPresented = false
+            } label: {
+                Image(systemName: "xmark")
+            }
+            .buttonStyle(.borderless)
+            .help("隐藏播放列表")
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+    }
+
+    private var emptyState: some View {
+        ContentUnavailableView {
+            Label("播放列表为空", systemImage: "list.bullet")
+        } description: {
+            Text("双击歌曲开始播放后，当前列表会出现在这里。")
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private var queueList: some View {
+        List {
+            ForEach(Array(player.queue.enumerated()), id: \.element.uid) { index, track in
+                QueueRowView(index: index, track: track)
+            }
+            ListBottomSpacer()
+        }
+        .listStyle(.inset)
+        .scrollContentBackground(.hidden)
+    }
+}
+
+/// 播放列表中的一行
+private struct QueueRowView: View {
+    @Environment(PlayerController.self) private var player
+    let index: Int
+    let track: Track
+
+    var body: some View {
+        HStack(spacing: 8) {
+            ArtworkImage(data: track.artworkData, size: 28)
+                .overlay(alignment: .bottomTrailing) {
+                    if player.queueIndex == index {
+                        Image(systemName: "speaker.wave.2.fill")
+                            .font(.system(size: 8, weight: .bold))
+                            .foregroundStyle(.tint)
+                            .padding(2)
+                            .background(.regularMaterial, in: Circle())
+                            .offset(x: 3, y: 3)
+                    }
+                }
+
+            VStack(alignment: .leading, spacing: 1) {
+                Text(track.displayTitle)
+                    .fontWeight(player.queueIndex == index ? .semibold : .regular)
+                    .foregroundStyle(player.queueIndex == index ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
+                    .lineLimit(1)
+                Text(track.displayArtist)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+
+            Spacer(minLength: 8)
+
+            if player.queueIndex == index {
+                MiniEqualizerView(isActive: player.isPlaying)
+                    .padding(.trailing, 10)
+            }
+
+            Button {
+                player.removeFromQueue(at: index)
+            } label: {
+                Image(systemName: "minus.circle")
+            }
+            .buttonStyle(.borderless)
+            .help("从播放列表移除")
+        }
+        .contentShape(.rect)
+        .onTapGesture(count: 2) {
+            player.play(list: player.queue, startAt: index)
+        }
+        .contextMenu {
+            Button("播放") { player.play(list: player.queue, startAt: index) }
+            Button("从播放列表移除") { player.removeFromQueue(at: index) }
+        }
+    }
+}
+
+#Preview("播放列表") {
+    QueueView(isPresented: .constant(true))
+        .previewEnvironment(currentTrack: true)
+        .frame(width: 320, height: 480)
+}

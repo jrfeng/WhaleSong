@@ -1,0 +1,73 @@
+import SwiftData
+import SwiftUI
+
+/// 「我的音乐 → 专辑」：按专辑聚合资料库曲目，点封面进入该专辑的曲目列表
+struct AlbumBrowserView: View {
+    @Query(sort: \Track.album) private var tracks: [Track]
+    @Environment(\.playbackOverlayVisible) private var playbackOverlayVisible
+    let onOpenAlbum: (String) -> Void
+
+    private struct AlbumItem: Identifiable {
+        let name: String
+        let artist: String
+        let artworkData: Data?
+        var id: String { name }
+    }
+
+    private var albums: [AlbumItem] {
+        let grouped = Dictionary(grouping: tracks.filter { !$0.album.isEmpty }, by: \.album)
+        return grouped
+            .map { name, tracks in
+                let artists = Set(tracks.map(\.artist).filter { !$0.isEmpty })
+                return AlbumItem(
+                    name: name,
+                    artist: artists.count == 1 ? (artists.first ?? String(localized: "未知艺术家")) : String(localized: "多位艺术家"),
+                    artworkData: tracks.first(where: { $0.artworkData != nil })?.artworkData
+                )
+            }
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
+    var body: some View {
+        ScrollView {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 20)], alignment: .leading, spacing: 20) {
+                ForEach(albums) { album in
+                    Button {
+                        onOpenAlbum(album.name)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 6) {
+                            ArtworkImage(data: album.artworkData, size: 150)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            Text(album.name)
+                                .font(.subheadline.weight(.medium))
+                                .lineLimit(1)
+                            Text(album.artist)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .help("查看专辑「\(album.name)」")
+                }
+            }
+            .padding(24)
+        }
+        .navigationTitle(playbackOverlayVisible ? Text(verbatim: "") : Text(verbatim: String(localized: "sidebar.albums")))
+        .overlay {
+            if albums.isEmpty {
+                ContentUnavailableView {
+                    Label("还没有专辑", systemImage: "square.stack")
+                } description: {
+                    Text("导入带专辑标签的音乐后，这里会按专辑聚合显示。")
+                }
+            }
+        }
+    }
+}
+
+#Preview("专辑") {
+    AlbumBrowserView(onOpenAlbum: { _ in })
+        .previewEnvironment()
+        .frame(width: 900, height: 600)
+}

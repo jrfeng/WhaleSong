@@ -1,0 +1,92 @@
+# AGENTS.md · 给 AI 编码代理的工作说明
+
+> 这是本仓库给编码代理（agent）的入口文档。**开始任何任务前先读本文件**，再按需读 `docs/agent/` 下的细分文档。
+> 人类读者看 [README.md](README.md) 即可。
+
+## 1. 先读顺序
+
+1. 本文件（约束 + 命令 + 验证清单）
+2. [docs/agent/architecture.md](docs/agent/architecture.md) —— 代码结构与关键文件
+3. [docs/agent/workflows.md](docs/agent/workflows.md) —— 构建 / 测试 / 发布 / 排障
+4. [docs/agent/conventions.md](docs/agent/conventions.md) —— 代码与 UI 约定
+5. [docs/agent/testing.md](docs/agent/testing.md) —— 测试套件地图
+6. [docs/agent/localization.md](docs/agent/localization.md) —— 本地化：String Catalog、写作规则、校验
+7. [docs/agent/decisions.md](docs/agent/decisions.md) —— 已定的设计决策与被否决的方向（避免重复踩坑）
+
+## 2. 项目一句话
+
+Whale Song（鲸歌）：macOS 本地音乐播放器，SwiftUI + SwiftData + AVFoundation + Core Audio，全部数据在本机。
+
+- 仓库：<https://github.com/jrfeng/WhaleSong>
+- 本地工作区：`~/Documents/WhaleSong`
+- 版本：见 `WhaleSong/Resources/Info.plist` 的 `CFBundleShortVersionString`
+- 部署目标：macOS 14.0（运行）；构建需要完整 Xcode 26+（本机 Xcode 27.2）
+
+## 3. 硬约束（违反会直接失败或返工）
+
+1. **命令行构建必须带 `DEVELOPER_DIR`**：
+   ```bash
+   DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild ...
+   ```
+   否则 SwiftData / SwiftUI 宏会报 `external macro implementation type ... could not be found`。
+2. **新增或删除 `WhaleSong/`、`WhaleSongTests/` 下的源文件后，必须重新生成工程**：
+   ```bash
+   python3 Tools/generate_project.py
+   ```
+   `project.pbxproj` 是脚本生成的，不是 Xcode 自动维护的。
+3. **分支约定**：日常开发在 `dev`，**`dev` 的推送由代理自行决定**；`main` 只在发版时合并，**合并前必须得到用户明确同意**。
+4. **UI 用原生 SwiftUI**：`NavigationSplitView`、`List(selection:)`、`Form`、工具栏、SF Symbols。不要自绘图标、不要彩色渐变占位图（用户明确要求过）。
+5. **不要动已验证的窗口行为**：见 [decisions.md](docs/agent/decisions.md)，尤其是「播放界面是主窗口内 overlay」「主窗口是 `WindowGroup`」「不要给根视图加 `.frame(minWidth:)` / 全局 `.animation`」。
+
+## 4. 常用命令
+
+```bash
+cd ~/Documents/WhaleSong
+
+# 开发构建 + 打包（Release + 图标 + ad-hoc 签名）
+./build.sh
+open build/WhaleSong.app
+
+# 测试（当前 78 个用例）
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
+  xcodebuild -project WhaleSong.xcodeproj -scheme WhaleSong \
+  -configuration Debug -derivedDataPath build/DiagDerived test
+
+# 重新生成工程
+python3 Tools/generate_project.py
+
+# 独立探针：验证 MTAudioProcessingTap 能取到 PCM（调频谱时用）
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
+  xcrun swift Tools/audio_tap_probe.swift <音频文件> 8
+```
+
+## 5. 完成前自检
+
+- [ ] `./build.sh` 成功，`build/WhaleSong.app` 能启动
+- [ ] `xcodebuild test` 全绿（当前 78 个）
+- [ ] 新增/删除源文件后跑过 `generate_project.py`
+- [ ] 没有引入全局 `.animation` / 根视图固定尺寸（会复现侧栏抖动）
+- [ ] 用户可见文案走 `String(localized:)`，并更新 `Localizable.xcstrings`
+- [ ] 只提交本次改动，不夹带无关文件（例如别人正在改的 `InfoPlist.xcstrings`）
+
+## 6. 目录速查
+
+| 路径 | 内容 |
+|---|---|
+| `WhaleSong/WhaleSongApp.swift` | App 入口、ModelContainer、场景与命令 |
+| `WhaleSong/AppDelegate.swift` | Dock 重开、访达打开文件 |
+| `WhaleSong/Models/` | `Track` / `Playlist` / `LibraryFolder` / 枚举 |
+| `WhaleSong/Services/` | 播放、导入、系统媒体中心、音频会话、频谱、iCloud、歌单 JSON |
+| `WhaleSong/Views/` | 主窗口、播放界面、频谱、队列、设置、专辑/艺术家浏览 |
+| `WhaleSong/Utilities/` | 格式化、存储位置、窗口重建、播放条高度、打开文件协调、语言 |
+| `WhaleSong/Resources/` | `Info.plist`、`AppIcon.icns`、String Catalogs |
+| `WhaleSongTests/` | 10 个测试文件、78 个用例 |
+| `Tools/` | 工程生成、图标绘制、音频 tap 探针 |
+| `docs/agent/` | 这套代理文档 |
+
+## 7. 与用户协作
+
+- 用户偏好简洁、可验证的改动；大改前先给方案/草图，确认后再动手
+- 用户对**视觉**很敏感：改 UI 时优先原生样式，别自创风格
+- 发版、合并 `main`、改 bundle id、删除用户数据等操作必须先问
+- 汇报时给出：改了什么、为什么、如何验证、遗留什么

@@ -1,0 +1,106 @@
+# 工作流
+
+## 1. 环境
+
+- 运行 macOS 14+；构建需要完整 Xcode 26+（本机 `/Applications/Xcode.app`，27.2）
+- 所有命令行构建/测试都带：
+  ```bash
+  export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+  ```
+- 工程文件 `WhaleSong.xcodeproj` 由 `Tools/generate_project.py` 生成
+
+## 2. 日常构建
+
+```bash
+cd ~/Documents/WhaleSong
+./build.sh                 # Release 构建 + 生成 AppIcon.icns + 拷贝到 build/ + ad-hoc 签名
+open build/WhaleSong.app
+```
+
+`build.sh` 依次：`Tools/make_icon.swift` 出图标 → `sips`/`iconutil` 生成 icns → `xcodebuild -configuration Release` → 拷贝产物 → `codesign --force --deep --sign -`。
+
+## 3. 测试
+
+```bash
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
+  xcodebuild -project WhaleSong.xcodeproj -scheme WhaleSong \
+  -configuration Debug -derivedDataPath build/DiagDerived test
+```
+
+- 当前 59 个用例，全绿才算完成
+- 只跑某个用例：
+  ```bash
+  ... test -only-testing:WhaleSongTests/SpectrumAnalyzerTests
+  ```
+- 测试会启动 App 宿主；跑完清理残留进程：
+  ```bash
+  pkill -9 -f "DerivedData.*WhaleSong.app/Contents/MacOS" 2>/dev/null
+  ```
+
+## 4. 预览
+
+Xcode 打开 `WhaleSong.xcodeproj`，任意 `Views/*.swift` 末尾有 `#Preview`，`⌥⌘↩` 打开画布。预览依赖 `WhaleSong/Previews/PreviewSupport.swift` 的内存容器与 `previewEnvironment()`。
+
+## 5. 新增/删除源文件
+
+```bash
+python3 Tools/generate_project.py
+```
+
+脚本扫描 `WhaleSong/**/*.swift` 与 `WhaleSongTests/**/*.swift`，重建 `project.pbxproj` 与共享 scheme。**不跑会导致新文件不参与编译**。
+
+## 6. 本地化
+
+写作规则、复数与校验细节见 [localization.md](localization.md)。最小流程：
+
+1. 新文案按 `localization.md` 第 3 节的规则写（字面量直接写，`String` 变量用 `String(localized: "…")`）
+2. 构建后从 `.stringsdata` 取实际 key，补进 `WhaleSong/Resources/Localizable.xcstrings`
+3. `python3 Tools/check_localization.py --derived-data build/LocDerived` 必须通过
+4. 语言切换在设置 →「通用」页（`AppLanguage`），写入 `AppleLanguages`，**重启生效**
+
+注意：**`xcodebuild` 不会回写 catalog**，只有 Xcode GUI 会（还会改写格式）；提交前确认 `.xcstrings` 的 diff 只包含本次文案。
+
+## 7. 发版
+
+前置：`dev` 上功能完成、测试全绿、**用户明确同意发版**。
+
+```bash
+# 1) 合并 dev -> main
+git checkout main && git merge --no-ff dev
+
+# 2) 改版本号（WhaleSong/Resources/Info.plist）
+#    CFBundleShortVersionString / CFBundleVersion
+
+# 3) 构建并确认版本
+./build.sh
+plutil -p build/WhaleSong.app/Contents/Info.plist | grep -E "CFBundleShortVersionString|CFBundleVersion"
+
+# 4) 测试
+DEVELOPER_DIR=... xcodebuild ... test
+
+# 5) 打标签并推送
+git tag -a vX.Y -m "Whale Song X.Y"
+git push origin main
+git push origin dev
+git push origin vX.Y
+
+# 6) 打包并上传 GitHub Release
+ditto -c -k --keepParent build/WhaleSong.app build/WhaleSong-X.Y.zip
+# 用 GitHub API 创建 release 并上传 asset（或网页手动上传）
+```
+
+发布记录（0.1、0.2 的 Release 链接）在 README 底部。
+
+## 8. 排障
+
+| 现象 | 原因 / 解法 |
+|---|---|
+| `external macro implementation type 'SwiftDataMacros...' could not be found` | 没设 `DEVELOPER_DIR`，或指向了 CLT |
+| 新加的文件报 `cannot find ... in scope` | 没跑 `generate_project.py` |
+| 侧栏展开动画末端抖动 | 根视图加了 `.frame(minWidth:)` 或全局 `.animation`；见 decisions.md |
+| 测试宿主进程残留 | `pkill -f "DerivedData.*WhaleSong.app"` |
+| 资料库看起来空了 | 检查 `~/Library/Application Support/WhaleSong/`；`StoreLocation` 会迁移旧目录 |
+| 曲目数比预期少 / 文件夹对不上 | 可能同时跑了两个不同构建的实例（例如 Xcode DerivedData 里的旧 build 和 `build/` 里的新 build）写同一个 store，模型 schema 不一致会互相打架。只保留一个实例；必要时从 `~/Library/Application Support/WhaleSong` 的备份恢复 |
+| 访达双击不播放 | `Info.plist` 的 `CFBundleDocumentTypes`、`AppDelegate.application(_:open:)`、`OpenFileCoordinator` 三处都要在 |
+| 控制中心显示 ±10 秒按钮 | `NowPlayingController` 里 `skipForward/skipBackward` 必须显式 `isEnabled = false` |
+| 播放界面顶部出现「隐藏侧栏」按钮 | 不要在播放界面用导航栏 toolbar item；见 decisions.md |

@@ -1,0 +1,453 @@
+import AppKit
+import Foundation
+import Observation
+import SwiftData
+
+/// 导入进度（供 UI 显示）
+struct ImportProgress: Sendable {
+    var total: Int = 0
+    var scanned: Int = 0
+    var added: Int = 0
+    var updated: Int = 0
+    var currentFile: String = ""
+
+    var percent: Double { total > 0 ? Double(scanned) / Double(total) : 0 }
+    var isDone: Bool { total > 0 && scanned >= total }
+}
+
+/// 把文件夹中的音频文件写入 SwiftData 资料库
+@MainActor
+@Observable
+final class LibraryImporter {
+    var isImporting = false
+    var progress = ImportProgress()
+    var includeHiddenFiles: Bool
+
+    private let context: ModelContext
+
+    /// 单次导入期间的临时状态
+    private var importIndex: [String: Track] = [:]
+    private var importAdded = 0
+    private var importUpdated = 0
+
+    init(context: ModelContext, includeHiddenFiles: Bool = false) {
+        self.context = context
+        self.includeHiddenFiles = includeHiddenFiles
+    }
+
+    /// 导入一批文件夹；返回新增曲目数
+    /// - Parameter includeSubfolders: 传 nil 时，如果发现含音乐的子文件夹会弹窗询问
+    @discardableResult
+    func importFolders(_ urls: [URL], includeSubfolders: Bool? = nil) async -> Int {
+        guard !urls.isEmpty, !isImporting else { return 0 }
+
+        let decision: SubfolderDecision
+        if let includeSubfolders {
+            decision = SubfolderDecision(includeSubfolders: includeSubfolders, splitSubfolders: false)
+        } else {
+            guard let answer = promptForSubfolders(in: urls) else { return 0 }
+            decision = answer
+        }
+        return await performImport(urls, decision: decision)
+    }
+
+    /// 直接导入（跳过弹窗，供测试与已确定选择时使用）
+    @discardableResult
+    func performImport(_ urls: [URL], includeSubfolders: Bool, splitSubfolders: Bool) async -> Int {
+        await performImport(
+            urls,
+            decision: SubfolderDecision(includeSubfolders: includeSubfolders, splitSubfolders: splitSubfolders)
+        )
+    }
+
+    private struct SubfolderDecision {
+        var includeSubfolders: Bool
+        /// true 时每个含音乐的直属子文件夹各自建立资料库文件夹
+        var splitSubfolders: Bool
+    }
+
+    private func performImport(_ urls: [URL], decision: SubfolderDecision) async -> Int {
+        isImporting = true
+        progress = ImportProgress()
+        defer {
+            isImporting = false
+            progress.currentFile = ""
+        }
+
+        importAdded = 0
+        importUpdated = 0
+        importIndex = [:]
+
+        // 建立「路径 -> 曲目」索引，用于去重与刷新
+        for track in (try? context.fetch(FetchDescriptor<Track>())) ?? [] {
+            importIndex[canonicalPath(track.filePath)] = track
+        }
+
+        for url in urls {
+            let path = canonicalPath(url.path)
+            var isDir: ObjCBool = false
+            guard FileManager.default.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue else { continue }
+            let directoryURL = URL(fileURLWithPath: path, isDirectory: true)
+
+            if decision.includeSubfolders && decision.splitSubfolders {
+                // 当前文件夹自己的歌（不含子文件夹）
+                await importDirectory(
+                    directoryURL,
+                    name: url.lastPathComponent,
+                    includeSubfolders: false,
+                    skipIfEmpty: true
+                )
+                // 每个含音乐的子文件夹单独建条目，各自递归导入
+                let subfolders = AudioFileScanner.subfoldersWithAudio(
+                    in: directoryURL,
+                    includeHiddenFiles: includeHiddenFiles
+                )
+                for subfolder in subfolders {
+                    await importDirectory(
+                        subfolder,
+                        name: subfolder.lastPathComponent,
+                        includeSubfolders: true,
+                        skipIfEmpty: true
+                    )
+                }
+            } else {
+                await importDirectory(
+                    directoryURL,
+                    name: url.lastPathComponent,
+                    includeSubfolders: decision.includeSubfolders,
+                    skipIfEmpty: false
+                )
+            }
+        }
+
+        try? context.save()
+        return importAdded
+    }
+
+    private func importDirectory(
+        _ directoryURL: URL,
+        name: String,
+        includeSubfolders: Bool,
+        skipIfEmpty: Bool
+    ) async {
+        let path = canonicalPath(directoryURL.path)
+        let files = AudioFileScanner.scanAudioFiles(
+            in: directoryURL,
+            includeHiddenFiles: includeHiddenFiles,
+            includeSubfolders: includeSubfolders
+        )
+        if skipIfEmpty && files.isEmpty { return }
+
+        let folder = findOrCreateFolder(path: path, name: name)
+        folder.includesSubfolders = includeSubfolders
+        progress.total += files.count
+
+        for fileURL in files {
+            let key = canonicalPath(fileURL.path)
+            progress.scanned += 1
+            progress.currentFile = fileURL.lastPathComponent
+
+            if let existingTrack = importIndex[key] {
+                // 已入库：刷新元数据（文件可能被替换过）
+                if let meta = await AudioMetadataReader.read(url: fileURL) {
+                    apply(meta, to: existingTrack, fileURL: fileURL, folder: folder)
+                    importUpdated += 1
+                }
+                progress.updated += 1
+            } else {
+                guard let meta = await AudioMetadataReader.read(url: fileURL) else { continue }
+                let track = Track(
+                    title: meta.title,
+                    artist: meta.artist,
+                    album: meta.album,
+                    genre: meta.genre,
+                    composer: meta.composer,
+                    year: meta.year,
+                    trackNumber: meta.trackNumber,
+                    discNumber: meta.discNumber,
+                    duration: meta.duration,
+                    fileSize: meta.fileSize,
+                    fileFormat: meta.fileFormat,
+                    sampleRate: meta.sampleRate,
+                    channels: meta.channels,
+                    bitrate: meta.bitrate,
+                    filePath: fileURL.path,
+                    artworkData: meta.artworkData
+                )
+                track.folder = folder
+                folder.tracks.append(track)
+                context.insert(track)
+                importIndex[key] = track
+                importAdded += 1
+                progress.added += 1
+            }
+
+            if progress.scanned % 40 == 0 {
+                try? context.save()
+            }
+        }
+
+        folder.lastScanAt = .now
+        try? context.save()
+    }
+
+    /// 重新扫描某个文件夹：补新增文件、标记丢失文件
+    @discardableResult
+    func rescan(folder: LibraryFolder) async -> Int {
+        guard folder.exists else { return 0 }
+        isImporting = true
+        progress = ImportProgress()
+
+        let dir = folder.url
+        let files = AudioFileScanner.scanAudioFiles(
+            in: dir,
+            includeHiddenFiles: includeHiddenFiles,
+            includeSubfolders: folder.includesSubfolders
+        )
+        progress.total = files.count
+
+        var pathIndex: [String: Track] = [:]
+        for track in folder.tracks {
+            pathIndex[canonicalPath(track.filePath)] = track
+        }
+
+        var added = 0
+        for fileURL in files {
+            let key = canonicalPath(fileURL.path)
+            progress.scanned += 1
+            progress.currentFile = fileURL.lastPathComponent
+            if pathIndex[key] != nil { continue }
+            guard let meta = await AudioMetadataReader.read(url: fileURL) else { continue }
+            let track = Track(
+                title: meta.title,
+                artist: meta.artist,
+                album: meta.album,
+                genre: meta.genre,
+                composer: meta.composer,
+                year: meta.year,
+                trackNumber: meta.trackNumber,
+                discNumber: meta.discNumber,
+                duration: meta.duration,
+                fileSize: meta.fileSize,
+                fileFormat: meta.fileFormat,
+                sampleRate: meta.sampleRate,
+                channels: meta.channels,
+                bitrate: meta.bitrate,
+                filePath: fileURL.path,
+                artworkData: meta.artworkData
+            )
+            track.folder = folder
+            folder.tracks.append(track)
+            context.insert(track)
+            pathIndex[key] = track
+            added += 1
+            progress.added += 1
+            if progress.scanned % 40 == 0 { try? context.save() }
+        }
+
+        for track in folder.tracks where !track.exists {
+            track.isMissing = true
+        }
+
+        folder.lastScanAt = .now
+        progress.currentFile = ""
+        isImporting = false
+        try? context.save()
+        return added
+    }
+
+    /// 标记所有已丢失的文件
+    /// 有些下载器（如 QQ 音乐）把封面写进文件的资源分支图标里。
+    /// 启动时对还没有封面的曲目做一次补齐，只读 xattr，开销很小。
+    func backfillArtworkFromFileIcons() async {
+        let all = (try? context.fetch(FetchDescriptor<Track>())) ?? []
+        let pending = all.filter { $0.artworkData == nil && !$0.isMissing }
+        guard !pending.isEmpty else { return }
+
+        var changed = false
+        for track in pending {
+            let path = track.filePath
+            let artwork = await Task.detached(priority: .utility) {
+                FileIconArtwork.artworkData(from: URL(fileURLWithPath: path))
+            }.value
+            if let artwork {
+                track.artworkData = artwork
+                changed = true
+            }
+            await Task.yield()
+        }
+        if changed { try? context.save() }
+    }
+
+    func refreshMissingStatus() {
+        let tracks = (try? context.fetch(FetchDescriptor<Track>())) ?? []
+        for track in tracks {
+            track.isMissing = !track.exists
+        }
+        try? context.save()
+    }
+
+    /// 弹出文件夹选择面板并导入
+    func presentOpenPanel() {
+        guard !isImporting else { return }
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = false
+        panel.canChooseDirectories = true
+        panel.allowsMultipleSelection = true
+        panel.canCreateDirectories = false
+        panel.prompt = String(localized: "导入")
+        panel.message = String(localized: "选择要导入的音乐文件夹")
+        if panel.runModal() == .OK {
+            let urls = panel.urls
+            guard !urls.isEmpty else { return }
+            Task { await importFolders(urls) }
+        }
+    }
+
+    /// 发现含音乐的子文件夹时询问；返回 nil 表示用户取消
+    private func promptForSubfolders(in urls: [URL]) -> SubfolderDecision? {
+        let count = urls.reduce(0) {
+            $0 + AudioFileScanner.subfolderCountWithAudio(in: $1, includeHiddenFiles: includeHiddenFiles)
+        }
+        guard count > 0 else {
+            return SubfolderDecision(includeSubfolders: true, splitSubfolders: false)
+        }
+
+        let alert = NSAlert()
+        alert.alertStyle = .informational
+        alert.messageText = String(localized: "发现子文件夹")
+        alert.informativeText = String(localized: "选中的文件夹里有 \(count) 个子文件夹含有音乐。勾选「合并文件夹」会并进当前文件夹；不勾选则逐个创建文件夹。")
+        alert.addButton(withTitle: String(localized: "一起导入"))
+        alert.addButton(withTitle: String(localized: "仅导入当前文件夹"))
+        alert.addButton(withTitle: String(localized: "取消"))
+
+        let mergeCheckbox = NSButton(
+            checkboxWithTitle: String(localized: "合并文件夹"),
+            target: nil,
+            action: nil
+        )
+        mergeCheckbox.state = .on
+        alert.accessoryView = mergeCheckbox
+
+        switch alert.runModal() {
+        case .alertFirstButtonReturn:
+            return SubfolderDecision(
+                includeSubfolders: true,
+                splitSubfolders: mergeCheckbox.state == .off
+            )
+        case .alertSecondButtonReturn:
+            return SubfolderDecision(includeSubfolders: false, splitSubfolders: false)
+        default:
+            return nil
+        }
+    }
+
+    /// 导入指定的音频文件（访达双击打开时用），返回对应曲目（按传入顺序）
+    @discardableResult
+    func importFiles(_ urls: [URL]) async -> [Track] {
+        guard !urls.isEmpty, !isImporting else { return [] }
+        isImporting = true
+        defer { isImporting = false }
+
+        var existing = (try? context.fetch(FetchDescriptor<Track>())) ?? []
+        var pathIndex: [String: Track] = [:]
+        for track in existing {
+            pathIndex[canonicalPath(track.filePath)] = track
+        }
+
+        var result: [Track] = []
+        for url in urls {
+            let path = canonicalPath(url.path)
+            var isDir: ObjCBool = false
+            guard FileManager.default.fileExists(atPath: path, isDirectory: &isDir), !isDir.boolValue else { continue }
+
+            if let existingTrack = pathIndex[path] {
+                result.append(existingTrack)
+                continue
+            }
+
+            guard let meta = await AudioMetadataReader.read(url: URL(fileURLWithPath: path)) else { continue }
+            let parent = URL(fileURLWithPath: path).deletingLastPathComponent()
+            let folder = findOrCreateFolder(path: canonicalPath(parent.path), name: parent.lastPathComponent)
+            let track = Track(
+                title: meta.title,
+                artist: meta.artist,
+                album: meta.album,
+                genre: meta.genre,
+                composer: meta.composer,
+                year: meta.year,
+                trackNumber: meta.trackNumber,
+                discNumber: meta.discNumber,
+                duration: meta.duration,
+                fileSize: meta.fileSize,
+                fileFormat: meta.fileFormat,
+                sampleRate: meta.sampleRate,
+                channels: meta.channels,
+                bitrate: meta.bitrate,
+                filePath: path,
+                artworkData: meta.artworkData
+            )
+            track.folder = folder
+            folder.tracks.append(track)
+            context.insert(track)
+            pathIndex[path] = track
+            existing.append(track)
+            result.append(track)
+        }
+
+        try? context.save()
+        return result
+    }
+
+    /// 拖拽文件夹到窗口时导入
+    func importURLs(_ urls: [URL]) {
+        let directories = urls.filter { url in
+            var isDir: ObjCBool = false
+            return FileManager.default.fileExists(atPath: url.path, isDirectory: &isDir) && isDir.boolValue
+        }
+        guard !directories.isEmpty else { return }
+        Task { await importFolders(directories) }
+    }
+
+    private func nextFolderSortOrder() -> Int {
+        let existing = (try? context.fetch(FetchDescriptor<LibraryFolder>())) ?? []
+        return (existing.map(\.sortOrder).max() ?? -1) + 1
+    }
+
+    private func findOrCreateFolder(path: String, name: String) -> LibraryFolder {
+        let descriptor = FetchDescriptor<LibraryFolder>(predicate: #Predicate<LibraryFolder> { $0.path == path })
+        if let existing = try? context.fetch(descriptor), let folder = existing.first {
+            return folder
+        }
+        let folder = LibraryFolder(path: path, name: name, sortOrder: nextFolderSortOrder())
+        context.insert(folder)
+        return folder
+    }
+
+    private func apply(_ meta: AudioMetadata, to track: Track, fileURL: URL, folder: LibraryFolder) {
+        track.title = meta.title
+        track.artist = meta.artist
+        track.album = meta.album
+        track.genre = meta.genre
+        track.composer = meta.composer
+        track.year = meta.year
+        track.trackNumber = meta.trackNumber
+        track.discNumber = meta.discNumber
+        track.duration = meta.duration
+        track.fileSize = meta.fileSize
+        track.fileFormat = meta.fileFormat
+        track.sampleRate = meta.sampleRate
+        track.channels = meta.channels
+        track.bitrate = meta.bitrate
+        track.artworkData = meta.artworkData
+        track.isMissing = false
+        if track.folder == nil { track.folder = folder }
+        if let f = track.folder, !f.tracks.contains(where: { $0.uid == track.uid }) {
+            f.tracks.append(track)
+        }
+    }
+
+    private func canonicalPath(_ path: String) -> String {
+        URL(fileURLWithPath: path).resolvingSymlinksInPath().path
+    }
+}

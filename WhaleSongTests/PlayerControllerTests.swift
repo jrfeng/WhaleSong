@@ -1,0 +1,208 @@
+import XCTest
+import SwiftData
+@testable import WhaleSong
+
+/// 播放控制器测试：队列、上下曲、循环、随机、会话恢复
+@MainActor
+final class PlayerControllerTests: XCTestCase {
+
+    private let suiteName = "MusicPlayerPlayerTests"
+    private var defaults: UserDefaults!
+    private var container: ModelContainer!
+    private var context: ModelContext!
+
+    override func setUp() {
+        super.setUp()
+        defaults = UserDefaults(suiteName: suiteName)
+        defaults.removePersistentDomain(forName: suiteName)
+        let schema = Schema([Track.self, Playlist.self, LibraryFolder.self])
+        let config = ModelConfiguration(isStoredInMemoryOnly: true, allowsSave: true)
+        container = try! ModelContainer(for: schema, configurations: [config])
+        context = container.mainContext
+    }
+
+    private func makeTrack(name: String, seconds: Double) throws -> Track {
+        let dir = try TestAudioFiles.makeTempDir()
+        let url = dir.appendingPathComponent(name)
+        try TestAudioFiles.writeWAV(to: url, seconds: seconds, sampleRate: 44100, channels: 1)
+        let track = Track(title: name, duration: seconds, filePath: url.path)
+        context.insert(track)
+        return track
+    }
+
+    /// 轮询等待条件成立（AVPlayer 的时长与进度回调是异步的）
+    private func waitUntil(_ condition: () -> Bool, timeout: Double = 4.0) async -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if condition() { return true }
+            try? await Task.sleep(nanoseconds: 40_000_000)
+        }
+        return condition()
+    }
+
+    func testPlayStartsFirstTrackAndCounts() async throws {
+        let t1 = try makeTrack(name: "one.wav", seconds: 2)
+        let t2 = try makeTrack(name: "two.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+
+        player.play(list: [t1, t2], startAt: 0)
+        XCTAssertTrue(player.isPlaying)
+        XCTAssertEqual(player.currentTrack?.uid, t1.uid)
+        XCTAssertEqual(player.queue.count, 2)
+        XCTAssertEqual(t1.playCount, 1)
+        XCTAssertNotNil(t1.lastPlayedAt)
+
+        let loaded = await waitUntil { player.duration > 1.9 }
+        XCTAssertTrue(loaded, "应加载精确时长，实际为 \(player.duration)")
+    }
+
+    func testDropTracksRemovesThemFromQueueKeepingCurrent() throws {
+        let t1 = try makeTrack(name: "a.wav", seconds: 1)
+        let t2 = try makeTrack(name: "b.wav", seconds: 1)
+        let t3 = try makeTrack(name: "c.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.play(list: [t1, t2, t3], startAt: 0)
+
+        player.dropTracks(withIDs: [t2.uid])
+
+        XCTAssertEqual(player.queue.map(\.uid), [t1.uid, t3.uid])
+        XCTAssertEqual(player.currentTrack?.uid, t1.uid, "删掉别的曲目不应打断当前播放")
+    }
+
+    func testDropTracksStopsWhenCurrentIsRemoved() throws {
+        let t1 = try makeTrack(name: "a.wav", seconds: 1)
+        let t2 = try makeTrack(name: "b.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.play(list: [t1, t2], startAt: 0)
+        XCTAssertTrue(player.isPlaying)
+
+        player.dropTracks(withIDs: [t1.uid])
+
+        XCTAssertNil(player.currentTrack, "当前曲目被删后应清空")
+        XCTAssertFalse(player.isPlaying, "应停止播放")
+        XCTAssertEqual(player.duration, 0)
+        XCTAssertEqual(player.queue.map(\.uid), [t2.uid], "队列里其他曲目保留")
+    }
+
+    func testPlayNextAdvancesAndWraps() throws {
+        let t1 = try makeTrack(name: "one.wav", seconds: 1)
+        let t2 = try makeTrack(name: "two.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.setRepeat(.all)
+
+        player.play(list: [t1, t2], startAt: 0)
+        player.playNext()
+        XCTAssertEqual(player.currentTrack?.uid, t2.uid)
+
+        player.playNext()
+        XCTAssertEqual(player.currentTrack?.uid, t1.uid, "列表循环应回到第一首")
+    }
+
+    func testRepeatOneRestartsCurrentTrack() async throws {
+        let t1 = try makeTrack(name: "one.wav", seconds: 2)
+        let t2 = try makeTrack(name: "two.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.setRepeat(.one)
+
+        player.play(list: [t1, t2], startAt: 0)
+        player.seek(1.0)
+        let seeked = await waitUntil { abs(player.currentTime - 1.0) < 0.2 }
+        XCTAssertTrue(seeked, "进度应到达 1 秒，实际为 \(player.currentTime)")
+
+        player.playNext()
+        XCTAssertEqual(player.currentTrack?.uid, t1.uid, "单曲循环不应切到下一首")
+        XCTAssertTrue(player.isPlaying)
+        let restarted = await waitUntil { player.currentTime < 0.5 }
+        XCTAssertTrue(restarted, "单曲循环应从头开始，实际为 \(player.currentTime)")
+    }
+
+    func testRepeatNoneStopsAtEnd() throws {
+        let t1 = try makeTrack(name: "one.wav", seconds: 1)
+        let t2 = try makeTrack(name: "two.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.setRepeat(.none)
+
+        player.play(list: [t1, t2], startAt: 0)
+        player.playNext()
+        XCTAssertEqual(player.currentTrack?.uid, t2.uid)
+
+        player.playNext()
+        XCTAssertFalse(player.isPlaying, "顺序播放结束后应停止")
+        XCTAssertEqual(player.currentTime, 0)
+    }
+
+    func testShuffleKeepsCurrentTrack() throws {
+        let t1 = try makeTrack(name: "one.wav", seconds: 1)
+        let t2 = try makeTrack(name: "two.wav", seconds: 1)
+        let t3 = try makeTrack(name: "three.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+
+        player.play(list: [t1, t2, t3], startAt: 1)
+        XCTAssertEqual(player.currentTrack?.uid, t2.uid)
+
+        player.setShuffled(true)
+        XCTAssertTrue(player.isShuffled)
+        XCTAssertEqual(player.currentTrack?.uid, t2.uid, "开启随机播放不应打断当前曲目")
+        XCTAssertEqual(player.queue.count, 3)
+    }
+
+    func testQueueIsPersistedAndRestored() throws {
+        let t1 = try makeTrack(name: "one.wav", seconds: 2)
+        let t2 = try makeTrack(name: "two.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.play(list: [t1, t2], startAt: 0)
+
+        XCTAssertEqual(defaults.stringArray(forKey: "player.queue.trackIDs"),
+                       [t1.uid.uuidString, t2.uid.uuidString])
+
+        let relaunched = PlayerController(context: context, defaults: defaults)
+        relaunched.restoreLastSession()
+        XCTAssertEqual(relaunched.queue.map { $0.uid }, [t1.uid, t2.uid])
+        XCTAssertEqual(relaunched.currentTrack?.uid, t1.uid)
+        XCTAssertFalse(relaunched.isPlaying, "冷启动恢复不应自动播放")
+        XCTAssertTrue(relaunched.duration > 0)
+    }
+
+    func testRemoveFromQueueAdvancesCurrentTrack() throws {
+        let t1 = try makeTrack(name: "one.wav", seconds: 1)
+        let t2 = try makeTrack(name: "two.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+
+        player.play(list: [t1, t2], startAt: 0)
+        player.removeFromQueue(at: 0)
+
+        XCTAssertEqual(player.queue.count, 1)
+        XCTAssertEqual(player.currentTrack?.uid, t2.uid, "移除当前曲目后应继续播放下一首")
+        XCTAssertTrue(player.isPlaying)
+
+        player.clearQueue()
+        XCTAssertTrue(player.queue.isEmpty)
+        XCTAssertNil(player.currentTrack)
+        XCTAssertFalse(player.isPlaying)
+    }
+
+    func testToggleFavorite() throws {
+        let track = try makeTrack(name: "favorite.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.play(list: [track], startAt: 0)
+
+        player.toggleFavorite()
+        XCTAssertTrue(track.isFavorite)
+        XCTAssertTrue(player.currentTrack?.isFavorite == true)
+
+        player.toggleFavorite()
+        XCTAssertFalse(track.isFavorite)
+    }
+
+    func testVolumeAndMuteArePersisted() throws {
+        let player = PlayerController(context: context, defaults: defaults)
+        player.setVolume(0.35)
+        XCTAssertEqual(defaults.double(forKey: "player.volume"), 0.35, accuracy: 0.0001)
+
+        player.setMuted(true)
+        XCTAssertTrue(player.isMuted)
+
+        let relaunched = PlayerController(context: context, defaults: defaults)
+        XCTAssertEqual(relaunched.volume, 0.35, accuracy: 0.0001, "音量应在重启后保留")
+    }
+}

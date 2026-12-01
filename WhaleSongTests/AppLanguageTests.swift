@@ -1,0 +1,53 @@
+import XCTest
+@testable import WhaleSong
+
+final class AppLanguageTests: XCTestCase {
+    override func tearDown() {
+        AppLanguage.reset()
+        super.tearDown()
+    }
+
+    /// 只看 App 自己的持久化域：`UserDefaults.standard` 会回落到系统全局的 AppleLanguages
+    private var appDomainAppleLanguages: [String]? {
+        let domain = Bundle.main.bundleIdentifier ?? "local.whalesong"
+        return UserDefaults.standard.persistentDomain(forName: domain)?["AppleLanguages"] as? [String]
+    }
+
+    func testLanguageCodes() {
+        XCTAssertNil(AppLanguage.system.languageCode)
+        XCTAssertEqual(AppLanguage.chinese.languageCode, "zh-Hans")
+        XCTAssertEqual(AppLanguage.english.languageCode, "en")
+    }
+
+    func testDefaultIsFollowSystem() {
+        AppLanguage.reset()
+        XCTAssertEqual(AppLanguage.stored, .system)
+        XCTAssertNil(appDomainAppleLanguages)
+    }
+
+    func testSelectingEnglishWritesAppleLanguages() {
+        AppLanguage.select(.english)
+        XCTAssertEqual(AppLanguage.stored, .english)
+        XCTAssertEqual(appDomainAppleLanguages, ["en"])
+    }
+
+    func testSelectingChineseWritesAppleLanguages() {
+        AppLanguage.select(.chinese)
+        XCTAssertEqual(AppLanguage.stored, .chinese)
+        XCTAssertEqual(appDomainAppleLanguages, ["zh-Hans"])
+    }
+
+    func testSelectingSystemRemovesOverride() {
+        AppLanguage.select(.english)
+        XCTAssertNotNil(UserDefaults.standard.stringArray(forKey: AppLanguage.appleLanguagesKey))
+
+        AppLanguage.select(.system)
+        XCTAssertEqual(AppLanguage.stored, .system)
+        XCTAssertNil(appDomainAppleLanguages)
+    }
+
+    func testAllCasesHaveDistinctTitles() {
+        let titles = AppLanguage.allCases.map(\.title)
+        XCTAssertEqual(Set(titles).count, AppLanguage.allCases.count)
+    }
+}

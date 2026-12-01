@@ -1,0 +1,107 @@
+# 设计决策记录
+
+> 目的：避免反复走回头路。改动前先看这里；如果结论需要推翻，先和用户确认，再更新本文档。
+
+## 一、已定决策
+
+### 1. 主窗口用 `WindowGroup`
+- 曾经改成 `Window` 做单实例（去掉 ⌘N），后来用户要求改回 `WindowGroup`。
+- 现状：`WhaleSongApp` 中 `WindowGroup("Whale Song", id: "main")`；可以开多个窗口。
+- 不要擅自改回 `Window`。
+
+### 2. 播放界面是主窗口内 overlay，不是独立窗口
+- 曾实现过独立 `Window` + `runModal` + 隐藏主窗口，用户要求回到主窗口内。
+- 现状：`ContentView` 的 `.overlay`；打开时隐藏窗口工具栏/标题/副标题（0.3s 守护任务保持），关闭时恢复。
+- 相关：窗口查找用 identifier 前缀 `main`（`WindowGroup` 下实际是 `main-AppWindow-1`），不要精确匹配 `"main"`。
+
+### 3. 播放界面的关闭按钮
+- 顶部居中、液态玻璃圆形（44×44，`glassEffect(.regular.interactive(), in: .circle)`，旧系统回退材质）。
+- 鼠标移动显示、静止 **1 秒** 后淡出；隐藏时不响应点击。
+- 全屏时顶部留 16pt，切全屏有 0.28s 位移动画；窗口模式为 0。
+- `Esc`：全屏先退全屏；否则先收播放列表，再关播放界面。
+
+### 4. 频谱
+- 数据来自 `MTAudioProcessingTap`（挂在 `AVPlayerItem.audioMix` 上），不换播放引擎。
+- FFT 2048 点、24 个对数频段（40Hz–16kHz），快起慢落平滑。
+- 六种样式：`mirrored`（默认）/ `blocks` / `bars` / `dots` / `ribbon` / `radial`；右键播放界面或设置切换，`player.spectrumStyle` 持久化。
+- 环形频谱：封面改成圆形，射线 base `0.54×side`、extra `0.14×side`；标题上/下间距 44/22。
+- 低频段保证每个频段至少 1 个 bin（否则前几列永远为 0）。
+
+### 5. 系统媒体中心命令
+- 启用 `nextTrackCommand` / `previousTrackCommand`，显式禁用 `skipForward/skipBackward`。
+- 否则控制中心显示「±10 秒」而不是上一首/下一首。
+
+### 6. 主界面不做封面取色
+- 曾经用 `.tint(artworkAccent)` 让主窗口强调色/图标跟随封面，用户觉得影响面太大，**已整体撤销**。
+- 取色只保留在播放界面内部（`ArtworkPalette`）。
+
+### 7. 列表选中态用系统实现
+- 曾自绘选中色（封面色），需要放弃系统 `List(selection:)`，导致方向键/⌘A/Shift 选择丢失，且「我的音乐」点击失效，**已整体 revert**。
+- 系统选中色跟随系统强调色，SwiftUI 无法按窗口改；接受现状。
+
+### 8. 应用图标用 SF Symbol 音符
+- 试过两版鲸鱼图标（尾鳍、侧视鲸），用户觉得丑，最终恢复 `music.note` + 靛蓝→紫渐变方块。
+
+### 9. 星尘粒子已移除
+- 曾实现粒子频谱（从频段位置发射、随机初始透明度、速度随强度），效果不好，已删除。
+- 设计思路保留在文档里，将来可重做。
+
+### 10. 数据迁移链
+- `StoreLocation` 会按 `NutMusic.store` → `MusicPlayer.store` 顺序迁移到 `WhaleSong.store`。
+- 改存储位置时保留这条迁移，避免老用户资料库变空。
+
+### 11. 本地化
+- String Catalog（`Localizable.xcstrings`、`InfoPlist.xcstrings`）+ `String(localized:)`。
+- 源语言 `zh-Hans`，目标语言 `en`；中文原文直接当 key（不用语义 key）。
+- 设置 →「通用」提供 跟随系统 / 中文（简体）/ English，写 `app.language` + `AppleLanguages`，**重启生效**，不做热切换（Foundation 在启动时定语言，swizzle `Bundle` 代价大且脆）。
+- 维护方式：手工维护 catalog + `Tools/check_localization.py` 对账，不依赖 Xcode GUI 自动提取（`xcodebuild` 不回写）。
+
+### 15. 播放界面控制区自动隐藏
+- 鼠标停止移动 5 秒后，进度条 + 播放控制整体淡出；鼠标移动时恢复。
+- 控制区用**条件插入**（`if controlsVisible`）而不是 `opacity(0)` 占位：这样隐藏后布局里不再占高度，上方的「封面 + 歌曲信息 + 频谱」会自然重新垂直居中；外层用 `.animation(value: controlsVisible)` 让位移和淡出同一条曲线。
+- 关闭按钮的 1 秒自动隐藏与此独立。
+
+### 16. 播放界面打开时清空窗口标题/副标题
+- 底部详情视图的 `.navigationTitle` / `.navigationSubtitle` 会把文字画在窗口标题栏上，播放界面的覆盖层盖不住，于是「专辑」「艺术家」「全部曲目 – N 首 · 已选 M」会残留在播放页顶部。
+- 用 `environment(\.playbackOverlayVisible, showNowPlaying)` 把状态传下去，`TrackListView` / `AlbumBrowserView` / `ArtistBrowserView` 在覆盖层打开时提供空标题和空副标题。
+- 直接命令式地改 `window.title` / `window.subtitle` 无效：SwiftUI 会立刻从 navigationTitle 写回，已实测。
+
+### 14. 侧栏图标用 inline text image
+- 侧栏行的图标不要用 `Label` / `Image(systemName:)`：Mission Control 缩放窗口时，**非选中行的图片图层会被快照丢掉**（文字还在），表现为图标闪烁；选中行因为是强调色渲染反而幸存。
+- 现在的做法：把 SF Symbol 先栅格化成模板 `NSImage`（`SymbolImage.raster`），再用 `Text(Image(...)) + Text("  ") + Text(title)` 放进文字流，图标跟着文字渲染器一起被快照。
+- 颜色用 `.foregroundColor(.accentColor)`，与 `Label` 在侧栏里的强调色表现一致。
+- 垂直对齐用 `SymbolImage.baselineOffset(for:)`：inline image 默认底部贴基线，符号高度又各不相同，按每个符号的实际高度计算偏移，让视觉中心落在文字中心。
+- 选中态颜色单独处理：`SidebarView.iconColor(isSelected:)` 在「选中且 `controlActiveState == .key`」时返回白色，其余情况返回强调色——inline image 不会像 `Label` 那样自动跟随选中态变白。
+- 涉及 `SidebarView` 的三组行：我的音乐 / 歌单 / 音乐文件夹。
+
+### 13. 导入文件夹时的子文件夹询问
+- 导入的文件夹里如果存在**含音乐的子文件夹**，先弹窗问「一起导入 / 仅导入当前文件夹 / 取消」，并带一个「合并文件夹」勾选框（默认勾选）。
+- **勾选合并**：所有歌并进当前文件夹一条记录（递归扫描）。
+- **不勾选**：根目录自己的歌进当前文件夹，每个含音乐的一级子文件夹各建一条记录并递归导入；空文件夹不建条目。
+- 选择记在 `LibraryFolder.includesSubfolders`（默认 true），重新扫描沿用同一选择。
+- 用 `NSAlert` + accessory view 直接在 `LibraryImporter` 里询问，因为导入入口有工具栏、菜单、拖拽三处。
+
+### 12. 访达打开文件
+- `Info.plist` 注册 `CFBundleDocumentTypes`；`AppDelegate.application(_:open:)` 交给 `OpenFileCoordinator`；`ContentView` 消费后 `LibraryImporter.importFiles` 再播放。
+- 启动前收到的事件会暂存，等主界面 `onAppear` 再处理。
+
+## 二、被否决 / 已撤销的方向（不要再提）
+
+| 方向 | 原因 |
+|---|---|
+| 主窗口跟随封面取色 | 影响面大，用户要求撤销 |
+| 自绘列表/侧栏选中态 | 丢系统交互（方向键、⌘A、Shift 选择） |
+| 独立播放窗口（含模态 `runModal`） | 用户要求回到主窗口内 overlay |
+| 鲸鱼图标（尾鳍版、侧视鲸版） | 用户觉得丑 |
+| 星尘粒子频谱 | 效果不好，已删除 |
+| 导航栏返回按钮（`ToolbarItemPlacement.navigation`） | 会带出系统「隐藏侧栏」按钮 |
+| 主界面重设计（三分栏/沉浸式/浏览优先草图） | 用户暂缓 |
+| 播放界面隐藏全部 chrome + 导航工具栏并存 | 会互相冲突，最终选择「整条工具栏隐藏 + 顶部玻璃关闭按钮」 |
+
+## 三、待定 / 未来可做
+
+- **SMB 支持**：讨论结论——挂载型可行（`NetFS`/`mount_smbfs` + Keychain + 固定挂载点 + 启动重挂）；直连协议栈不建议。
+- **主界面重设计**：草图在历史对话里（三分栏 / 沉浸式 / 浏览优先），用户暂缓。
+- **频谱打磨**：环形射线长度、丝带宽度、是否重做粒子。
+- **图标**：若有更好的鲸鱼设计可再尝试。
+- **发版脚本**：把改版本号 + 构建 + 打 tag + 上传 Release 串起来。

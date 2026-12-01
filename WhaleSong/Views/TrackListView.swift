@@ -1,0 +1,439 @@
+import AppKit
+import SwiftData
+import SwiftUI
+
+/// 曲目列表：搜索、排序、多选、双击播放、右键菜单
+struct TrackListView: View {
+    let selection: SidebarSelection
+    var onOpenPlaylist: (UUID) -> Void = { _ in }
+
+    @Query private var tracks: [Track]
+    @Query private var playlists: [Playlist]
+    @Query private var folders: [LibraryFolder]
+
+    @Environment(\.modelContext) private var context
+    @Environment(\.playbackOverlayVisible) private var playbackOverlayVisible
+    @Environment(PlayerController.self) private var player
+    @Environment(LibraryImporter.self) private var importer
+
+    @State private var search = ""
+    @State private var sortKey: TrackSortKey = .title
+    @State private var ascending = true
+    @State private var selectedIDs: Set<UUID> = []
+    @State private var showDeleteConfirm = false
+    @State private var showNewPlaylistFromSelection = false
+
+    init(selection: SidebarSelection, onOpenPlaylist: @escaping (UUID) -> Void = { _ in }) {
+        self.selection = selection
+        self.onOpenPlaylist = onOpenPlaylist
+        _tracks = Query(sort: \Track.addedAt)
+        _playlists = Query(sort: \Playlist.name)
+        _folders = Query(sort: \LibraryFolder.name)
+    }
+
+    // MARK: - 数据
+
+    private var baseTracks: [Track] {
+        switch selection {
+        case .library(let filter):
+            return tracks.filter { filter.matches($0) }
+        case .album(let name):
+            return tracks.filter { $0.album == name }
+        case .artist(let name):
+            return tracks.filter { $0.artist == name }
+        case .playlist(let playlistID):
+            guard let playlist = playlists.first(where: { $0.uid == playlistID }) else { return [] }
+            let byID = Dictionary(uniqueKeysWithValues: tracks.map { ($0.uid, $0) })
+            return playlist.trackIDs.compactMap { byID[$0] }
+        case .folder(let folderID):
+            return tracks.filter { $0.folder?.uid == folderID }
+        }
+    }
+
+    private var visibleTracks: [Track] {
+        let trimmed = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        var result = baseTracks
+        if !trimmed.isEmpty {
+            let needle = trimmed.lowercased()
+            result = result.filter {
+                $0.title.lowercased().contains(needle)
+                || $0.artist.lowercased().contains(needle)
+                || $0.album.lowercased().contains(needle)
+                || $0.fileName.lowercased().contains(needle)
+            }
+        }
+        result.sort { sortKey.isOrderedBefore($0, $1, ascending: ascending) }
+        return result
+    }
+
+    private var selectedTracks: [Track] {
+        visibleTracks.filter { selectedIDs.contains($0.uid) }
+    }
+
+    private var headerTitle: String {
+        switch selection {
+        case .library(let filter): filter.label
+        case .album(let name): name
+        case .artist(let name): name
+        case .playlist(let id): playlists.first(where: { $0.uid == id })?.name ?? String(localized: "歌单")
+        case .folder(let id): folders.first(where: { $0.uid == id })?.name ?? String(localized: "文件夹")
+        }
+    }
+
+    private var currentPlaylist: Playlist? {
+        if case .playlist(let id) = selection { playlists.first(where: { $0.uid == id }) }
+        else { nil }
+    }
+
+    // MARK: - 布局
+
+    var body: some View {
+        Group {
+            if visibleTracks.isEmpty {
+                emptyView
+            } else {
+                trackList
+            }
+        }
+        .navigationTitle(playbackOverlayVisible ? Text(verbatim: "") : Text(headerTitle))
+        .navigationSubtitle(
+            playbackOverlayVisible
+                ? Text(verbatim: "")
+                : Text("\(visibleTracks.count) 首") + Text(" · ") + Text("已选 \(selectedIDs.count)")
+        )
+        .searchable(text: $search, placement: .toolbar, prompt: "搜索标题 / 艺术家 / 专辑")
+        .toolbar { toolbarContent }
+        .alert("从资料库删除 \(selectedIDs.count) 首曲目？", isPresented: $showDeleteConfirm) {
+            Button("删除记录", role: .destructive) { deleteSelected() }
+            Button("取消", role: .cancel) {}
+        } message: {
+            Text("只会删除资料库中的记录与歌单里的引用，磁盘上的音频文件不会被删除。")
+        }
+        .sheet(isPresented: $showNewPlaylistFromSelection) {
+            NewPlaylistSheet(
+                isNameAvailable: { !LibraryActions.playlistNameExists($0, context: context) },
+                onCreate: createPlaylistWithSelection
+            )
+        }
+    }
+
+    // MARK: - 操作
+
+    private func playAll() {
+        player.play(list: visibleTracks, startAt: 0)
+    }
+
+    private func shuffleAll() {
+        var shuffled = visibleTracks
+        shuffled.shuffle()
+        player.play(list: shuffled, startAt: 0)
+    }
+
+    private func favoriteSelected() {
+        for track in selectedTracks { track.isFavorite = true }
+        try? context.save()
+    }
+
+    private func removeSelectedFromPlaylist() {
+        guard let playlist = currentPlaylist else { return }
+        LibraryActions.removeFromPlaylist(trackIDs: Array(selectedIDs), playlist: playlist, context: context)
+        selectedIDs = []
+    }
+
+    private var trackList: some View {
+        List(selection: $selectedIDs) {
+            ForEach(
+                Array(visibleTracks.enumerated()),
+                id: \.element.uid
+            ) { index, track in
+                TrackRowView(track: track)
+                    .onTapGesture(count: 2) {
+                        player.play(list: visibleTracks, startAt: index)
+                    }
+                    .contextMenu {
+                        Button("播放") { player.play(list: visibleTracks, startAt: index) }
+                        Menu("加入歌单") {
+                            ForEach(playlists) { playlist in
+                                Button(playlist.name) { addToPlaylist(playlist, track: track) }
+                            }
+                            Button("新建歌单…") {
+                                selectedIDs = [track.uid]
+                                showNewPlaylistFromSelection = true
+                            }
+                        }
+                        Button(track.isFavorite ? "取消收藏" : "收藏") {
+                            track.isFavorite.toggle()
+                            try? context.save()
+                        }
+                        Divider()
+                        Button("在访达中显示") {
+                            NSWorkspace.shared.selectFile(track.filePath, inFileViewerRootedAtPath: "")
+                        }
+                        Button("显示文件信息") {
+                            NSWorkspace.shared.activateFileViewerSelecting([track.fileURL])
+                        }
+                        if currentPlaylist != nil {
+                            Button("从当前歌单移除") {
+                                guard let playlist = currentPlaylist else { return }
+                                LibraryActions.removeFromPlaylist(trackIDs: [track.uid], playlist: playlist, context: context)
+                            }
+                        }
+                        Divider()
+                        Button("从资料库删除", role: .destructive) {
+                            LibraryActions.deleteTracks([track], context: context)
+                            selectedIDs.remove(track.uid)
+                        }
+                    }
+            }
+            ListBottomSpacer()
+        }
+    }
+
+    @ViewBuilder
+    private var emptyView: some View {
+        switch selection {
+        case .library(.favorites):
+            EmptyStateView(
+                title: "还没有收藏",
+                message: "在曲目上右键选择「收藏」，或用工具栏「更多」里的「收藏选中歌曲」。",
+                symbol: "heart",
+                actionLabel: nil
+            )
+        case .library(.mostPlayed):
+            EmptyStateView(
+                title: "还没有播放记录",
+                message: "双击任意曲目开始播放，播放过的歌曲会出现在这里。",
+                symbol: "chart.bar",
+                actionLabel: nil
+            )
+        case .library:
+            EmptyStateView(
+                title: "资料库是空的",
+                message: "把音乐文件夹拖到窗口，或点下方的「导入音乐文件夹…」开始建立资料库。",
+                symbol: "music.note.list",
+                actionLabel: "导入音乐文件夹…",
+                onAction: { importer.presentOpenPanel() }
+            )
+        case .album:
+            EmptyStateView(
+                title: "这张专辑没有曲目",
+                message: "专辑里的曲目可能已被移动或删除，去「全部曲目」看看其他音乐。",
+                symbol: "square.stack",
+                actionLabel: nil
+            )
+        case .artist:
+            EmptyStateView(
+                title: "这位艺术家没有曲目",
+                message: "艺术家的曲目可能已被移动或删除，去「全部曲目」看看其他音乐。",
+                symbol: "person",
+                actionLabel: nil
+            )
+        case .playlist:
+            EmptyStateView(
+                title: "歌单是空的",
+                message: "去「全部曲目」里选中歌曲，再用「加入歌单」把它们放进来。",
+                symbol: "music.note",
+                actionLabel: "去全部曲目挑选歌曲",
+                onAction: { NotificationCenter.default.post(name: .showAllTracks, object: nil) }
+            )
+        case .folder:
+            EmptyStateView(
+                title: "这个文件夹没有曲目",
+                message: "文件夹里的音频文件可能已被移动。右键文件夹选择「重新扫描」。",
+                symbol: "folder",
+                actionLabel: nil
+            )
+        }
+    }
+
+    @ToolbarContentBuilder
+    private var toolbarContent: some ToolbarContent {
+        ToolbarItemGroup(placement: .primaryAction) {
+            Button(action: playAll) {
+                Label("播放全部", systemImage: "play.fill")
+            }
+            .disabled(visibleTracks.isEmpty)
+            .help("播放全部")
+
+            Button(action: shuffleAll) {
+                Label("随机播放", systemImage: "shuffle")
+            }
+            .disabled(visibleTracks.isEmpty)
+            .help("随机播放")
+
+            Menu {
+                ForEach(playlists) { playlist in
+                    Button(playlist.name) { addToPlaylist(playlist) }
+                }
+                if !playlists.isEmpty { Divider() }
+                Button("新建歌单并添加…") { showNewPlaylistFromSelection = true }
+            } label: {
+                Label("加入歌单", systemImage: "plus")
+            }
+            .disabled(selectedIDs.isEmpty)
+            .help("把选中歌曲加入歌单")
+
+            Menu {
+                ForEach(TrackSortKey.allCases) { key in
+                    Button(key.label) { sortKey = key }
+                }
+                Divider()
+                Button {
+                    ascending.toggle()
+                } label: {
+                    Label(ascending ? "升序排列" : "降序排列", systemImage: ascending ? "arrow.up" : "arrow.down")
+                }
+            } label: {
+                Label("排序", systemImage: "arrow.up.arrow.down")
+            }
+            .help("排序：\(sortKey.label)")
+
+            Menu {
+                Button(role: .destructive) {
+                    showDeleteConfirm = true
+                } label: {
+                    Label("从资料库删除…", systemImage: "trash")
+                }
+                .disabled(selectedIDs.isEmpty)
+
+                Button(action: favoriteSelected) {
+                    Label("收藏选中歌曲", systemImage: "heart")
+                }
+                .disabled(selectedIDs.isEmpty)
+
+                if currentPlaylist != nil {
+                    Button(action: removeSelectedFromPlaylist) {
+                        Label("从当前歌单移除", systemImage: "minus.circle")
+                    }
+                    .disabled(selectedIDs.isEmpty)
+                }
+
+                Divider()
+
+                Button(action: { importer.presentOpenPanel() }) {
+                    Label("导入音乐文件夹…", systemImage: "folder.badge.plus")
+                }
+
+                Button(action: { importer.refreshMissingStatus() }) {
+                    Label("刷新丢失状态", systemImage: "arrow.clockwise")
+                }
+            } label: {
+                Label("更多", systemImage: "ellipsis.circle")
+            }
+            .help("更多操作")
+        }
+    }
+
+    // MARK: - 行为
+
+    private func addToPlaylist(_ playlist: Playlist) {
+        LibraryActions.addToPlaylist(trackIDs: Array(selectedIDs), playlist: playlist, context: context)
+    }
+
+    private func addToPlaylist(_ playlist: Playlist, track: Track) {
+        LibraryActions.addToPlaylist(trackIDs: [track.uid], playlist: playlist, context: context)
+    }
+
+    /// 新建歌单并把当前选中歌曲加进去；同名时返回 false 让表单保持打开
+    @discardableResult
+    private func createPlaylistWithSelection(named name: String) -> Bool {
+        guard let playlist = try? LibraryActions.createPlaylist(
+            name: name,
+            trackIDs: selectedTracks.map(\.uid),
+            context: context
+        ) else { return false }
+        onOpenPlaylist(playlist.uid)
+        return true
+    }
+
+    private func deleteSelected() {
+        let removed = Set(selectedTracks.map(\.uid))
+        LibraryActions.deleteTracks(selectedTracks, context: context)
+        player.dropTracks(withIDs: removed)
+        selectedIDs = []
+    }
+}
+
+/// 单行曲目
+struct TrackRowView: View {
+    let track: Track
+    @State private var cloudState: CloudFileMonitor.State = .local
+
+    var body: some View {
+        HStack(spacing: 10) {
+            ArtworkImage(data: track.artworkData, size: 32)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(track.displayTitle)
+                    .lineLimit(1)
+                Text(subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 8)
+            if track.isMissing {
+                Text("文件丢失")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+            }
+            if displayState != .local {
+                Image(systemName: displayState.symbol)
+                    .font(.caption)
+                    .foregroundStyle(displayState == .downloaded ? AnyShapeStyle(.green) : AnyShapeStyle(.secondary))
+                    .help(displayState.helpText)
+            }
+            Text(track.durationText)
+                .font(.caption)
+                .monospacedDigit()
+                .foregroundStyle(.secondary)
+        }
+        .opacity(track.isMissing ? 0.6 : 1)
+        .contentShape(.rect)
+        .task(id: track.filePath) {
+            cloudState = CloudFileMonitor.shared.state(for: track.fileURL)
+        }
+    }
+
+    /// 优先用监视器缓存（下载完成时缓存会更新，视图随之刷新）
+    private var displayState: CloudFileMonitor.State {
+        CloudFileMonitor.shared.cachedState(for: track.fileURL) ?? cloudState
+    }
+
+    private var subtitle: String {
+        track.album.isEmpty ? track.displayArtist : "\(track.displayArtist) · \(track.album)"
+    }
+}
+
+private extension CloudFileMonitor.State {
+    var symbol: String {
+        switch self {
+        case .local, .cloud: "icloud"
+        case .downloading: "icloud.and.arrow.down"
+        case .downloaded: "checkmark.icloud.fill"
+        }
+    }
+
+    var helpText: String {
+        switch self {
+        case .local, .cloud: String(localized: "iCloud 云端文件")
+        case .downloading: String(localized: "正在从 iCloud 下载")
+        case .downloaded: String(localized: "iCloud 文件已下载")
+        }
+    }
+}
+
+#Preview("曲目列表") {
+    TrackListView(selection: .library(.all))
+        .previewEnvironment(currentTrack: true)
+        .frame(width: 760, height: 560)
+}
+
+#Preview("曲目行") {
+    List {
+        TrackRowView(track: PreviewData.sampleTrack(title: "有封面的曲目", withArtwork: true))
+        TrackRowView(track: PreviewData.sampleTrack())
+        TrackRowView(track: PreviewData.sampleTrack(title: "丢失的曲目", isMissing: true))
+    }
+    .frame(width: 560, height: 220)
+}
