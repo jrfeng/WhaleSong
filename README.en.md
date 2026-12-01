@@ -72,13 +72,9 @@ Requires macOS 14 or later.
 
 Seven spectrum styles. Switch them by right-clicking in the player or in Settings.
 
-**Mirror**
-
-![Mirror](assets/screenshots/spectrum-mirrored-en.jpg)
-
-**Spectrum Style Setting**
-
-![Spectrum Style Setting](assets/screenshots/settings-spectrum-en.jpg)
+|Player Screenshot|Spectrum Style Setting|
+|---|---|
+|![Player Screenshot](assets/screenshots/spectrum-mirrored-en.jpg)|![Spectrum Style Setting](assets/screenshots/settings-spectrum-en.jpg)|
 
 ## Build from source
 
