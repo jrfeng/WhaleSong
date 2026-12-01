@@ -71,21 +71,33 @@ xattr -dr com.apple.quarantine /Applications/WhaleSong.app
 
 播放界面支持 7 种频谱样式，可在播放界面右键或「设置」里切换。
 
-| 镜像 | 方块 |
-|:--:|:--:|
-| ![镜像](assets/screenshots/spectrum-mirrored.jpg) | ![方块](assets/screenshots/spectrum-blocks.jpg) |
+**镜像**
 
-| 柱状 | 圆点 |
-|:--:|:--:|
-| ![柱状](assets/screenshots/spectrum-bars.jpg) | ![圆点](assets/screenshots/spectrum-dots.jpg) |
+![镜像](assets/screenshots/spectrum-mirrored.jpg)
 
-| 声波丝带 | 山峦 |
-|:--:|:--:|
-| ![声波丝带](assets/screenshots/spectrum-ribbon.jpg) | ![山峦](assets/screenshots/spectrum-ridges.jpg) |
+**方块**
 
-| 环形频谱 | |
-|:--:|:--:|
-| ![环形频谱](assets/screenshots/spectrum-radial.jpg) | |
+![方块](assets/screenshots/spectrum-blocks.jpg)
+
+**柱状**
+
+![柱状](assets/screenshots/spectrum-bars.jpg)
+
+**圆点**
+
+![圆点](assets/screenshots/spectrum-dots.jpg)
+
+**声波丝带**
+
+![声波丝带](assets/screenshots/spectrum-ribbon.jpg)
+
+**山峦**
+
+![山峦](assets/screenshots/spectrum-ridges.jpg)
+
+**环形频谱**
+
+![环形频谱](assets/screenshots/spectrum-radial.jpg)
 
 ## 从源码构建
 

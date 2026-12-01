@@ -71,21 +71,33 @@ Requires macOS 14 or later.
 
 Seven spectrum styles. Switch them by right-clicking in the player or in Settings.
 
-| Mirror | Blocks |
-|:--:|:--:|
-| ![Mirror](assets/screenshots/spectrum-mirrored-en.jpg) | ![Blocks](assets/screenshots/spectrum-blocks-en.jpg) |
+**Mirror**
 
-| Bars | Dots |
-|:--:|:--:|
-| ![Bars](assets/screenshots/spectrum-bars-en.jpg) | ![Dots](assets/screenshots/spectrum-dots-en.jpg) |
+![Mirror](assets/screenshots/spectrum-mirrored-en.jpg)
 
-| Ribbon | Ridges |
-|:--:|:--:|
-| ![Ribbon](assets/screenshots/spectrum-ribbon-en.jpg) | ![Ridges](assets/screenshots/spectrum-ridges-en.jpg) |
+**Blocks**
 
-| Radial | |
-|:--:|:--:|
-| ![Radial](assets/screenshots/spectrum-radial-en.jpg) | |
+![Blocks](assets/screenshots/spectrum-blocks-en.jpg)
+
+**Bars**
+
+![Bars](assets/screenshots/spectrum-bars-en.jpg)
+
+**Dots**
+
+![Dots](assets/screenshots/spectrum-dots-en.jpg)
+
+**Ribbon**
+
+![Ribbon](assets/screenshots/spectrum-ribbon-en.jpg)
+
+**Ridges**
+
+![Ridges](assets/screenshots/spectrum-ridges-en.jpg)
+
+**Radial**
+
+![Radial](assets/screenshots/spectrum-radial-en.jpg)
 
 ## Build from source
 
