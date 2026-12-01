@@ -1,14 +1,10 @@
 # Whale Song
 
-<p align="center">
-  <a href="https://github.com/jrfeng/WhaleSong/releases/latest"><img src="https://img.shields.io/github/v/release/jrfeng/WhaleSong?label=Download&style=for-the-badge" alt="Download the latest release"></a>
-  &nbsp;
-  <img src="https://img.shields.io/badge/macOS-14%2B-000000?style=for-the-badge" alt="macOS 14+">
-  &nbsp;
-  <img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=for-the-badge" alt="GPL-3.0 License">
-</p>
+[简体中文](README.md) | English
 
-<p align="right"><a href="README.md">简体中文</a> · <b>English</b></p>
+![version](https://img.shields.io/badge/version-0.3.2-blue)
+![required](https://img.shields.io/badge/required-macOS14+-blue)
+![license](https://img.shields.io/badge/license-GPL--3.0-blue)
 
 A local music player for macOS. Point it at your music folders and it takes care of organizing, playback, and the system media keys and Now Playing panel. Everything stays on your Mac — no network, no account, no telemetry.
 
@@ -20,9 +16,15 @@ A local music player for macOS. Point it at your music folders and it takes care
 
 Seven spectrum styles. Switch them by right-clicking in the player or in Settings.
 
-|Player Screenshot|Spectrum Style Setting|
-|---|---|
-|![Player Screenshot](assets/screenshots/spectrum-mirrored-en.jpg)|![Spectrum Style Setting](assets/screenshots/settings-spectrum-en.jpg)|
+<p align="center">
+  <img src="assets/screenshots/spectrum-mirrored-en.jpg" width="880" alt="Whale Song main window">
+</p>
+
+**Spectrum style setting:**
+
+<p align="center">
+  <img src="assets/screenshots/settings-spectrum-en.jpg" width="500" alt="Spectrum style setting">
+</p>
 
 ## Download
 
