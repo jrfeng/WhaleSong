@@ -9,7 +9,6 @@ struct NowPlayingView: View {
 
     @State private var auroraPalette = ArtworkPalette.fallback
     @State private var escapeMonitor: Any?
-    @State private var mouseMonitor: Any?
     @State private var closeVisible = false
     @State private var isFullscreen = false
     @State private var fullscreenObservers: [NSObjectProtocol] = []
@@ -111,6 +110,11 @@ struct NowPlayingView: View {
                 .opacity(closeVisible ? 1 : 0)
                 .allowsHitTesting(closeVisible)
         }
+        .onContinuousHover { phase in
+            guard case .active = phase else { return }
+            revealCloseButton()
+            revealControls()
+        }
         .onChange(of: player.currentTrack?.uid) { _, _ in
             updateAuroraPalette()
         }
@@ -135,11 +139,6 @@ struct NowPlayingView: View {
                 }
             }
 
-            mouseMonitor = NSEvent.addLocalMonitorForEvents(matching: [.mouseMoved]) { event in
-                revealCloseButton()
-                revealControls()
-                return event
-            }
             escapeMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
                 guard event.keyCode == 53 else { return event }
                 if let window = NSApp.keyWindow, window.styleMask.contains(.fullScreen) {
@@ -157,8 +156,6 @@ struct NowPlayingView: View {
             revealControls()
         }
         .onDisappear {
-            mouseMonitor.map { NSEvent.removeMonitor($0) }
-            mouseMonitor = nil
             escapeMonitor.map { NSEvent.removeMonitor($0) }
             escapeMonitor = nil
             closeHideTask?.cancel()

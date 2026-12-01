@@ -66,6 +66,10 @@
 - 用 `environment(\.playbackOverlayVisible, showNowPlaying)` 把状态传下去，`TrackListView` / `AlbumBrowserView` / `ArtistBrowserView` 在覆盖层打开时提供空标题和空副标题。
 - 直接命令式地改 `window.title` / `window.subtitle` 无效：SwiftUI 会立刻从 navigationTitle 写回，已实测。
 
+### 18. 隐藏控件的唤出只看窗口内移动
+- 原来用 App 级 `NSEvent.addLocalMonitorForEvents(.mouseMoved)`，指针在 App 的任意窗口/区域移动都会唤出关闭按钮和控制区。
+- 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
+
 ### 17. 「正在播放」信息发布要节流
 - `PlayerController` 播放时每 0.25s 回调一次观察者；`NowPlayingController` 原先只要 elapsed 差 ≥1s 就重发 `MPNowPlayingInfoCenter`，实测约 **80 次/分钟**。
 - 这些写入是同步的 MediaRemote XPC，且经常紧挨着媒体键/控制中心的命令回调执行。曾出现主线程卡死、音频继续播放的事故：日志里最后一次发布在 17:18:58，之后 36 秒主线程没有任何日志，直到强制退出。
