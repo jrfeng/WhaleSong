@@ -76,29 +76,9 @@ xattr -dr com.apple.quarantine /Applications/WhaleSong.app
 
 ![镜像](assets/screenshots/spectrum-mirrored.jpg)
 
-**方块**
+**频谱样式设置**
 
-![方块](assets/screenshots/spectrum-blocks.jpg)
-
-**柱状**
-
-![柱状](assets/screenshots/spectrum-bars.jpg)
-
-**圆点**
-
-![圆点](assets/screenshots/spectrum-dots.jpg)
-
-**声波丝带**
-
-![声波丝带](assets/screenshots/spectrum-ribbon.jpg)
-
-**山峦**
-
-![山峦](assets/screenshots/spectrum-ridges.jpg)
-
-**环形频谱**
-
-![环形频谱](assets/screenshots/spectrum-radial.jpg)
+![频谱样式设置](assets/screenshots/settings-spectrum.jpg)
 
 ## 从源码构建
 

@@ -76,29 +76,9 @@ Seven spectrum styles. Switch them by right-clicking in the player or in Setting
 
 ![Mirror](assets/screenshots/spectrum-mirrored-en.jpg)
 
-**Blocks**
+**Spectrum Style Setting**
 
-![Blocks](assets/screenshots/spectrum-blocks-en.jpg)
-
-**Bars**
-
-![Bars](assets/screenshots/spectrum-bars-en.jpg)
-
-**Dots**
-
-![Dots](assets/screenshots/spectrum-dots-en.jpg)
-
-**Ribbon**
-
-![Ribbon](assets/screenshots/spectrum-ribbon-en.jpg)
-
-**Ridges**
-
-![Ridges](assets/screenshots/spectrum-ridges-en.jpg)
-
-**Radial**
-
-![Radial](assets/screenshots/spectrum-radial-en.jpg)
+![Spectrum Style Setting](assets/screenshots/settings-spectrum-en.jpg)
 
 ## Build from source
 
