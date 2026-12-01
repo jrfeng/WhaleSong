@@ -87,8 +87,8 @@ final class Track {
     var displayArtist: String { artist.isEmpty ? String(localized: "未知艺术家") : artist }
     var displayAlbum: String { album.isEmpty ? String(localized: "未知专辑") : album }
 
-    /// 没有封面时占位图的种子：优先用专辑名，让同一张专辑共享首字母和背景色
-    var artworkSeed: String { album.isEmpty ? displayTitle : album }
+    /// 没有封面时占位图的种子：用歌曲名决定首字母和背景色
+    var artworkPlaceholderSeed: String { displayTitle }
 
     /// 质量描述，例如「FLAC · 44.1 kHz · 2 ch · 980 kbps」
     var qualityDescription: String {

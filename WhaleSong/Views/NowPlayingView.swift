@@ -307,7 +307,7 @@ struct NowPlayingView: View {
             let artSide = min(300, max(140, proxy.size.height * 0.42))
             VStack(spacing: 18) {
                 Spacer(minLength: 0)
-                ArtworkImage(data: player.currentTrack?.artworkData, size: artSide, title: player.currentTrack?.artworkSeed ?? "")
+                ArtworkImage(data: player.currentTrack?.artworkData, size: artSide, title: player.currentTrack?.artworkPlaceholderSeed ?? "")
                     // 先裁剪封面，再挂背景，否则外圈的环形频谱会被一起裁进封面区域
                     // 环形频谱样式下封面也改成圆形，和射线呼应
                     .clipShape(

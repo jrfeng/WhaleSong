@@ -361,7 +361,7 @@ struct TrackRowView: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            ArtworkImage(data: track.artworkData, size: 32, title: track.artworkSeed)
+            ArtworkImage(data: track.artworkData, size: 32, title: track.artworkPlaceholderSeed)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(track.displayTitle)
