@@ -211,11 +211,11 @@ struct FileInfoView: View {
                 .foregroundStyle(.secondary)
                 .frame(width: 88, alignment: .leading)
             Text(track.filePath)
-                .font(.caption.monospaced())
+                .font(.body.monospaced())
                 .textSelection(.enabled)
                 .multilineTextAlignment(.leading)
-                .lineLimit(3)
-            Spacer(minLength: 0)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
