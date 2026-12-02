@@ -36,7 +36,7 @@ struct AudioSettingsView: View {
             Text("系统音量")
             if let volume = session.systemVolume {
                 Slider(
-                    value: Binding(get: { volume }, set: { _ = session.setSystemVolume($0) }),
+                    value: Binding(get: { volume }, set: { session.setSystemVolume($0) }),
                     in: 0...1
                 )
                 Text(volume, format: .percent.precision(.fractionLength(0)))

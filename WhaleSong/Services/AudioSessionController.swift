@@ -42,6 +42,7 @@ final class AudioSessionController {
     private let defaults: UserDefaults
 
     private struct Listener {
+        let id: UUID
         var objectID: AudioObjectID
         var address: AudioObjectPropertyAddress
         var block: AudioObjectPropertyListenerBlock
@@ -54,6 +55,8 @@ final class AudioSessionController {
     private var wasPlayingBeforeInterruption = false
     private var isRefreshing = false
     private var needsRefresh = false
+    /// 所有 Core Audio HAL 调用都排到这条串行队列，避免阻塞主线程
+    private let halQueue = DispatchQueue(label: "WhaleSong.hal", qos: .utility)
 
     init(player: PlayerController, defaults: UserDefaults = .standard) {
         self.player = player
@@ -81,11 +84,17 @@ final class AudioSessionController {
             return
         }
         isRefreshing = true
-        Task { @MainActor [weak self] in
-            let snapshot = await Task.detached(priority: .utility) {
-                Self.readSnapshot()
-            }.value
-            self?.apply(snapshot)
+        let candidates = Set(
+            NSWorkspace.shared.runningApplications
+                .filter { $0.activationPolicy == .regular }
+                .map(\.processIdentifier)
+        )
+        let queue = halQueue
+        queue.async {
+            let snapshot = Self.readSnapshot(candidatePIDs: candidates)
+            Task { @MainActor [weak self] in
+                self?.apply(snapshot)
+            }
         }
     }
 
@@ -116,32 +125,31 @@ final class AudioSessionController {
         }
     }
 
-    nonisolated private static func readSnapshot() -> Snapshot {
+    nonisolated private static func readSnapshot(candidatePIDs: Set<pid_t>) -> Snapshot {
         let device = currentOutputDevice()
         return Snapshot(
             device: device,
             volume: device.flatMap { systemVolume(of: $0.id) },
-            otherAudioActive: isOtherAudioActive(excludingPID: getpid())
+            otherAudioActive: isOtherAudioActive(excludingPID: getpid(), candidatePIDs: candidatePIDs)
         )
     }
 
-    /// 设置系统输出音量（设备支持时）
-    @discardableResult
-    func setSystemVolume(_ value: Double) -> Bool {
-        guard let device = output else { return false }
+    /// 设置系统输出音量（设备支持时）。HAL 写入放后台，滑块先乐观更新。
+    func setSystemVolume(_ value: Double) {
+        guard let device = output else { return }
         let clamped = min(max(value, 0), 1)
-        var address = AudioObjectPropertyAddress(
-            mSelector: kAudioDevicePropertyVolumeScalar,
-            mScope: kAudioObjectPropertyScopeOutput,
-            mElement: kAudioObjectPropertyElementMain
-        )
-        var volume = Float32(clamped)
-        let size = UInt32(MemoryLayout<Float32>.size)
-        if AudioObjectSetPropertyData(device.id, &address, 0, nil, size, &volume) == noErr {
-            systemVolume = clamped
-            return true
+        systemVolume = clamped
+        let queue = halQueue
+        queue.async {
+            var address = AudioObjectPropertyAddress(
+                mSelector: kAudioDevicePropertyVolumeScalar,
+                mScope: kAudioObjectPropertyScopeOutput,
+                mElement: kAudioObjectPropertyElementMain
+            )
+            var volume = Float32(clamped)
+            let size = UInt32(MemoryLayout<Float32>.size)
+            _ = AudioObjectSetPropertyData(device.id, &address, 0, nil, size, &volume)
         }
-        return false
     }
 
     // MARK: - 设备与音量查询
@@ -238,6 +246,15 @@ final class AudioSessionController {
 
     /// 是否有其他进程正在向输出设备送音频（排除本进程与系统守护进程）
     nonisolated static func isOtherAudioActive(excludingPID pid: pid_t) -> Bool {
+        let candidates = Set(
+            NSWorkspace.shared.runningApplications
+                .filter { $0.activationPolicy == .regular }
+                .map(\.processIdentifier)
+        )
+        return isOtherAudioActive(excludingPID: pid, candidatePIDs: candidates)
+    }
+
+    nonisolated static func isOtherAudioActive(excludingPID pid: pid_t, candidatePIDs: Set<pid_t>) -> Bool {
         var address = AudioObjectPropertyAddress(
             mSelector: kAudioHardwarePropertyProcessObjectList,
             mScope: kAudioObjectPropertyScopeGlobal,
@@ -266,9 +283,8 @@ final class AudioSessionController {
                 continue
             }
             if processPID == pid { continue }
-            // 只看普通 App：排除 coreaudiod、CoreSpeech、通知中心等系统守护进程与命令行工具
-            guard let app = NSRunningApplication(processIdentifier: processPID),
-                  app.activationPolicy == .regular else {
+            // 候选 PID 已在主线程从 NSWorkspace 过滤好，后台只做 HAL 查询
+            guard candidatePIDs.contains(processPID) else {
                 continue
             }
 
@@ -320,11 +336,20 @@ final class AudioSessionController {
 
     private func removeDeviceListeners(for deviceID: AudioObjectID? = nil) {
         let device = deviceID ?? output?.id
+        let doomed = listeners.filter { listener in
+            guard let device else { return false }
+            return listener.objectID == device
+        }
         listeners.removeAll { listener in
-            guard let device, listener.objectID == device else { return false }
-            var address = listener.address
-            AudioObjectRemovePropertyListenerBlock(listener.objectID, &address, DispatchQueue.main, listener.block)
-            return true
+            guard let device else { return false }
+            return listener.objectID == device
+        }
+        let queue = halQueue
+        queue.async {
+            for listener in doomed {
+                var address = listener.address
+                AudioObjectRemovePropertyListenerBlock(listener.objectID, &address, queue, listener.block)
+            }
         }
     }
 
@@ -334,12 +359,22 @@ final class AudioSessionController {
         scope: AudioObjectPropertyScope,
         element: AudioObjectPropertyElement = kAudioObjectPropertyElementMain
     ) {
-        var address = AudioObjectPropertyAddress(mSelector: selector, mScope: scope, mElement: element)
+        let address = AudioObjectPropertyAddress(mSelector: selector, mScope: scope, mElement: element)
+        let id = UUID()
+        let queue = halQueue
         let block: AudioObjectPropertyListenerBlock = { [weak self] _, _ in
             Task { @MainActor in self?.handlePropertyChange() }
         }
-        if AudioObjectAddPropertyListenerBlock(objectID, &address, DispatchQueue.main, block) == noErr {
-            listeners.append(Listener(objectID: objectID, address: address, block: block))
+        listeners.append(Listener(id: id, objectID: objectID, address: address, block: block))
+
+        queue.async {
+            var address = address
+            let status = AudioObjectAddPropertyListenerBlock(objectID, &address, queue, block)
+            if status != noErr {
+                Task { @MainActor [weak self] in
+                    self?.listeners.removeAll { $0.id == id }
+                }
+            }
         }
     }
 
