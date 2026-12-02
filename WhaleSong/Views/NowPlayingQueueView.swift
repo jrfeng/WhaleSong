@@ -39,6 +39,9 @@ struct NowPlayingQueueView: View {
             Spacer()
             Button("清空", role: .destructive) { player.clearQueue() }
                 .disabled(player.queue.isEmpty)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 4)
+                .background(.ultraThinMaterial, in: Capsule())
         }
         .padding(.horizontal, 14)
         .padding(.top, 14)
