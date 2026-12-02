@@ -9,7 +9,6 @@ struct AudioSettingsView: View {
     var body: some View {
         Form {
             outputSection
-            headphoneSection
             interruptionSection
             mediaSection
         }
@@ -28,19 +27,6 @@ struct AudioSettingsView: View {
             Text("输出设备")
         } footer: {
             Text("设备切换（如拔掉耳机、连接蓝牙）会自动更新这里的信息。")
-        }
-    }
-
-    private var headphoneSection: some View {
-        Section {
-            Toggle("断开耳机时暂停播放", isOn: Binding(
-                get: { session.pauseOnHeadphoneDisconnect },
-                set: { session.pauseOnHeadphoneDisconnect = $0 }
-            ))
-        } header: {
-            Text("耳机")
-        } footer: {
-            Text("仅检测 3.5mm 耳机拔出和蓝牙耳机/耳麦断开；蓝牙音箱不会触发。关闭后不再检测。")
         }
     }
 

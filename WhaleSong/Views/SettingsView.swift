@@ -9,6 +9,7 @@ struct SettingsView: View {
     @Query private var folders: [LibraryFolder]
     @Environment(PlayerController.self) private var player
     @Environment(LibraryImporter.self) private var importer
+    @Environment(AudioSessionController.self) private var audioSession
     @AppStorage(SpectrumStyle.defaultsKey) private var spectrumStyle = SpectrumStyle.defaultStyle.rawValue
     @AppStorage(ArtworkPlaceholderStyle.defaultsKey) private var artworkPlaceholder = ArtworkPlaceholderStyle.defaultStyle.rawValue
     @AppStorage(AppLanguage.defaultsKey) private var languageRaw = AppLanguage.system.rawValue
@@ -67,6 +68,17 @@ struct SettingsView: View {
 
     private var playbackTab: some View {
         Form {
+            Section {
+                Toggle("断开耳机时暂停播放", isOn: Binding(
+                    get: { audioSession.pauseOnHeadphoneDisconnect },
+                    set: { audioSession.pauseOnHeadphoneDisconnect = $0 }
+                ))
+            } header: {
+                Text("耳机")
+            } footer: {
+                Text("仅检测 3.5mm 耳机拔出和蓝牙耳机/耳麦断开；蓝牙音箱不会触发。关闭后不再检测。")
+            }
+
             Section {
                 Toggle("随机播放", isOn: Binding(get: { player.isShuffled }, set: { player.setShuffled($0) }))
                 Picker("循环模式", selection: Binding(get: { player.repeatMode }, set: { player.setRepeat($0) })) {
