@@ -70,6 +70,11 @@
 - 原来用 App 级 `NSEvent.addLocalMonitorForEvents(.mouseMoved)`，指针在 App 的任意窗口/区域移动都会唤出关闭按钮和控制区。
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
+### 30. Core Audio 查询不能放主线程
+- `AudioSessionController.refresh` 里的设备、系统音量、其他 App 音频活动查询全部移到后台 `Task.detached`，主线程只接收 snapshot 并更新状态。
+- 0.4.1 实际出现过主线程卡在 `AudioObjectGetPropertyData`（coreaudiod 响应慢）导致界面假死；`poll` 也改走同一条异步刷新。
+- 只在输出设备变化时重装设备监听；`refresh` 用 `isRefreshing`/`needsRefresh` 做单飞合并，避免属性回调引发刷新风暴。
+
 ### 29. 文件信息用独立模态窗口
 - 「显示文件信息」打开 `Window("文件信息", id: "fileInfo")`（Window scene），内容在 `FileInfoWindow.swift`；打开后对窗口调用 `NSApp.runModal(for:)`，关闭前主窗口不可交互。
 - 关闭按钮/红色关闭/Esc 都会 `NSApp.stopModal()`（`willCloseNotification` 兜底），避免窗口关了但模态循环还在。

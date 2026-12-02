@@ -52,6 +52,8 @@ final class AudioSessionController {
     private var pollTimer: Timer?
     private var wasOtherAudioActive = false
     private var wasPlayingBeforeInterruption = false
+    private var isRefreshing = false
+    private var needsRefresh = false
 
     init(player: PlayerController, defaults: UserDefaults = .standard) {
         self.player = player
@@ -65,23 +67,62 @@ final class AudioSessionController {
 
     // MARK: - 刷新
 
-    /// 重新读取输出设备、系统音量与其他 App 的音频活动
+    private struct Snapshot {
+        var device: OutputDevice?
+        var volume: Double?
+        var otherAudioActive: Bool
+    }
+
+    /// 重新读取输出设备、系统音量与其他 App 的音频活动。
+    /// Core Audio 查询可能被 coreaudiod 卡住，绝不能放在主线程同步执行。
     func refresh() {
-        let device = Self.currentOutputDevice()
-        output = device
-        systemVolume = device.flatMap { Self.systemVolume(of: $0.id) }
-        otherAudioActive = Self.isOtherAudioActive(excludingPID: getpid())
-        if let device {
-            if !deviceListenersInstalled {
-                installDeviceListeners()
-                deviceListenersInstalled = true
-            } else {
-                removeDeviceListeners()
-                installDeviceListeners()
-            }
-            _ = device
+        if isRefreshing {
+            needsRefresh = true
+            return
         }
+        isRefreshing = true
+        Task { @MainActor [weak self] in
+            let snapshot = await Task.detached(priority: .utility) {
+                Self.readSnapshot()
+            }.value
+            self?.apply(snapshot)
+        }
+    }
+
+    private func apply(_ snapshot: Snapshot) {
+        let oldDeviceID = output?.id
+        let deviceChanged = oldDeviceID != snapshot.device?.id
+
+        if deviceChanged {
+            removeDeviceListeners(for: oldDeviceID)
+            deviceListenersInstalled = false
+        }
+
+        output = snapshot.device
+        systemVolume = snapshot.volume
+        otherAudioActive = snapshot.otherAudioActive
+
+        if snapshot.device != nil && !deviceListenersInstalled {
+            installDeviceListeners()
+            deviceListenersInstalled = true
+        }
+
         evaluateInterruption()
+
+        isRefreshing = false
+        if needsRefresh {
+            needsRefresh = false
+            refresh()
+        }
+    }
+
+    nonisolated private static func readSnapshot() -> Snapshot {
+        let device = currentOutputDevice()
+        return Snapshot(
+            device: device,
+            volume: device.flatMap { systemVolume(of: $0.id) },
+            otherAudioActive: isOtherAudioActive(excludingPID: getpid())
+        )
     }
 
     /// 设置系统输出音量（设备支持时）
@@ -105,7 +146,7 @@ final class AudioSessionController {
 
     // MARK: - 设备与音量查询
 
-    static func currentOutputDevice() -> OutputDevice? {
+    nonisolated static func currentOutputDevice() -> OutputDevice? {
         let deviceID = defaultOutputDeviceID()
         guard deviceID != AudioObjectID(kAudioObjectUnknown), deviceID != 0 else { return nil }
         return OutputDevice(
@@ -116,7 +157,7 @@ final class AudioSessionController {
         )
     }
 
-    static func defaultOutputDeviceID() -> AudioObjectID {
+    nonisolated static func defaultOutputDeviceID() -> AudioObjectID {
         var address = AudioObjectPropertyAddress(
             mSelector: kAudioHardwarePropertyDefaultOutputDevice,
             mScope: kAudioObjectPropertyScopeGlobal,
@@ -131,7 +172,7 @@ final class AudioSessionController {
         return AudioObjectID(deviceID)
     }
 
-    static func deviceName(_ deviceID: AudioObjectID) -> String {
+    nonisolated static func deviceName(_ deviceID: AudioObjectID) -> String {
         var address = AudioObjectPropertyAddress(
             mSelector: kAudioObjectPropertyName,
             mScope: kAudioObjectPropertyScopeOutput,
@@ -146,7 +187,7 @@ final class AudioSessionController {
         return name as String
     }
 
-    static func nominalSampleRate(_ deviceID: AudioObjectID) -> Double {
+    nonisolated static func nominalSampleRate(_ deviceID: AudioObjectID) -> Double {
         var address = AudioObjectPropertyAddress(
             mSelector: kAudioDevicePropertyNominalSampleRate,
             mScope: kAudioObjectPropertyScopeOutput,
@@ -159,7 +200,7 @@ final class AudioSessionController {
         return rate
     }
 
-    static func outputChannelCount(_ deviceID: AudioObjectID) -> Int {
+    nonisolated static func outputChannelCount(_ deviceID: AudioObjectID) -> Int {
         var address = AudioObjectPropertyAddress(
             mSelector: kAudioDevicePropertyStreamConfiguration,
             mScope: kAudioObjectPropertyScopeOutput,
@@ -179,7 +220,7 @@ final class AudioSessionController {
         return buffers.reduce(0) { $0 + Int($1.mNumberChannels) }
     }
 
-    static func systemVolume(of deviceID: AudioObjectID) -> Double? {
+    nonisolated static func systemVolume(of deviceID: AudioObjectID) -> Double? {
         for element in [kAudioObjectPropertyElementMain, 1, 2] {
             var address = AudioObjectPropertyAddress(
                 mSelector: kAudioDevicePropertyVolumeScalar,
@@ -196,7 +237,7 @@ final class AudioSessionController {
     }
 
     /// 是否有其他进程正在向输出设备送音频（排除本进程与系统守护进程）
-    static func isOtherAudioActive(excludingPID pid: pid_t) -> Bool {
+    nonisolated static func isOtherAudioActive(excludingPID pid: pid_t) -> Bool {
         var address = AudioObjectPropertyAddress(
             mSelector: kAudioHardwarePropertyProcessObjectList,
             mScope: kAudioObjectPropertyScopeGlobal,
@@ -277,8 +318,8 @@ final class AudioSessionController {
         addListener(objectID: device.id, selector: kAudioDevicePropertyDeviceIsRunningSomewhere, scope: kAudioObjectPropertyScopeOutput)
     }
 
-    private func removeDeviceListeners() {
-        let device = output?.id
+    private func removeDeviceListeners(for deviceID: AudioObjectID? = nil) {
+        let device = deviceID ?? output?.id
         listeners.removeAll { listener in
             guard let device, listener.objectID == device else { return false }
             var address = listener.address
@@ -320,9 +361,7 @@ final class AudioSessionController {
     }
 
     private func poll() {
-        otherAudioActive = Self.isOtherAudioActive(excludingPID: getpid())
-        systemVolume = output.flatMap { Self.systemVolume(of: $0.id) }
-        evaluateInterruption()
+        refresh()
     }
 
     private func evaluateInterruption() {
