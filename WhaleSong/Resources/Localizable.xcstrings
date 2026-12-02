@@ -1,6 +1,28 @@
 {
   "sourceLanguage" : "zh-Hans",
   "strings" : {
+    "留空将使用「新歌单」" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave blank to use “New Playlist”."
+          }
+        }
+      }
+    },
+    "给歌单起个名字，之后可以随时重命名。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Give the playlist a name; you can rename it later."
+          }
+        }
+      }
+    },
     "曲目不存在" : {
       "extractionState" : "manual",
       "localizations" : {

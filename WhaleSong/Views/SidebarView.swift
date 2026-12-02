@@ -401,6 +401,7 @@ struct NewPlaylistSheet: View {
     var onCreate: (String) -> Bool
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
+    @FocusState private var nameFocused: Bool
 
     private var effectiveName: String {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -412,27 +413,72 @@ struct NewPlaylistSheet: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("新建歌单").font(.headline)
-            TextField("歌单名称", text: $name)
-                .textFieldStyle(.roundedBorder)
-            if nameTaken {
-                Text("已有同名歌单")
-                    .font(.caption)
-                    .foregroundStyle(.red)
-            }
-            HStack {
-                Button("取消") { dismiss() }
-                Button("创建") {
-                    if onCreate(effectiveName) { dismiss() }
+        VStack(spacing: 0) {
+            header
+            Divider()
+            VStack(alignment: .leading, spacing: 8) {
+                Text("歌单名称")
+                    .font(.subheadline.weight(.medium))
+                TextField("新歌单", text: $name)
+                    .textFieldStyle(.roundedBorder)
+                    .focused($nameFocused)
+                    .onSubmit(create)
+                if nameTaken {
+                    Label("已有同名歌单", systemImage: "exclamationmark.circle.fill")
+                        .font(.caption)
+                        .foregroundStyle(.red)
+                } else {
+                    Text("留空将使用「新歌单」")
+                        .font(.caption)
+                        .foregroundStyle(.tertiary)
+                        .opacity(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 1 : 0)
                 }
-                .keyboardShortcut(.defaultAction)
-                .disabled(nameTaken)
             }
-            .frame(maxWidth: .infinity)
+            .padding(20)
+            Divider()
+            footer
+        }
+        .frame(width: 400)
+        .onAppear { nameFocused = true }
+    }
+
+    private var header: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "music.note.list")
+                .font(.system(size: 22, weight: .medium))
+                .foregroundStyle(.tint)
+                .frame(width: 40, height: 40)
+                .background(.quaternary, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text("新建歌单")
+                    .font(.headline)
+                Text("给歌单起个名字，之后可以随时重命名。")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
         }
         .padding(20)
-        .frame(width: 320)
+    }
+
+    private var footer: some View {
+        HStack(spacing: 10) {
+            Spacer()
+            Button("取消") { dismiss() }
+                .keyboardShortcut(.cancelAction)
+            Button("创建", action: create)
+                .buttonStyle(.borderedProminent)
+                .keyboardShortcut(.defaultAction)
+                .disabled(nameTaken)
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 14)
+    }
+
+    private func create() {
+        guard !nameTaken else { return }
+        if onCreate(effectiveName) { dismiss() }
     }
 }
 
