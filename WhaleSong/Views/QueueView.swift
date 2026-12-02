@@ -34,7 +34,9 @@ struct QueueView: View {
                 }
             }
             .onAppear {
-                scrollToCurrentAfterLayout(proxy)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.02) {
+                    scrollToCurrent(proxy)
+                }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -57,14 +59,6 @@ struct QueueView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-    }
-
-    /// 展开时自动定位到当前曲目（等列表完成一次布局后再滚）
-    private func scrollToCurrentAfterLayout(_ proxy: ScrollViewProxy) {
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(80))
-            scrollToCurrent(proxy)
-        }
     }
 
     private func scrollToCurrent(_ proxy: ScrollViewProxy) {
