@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 实验 Q2：完整行视图 + List + onMove
+/// 「播放」界面里的播放列表：侧栏外观 + List 原生拖拽排序（整行拖动、系统插入指示线）
 struct NowPlayingQueueView: View {
     @Environment(PlayerController.self) private var player
     @Binding var isPresented: Bool
@@ -99,4 +99,10 @@ private struct NowPlayingQueueRow: View {
             Button("从播放列表移除") { player.removeFromQueue(at: index) }
         }
     }
+}
+
+#Preview("播放界面播放列表") {
+    NowPlayingQueueView(isPresented: .constant(true))
+        .previewEnvironment(currentTrack: true)
+        .frame(width: 320, height: 480)
 }
