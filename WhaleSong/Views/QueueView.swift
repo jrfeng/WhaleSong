@@ -123,16 +123,13 @@ private struct QueueRowView: View {
 
             if player.queueIndex == index {
                 MiniEqualizerView(isActive: player.isPlaying)
-                    .padding(.trailing, 10)
+                    .padding(.trailing, 4)
             }
 
-            Button {
-                player.removeFromQueue(at: index)
-            } label: {
-                Image(systemName: "minus.circle")
-            }
-            .buttonStyle(.borderless)
-            .help("从播放列表移除")
+            Text(track.durationText)
+                .font(.caption)
+                .monospacedDigit()
+                .foregroundStyle(.secondary)
         }
         .contentShape(.rect)
         .onTapGesture(count: 2) {
