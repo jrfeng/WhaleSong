@@ -297,6 +297,10 @@ struct SidebarView: View {
     private func beginRename(_ target: Playlist) {
         renameTarget = target
         renameText = target.name
+        // 弹窗出现后全选旧名字，方便直接输入新名字覆盖
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+            NSApp.sendAction(#selector(NSText.selectAll(_:)), to: nil, from: nil)
+        }
     }
 
     private func deletePlaylists(_ offsets: IndexSet) {
