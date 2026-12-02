@@ -27,7 +27,7 @@ struct PlayerBarView: View {
         }
         .padding(.horizontal, horizontalPadding)
         .padding(.vertical, 10)
-        .modifier(GlassPanelSurface(cornerRadius: 22, interactive: true))
+        .modifier(GlassPanelSurface(cornerRadius: 22, interactive: false))
         .background {
             GeometryReader { proxy in
                 Color.clear

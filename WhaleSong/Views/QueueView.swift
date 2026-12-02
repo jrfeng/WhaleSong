@@ -76,7 +76,7 @@ struct QueueView: View {
             ForEach(Array(player.queue.enumerated()), id: \.element.uid) { index, track in
                 QueueRowView(index: index, track: track)
                     .id(track.uid)
-                    
+                    .listRowInsets(EdgeInsets(top: 6, leading: 18, bottom: 6, trailing: 6))
             }
             .onMove { source, destination in
                 player.moveQueueItems(from: source, to: destination)
