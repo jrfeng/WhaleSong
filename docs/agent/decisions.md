@@ -70,6 +70,9 @@
 - 原来用 App 级 `NSEvent.addLocalMonitorForEvents(.mouseMoved)`，指针在 App 的任意窗口/区域移动都会唤出关闭按钮和控制区。
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
+### 28. 主窗口队列的收起按钮在左缘
+- `QueueView` 头部不再放关闭（xmark），改成和播放页一致的收起方式：ContentView 在 `.overlay(alignment: .trailing)` 里画一个 18×52 的 chevron 胶囊，`.padding(.trailing, 306)` 贴在队列左缘，`.transition(.opacity)` 跟随侧栏动画。
+
 ### 27. 两个播放列表的「定位」按钮
 - 主窗口 `QueueView` 和播放页 `NowPlayingQueueView` 的头部都有「定位」：外层包 `ScrollViewReader`，行上加 `.id(track.uid)`，点击时 `proxy.scrollTo(currentTrack.uid, anchor: .center)`，让当前播放曲目进入可视区。
 - 队列为空或没有当前曲目时按钮禁用。

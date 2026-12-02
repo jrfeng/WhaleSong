@@ -34,13 +34,6 @@ struct QueueView: View {
                 .help("定位到正在播放")
             Button("清空", role: .destructive) { player.clearQueue() }
                 .disabled(player.queue.isEmpty)
-            Button {
-                isPresented = false
-            } label: {
-                Image(systemName: "xmark")
-            }
-            .buttonStyle(.borderless)
-            .help("隐藏播放列表")
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)

@@ -109,6 +109,25 @@ struct ContentView: View {
                 .allowsHitTesting(false)
                 .animation(.snappy(duration: 0.28), value: showQueue)
         }
+        .overlay(alignment: .trailing) {
+            if showQueue {
+                Button {
+                    showQueue = false
+                } label: {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 18, height: 52)
+                        .background(.thinMaterial, in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .help("收起播放列表")
+                .accessibilityLabel("收起播放列表")
+                .padding(.trailing, 306)
+                .transition(.opacity)
+            }
+        }
+        .animation(.snappy(duration: 0.28), value: showQueue)
         .overlay(alignment: .bottom) {
             VStack(spacing: 8) {
                 ImportProgressOverlay()
