@@ -23,7 +23,7 @@
 **频谱样式设置:**
 
 <p align="center">
-  <img src="assets/screenshots/settings-spectrum.jpg" width="500" alt="Whale Song 主窗口">
+  <img src="assets/screenshots/settings-spectrum.jpg" width="500" alt="频谱样式设置">
 </p>
 
 ## 下载安装
@@ -58,7 +58,7 @@ xattr -dr com.apple.quarantine /Applications/WhaleSong.app
 
 **播放界面**
 
-- 主窗口内整窗展开，封面取色的极光 / 呼吸光背景
+- 主窗口内整窗展开，封面取色的极光背景
 - 七种频谱样式：镜像、方块、柱状、圆点、声波丝带、山峦、环形频谱（右键或设置里切换）
 - 鼠标移动时出现玻璃关闭按钮，`Esc` 退出；鼠标停止移动 5 秒后，进度条和播放控制自动淡出，移动鼠标恢复
 
@@ -71,13 +71,14 @@ xattr -dr com.apple.quarantine /Applications/WhaleSong.app
 
 - 控制中心、菜单栏显示「正在播放」，支持键盘媒体键
 - 输出设备、采样率、声道与设备切换实时显示
+- 断开 3.5mm 耳机或蓝牙耳机时自动暂停（设置 → 通用 → 耳机）
 - 其他 App 开始播放时自动暂停，结束后自动继续
 
 **界面与本地化**
 
 - 原生 SwiftUI；macOS 26 及以上用系统液态玻璃，旧系统回退到系统材质；跟随浅色 / 深色
 - 中文 / 英文界面，可在「设置 → 通用 → 语言」切换（重启生效）
-- 没有封面的曲目可选「首字符 + 渐变背景」占位，或切换回默认音符图标（设置 → 播放 → 封面占位）
+- 没有封面的曲目可选「首字符 + 渐变背景」占位，或切换回默认音符图标（设置 → 通用 → 封面占位）
 
 ## 从源码构建
 

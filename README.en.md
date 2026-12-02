@@ -58,7 +58,7 @@ Requires macOS 14 or later.
 
 **Now Playing**
 
-- Full-window overlay inside the main window, with aurora / breathing backgrounds colored from the artwork
+- Full-window overlay inside the main window, with aurora backgrounds colored from the artwork
 - Seven spectrum styles: mirrored, blocks, bars, dots, ribbon, ridges, radial — switch by right-clicking or in Settings
 - A glass close button appears when the pointer moves, and `Esc` exits; the progress bar and playback controls fade out after 5 seconds of pointer inactivity and come back on movement
 
@@ -71,13 +71,14 @@ Requires macOS 14 or later.
 
 - Now Playing in Control Center and the menu bar, plus keyboard media keys
 - Live output device, sample rate, channels, and device switching
+- Pauses when 3.5 mm or Bluetooth headphones disconnect (*Settings → General → Headphones*)
 - Automatically pauses when another app starts playing, and resumes when it stops
 
 **Interface and localization**
 
 - Native SwiftUI; system liquid glass on macOS 26+, falling back to system materials on older systems; follows light and dark appearance
 - Chinese and English interface, switchable in *Settings → General → Language* (takes effect after relaunch)
-- Tracks without artwork can use an initial + gradient placeholder, or the default note icon (*Settings → Playback → Artwork Placeholder*)
+- Tracks without artwork can use an initial + gradient placeholder, or the default note icon (*Settings → General → Artwork Placeholder*)
 
 ## Build from source
 
