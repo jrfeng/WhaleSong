@@ -55,6 +55,10 @@ struct QueueView: View {
             ForEach(Array(player.queue.enumerated()), id: \.element.uid) { index, track in
                 QueueRowView(index: index, track: track)
             }
+            .onMove { source, destination in
+                player.moveQueueItems(from: source, to: destination)
+            }
+            .moveDisabled(player.isShuffled)
             ListBottomSpacer()
         }
         .listStyle(.inset)
