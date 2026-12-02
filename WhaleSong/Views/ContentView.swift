@@ -99,15 +99,15 @@ struct ContentView: View {
         }
         .environment(\.playbackOverlayVisible, showNowPlaying)
         .overlay(alignment: .topTrailing) {
-            if showQueue {
-                Rectangle()
-                    .fill(Color(nsColor: .separatorColor))
-                    .frame(width: 1)
-                    .frame(maxHeight: .infinity)
-                    .padding(.trailing, 300)
-                    .ignoresSafeArea(.container, edges: .top)
-                    .allowsHitTesting(false)
-            }
+            Rectangle()
+                .fill(Color(nsColor: .separatorColor))
+                .frame(width: 1)
+                .frame(maxHeight: .infinity)
+                .padding(.trailing, showQueue ? 300 : 0)
+                .opacity(showQueue ? 1 : 0)
+                .ignoresSafeArea(.container, edges: .top)
+                .allowsHitTesting(false)
+                .animation(.snappy(duration: 0.28), value: showQueue)
         }
         .overlay(alignment: .bottom) {
             VStack(spacing: 8) {

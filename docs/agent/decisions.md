@@ -71,7 +71,8 @@
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
 ### 26. 主窗口队列的分隔线要通到顶
-- 队列左侧的分隔线不用 `HStack` 里的 `Divider`（只覆盖内容区、到不了工具栏下方），改成 NavigationSplitView 上的 `.overlay(alignment: .topTrailing)` 画 1pt 竖线，`.padding(.trailing, 300)` 对齐队列左缘，并 `.ignoresSafeArea(.container, edges: .top)`。
+- 队列左侧的分隔线不用 `HStack` 里的 `Divider`（只覆盖内容区、到不了工具栏下方），改成 NavigationSplitView 上的 `.overlay(alignment: .topTrailing)` 画 1pt 竖线，`.ignoresSafeArea(.container, edges: .top)`。
+- 分隔线用 `padding(.trailing, showQueue ? 300 : 0)` + `opacity` + `.animation(.snappy(duration: 0.28), value: showQueue)`，和队列侧栏的展开/收起动画同步。
 
 ### 25. 传输按钮的命中区域在 label 内
 - 播放页的圆形玻璃按钮把 `.frame(width:height:)`、`.contentShape(Circle())` 和玻璃都放在 Button 的 **label 内部**；放在 Button 外面的 `.frame` 只影响布局，命中区域仍只有图标本身，点玻璃边缘会没反应。
