@@ -4,14 +4,19 @@ import SwiftUI
 struct NowPlayingQueueView: View {
     @Environment(PlayerController.self) private var player
     @Binding var isPresented: Bool
+    @State private var selectedQueueIDs: Set<UUID> = []
 
     var body: some View {
         VStack(spacing: 0) {
             header
-            List {
+            List(selection: $selectedQueueIDs) {
                 ForEach(Array(player.queue.enumerated()), id: \.element.uid) { index, track in
                     NowPlayingQueueRow(index: index, track: track)
                 }
+                .onMove { source, destination in
+                    player.moveQueueItems(from: source, to: destination)
+                }
+                .moveDisabled(player.isShuffled)
             }
             .listStyle(.sidebar)
             .scrollContentBackground(.hidden)

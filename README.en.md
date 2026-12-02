@@ -52,7 +52,7 @@ Requires macOS 14 or later.
 
 - Queue, shuffle, and three repeat modes (off / all / one)
 - Floating player bar with progress, volume, mute, and favorite — content scrolls behind the glass
-- Queue sidebar: inspect, clear, remove, double-click to jump
+- Queue sidebar: inspect, clear, remove, drag to reorder, double-click to jump
 - Restores the last queue and playback position on launch (without auto-playing)
 
 **Now Playing**

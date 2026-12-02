@@ -226,6 +226,35 @@ final class PlayerController {
         orderPosition = 0
     }
 
+    /// 播放列表拖拽排序：只在非随机模式下可用，保持当前曲目与播放顺序
+    func moveQueueItems(from source: IndexSet, to destination: Int) {
+        guard !isShuffled, !queue.isEmpty, !source.isEmpty else { return }
+        let oldQueue = queue
+        var newQueue = queue
+        newQueue.move(fromOffsets: source, toOffset: destination)
+        guard newQueue.count == oldQueue.count else { return }
+
+        var newIndexByOld = [Int](repeating: 0, count: oldQueue.count)
+        var oldIndexByUID: [UUID: Int] = [:]
+        for (index, track) in oldQueue.enumerated() { oldIndexByUID[track.uid] = index }
+        for (newIndex, track) in newQueue.enumerated() {
+            if let oldIndex = oldIndexByUID[track.uid] {
+                newIndexByOld[oldIndex] = newIndex
+            }
+        }
+
+        queue = newQueue
+        if oldQueue.indices.contains(queueIndex) {
+            queueIndex = newIndexByOld[queueIndex]
+        }
+        playOrder = playOrder.map { oldIndex in
+            oldQueue.indices.contains(oldIndex) ? newIndexByOld[oldIndex] : oldIndex
+        }
+        // orderPosition 不变：playOrder 里“下一首是谁”的顺序没有变
+        persistQueue()
+        notifyPlaybackObserver()
+    }
+
     /// 把播放队列整体替换为某个列表（用于播放歌单/筛选结果）
     /// 从队列里移除一首（重排播放顺序，必要时推进当前曲目）
     func removeFromQueue(at index: Int) {
