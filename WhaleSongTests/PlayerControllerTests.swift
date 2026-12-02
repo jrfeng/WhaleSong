@@ -308,6 +308,42 @@ final class PlayerControllerTests: XCTestCase {
         XCTAssertEqual(player.queueIndex, 0)
     }
 
+    func testPreviousAfterReorderIgnoresThreeSecondRestart() async throws {
+        let a = try makeTrack(name: "a.wav", seconds: 30)
+        let b = try makeTrack(name: "b.wav", seconds: 30)
+        let c = try makeTrack(name: "c.wav", seconds: 30)
+        let d = try makeTrack(name: "d.wav", seconds: 30)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.play(list: [a, b, c, d], startAt: 2)
+        XCTAssertEqual(player.currentTrack?.uid, c.uid)
+
+        player.seek(10)
+        _ = await waitUntil { player.currentTime > 3 }
+
+        // 把当前曲目下面的 d 拖到它上面
+        player.moveQueueItems(from: IndexSet(integer: 3), to: 2)
+        XCTAssertEqual(player.queue.map(\.uid), [a.uid, b.uid, d.uid, c.uid])
+        XCTAssertEqual(player.queueIndex, 3)
+
+        // 即使已经播过 3 秒，拖拽后的第一次“上一曲”也应回到 d
+        player.playPrevious()
+        XCTAssertEqual(player.currentTrack?.uid, d.uid)
+    }
+
+    func testPreviousRestartsCurrentAfterThreeSeconds() async throws {
+        let a = try makeTrack(name: "a.wav", seconds: 30)
+        let b = try makeTrack(name: "b.wav", seconds: 30)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.play(list: [a, b], startAt: 1)
+
+        player.seek(10)
+        _ = await waitUntil { player.currentTime > 3 }
+
+        player.playPrevious()
+        XCTAssertEqual(player.currentTrack?.uid, b.uid, "没有拖拽时应保持 >3 秒重播当前曲目")
+        _ = await waitUntil { player.currentTime < 1 }
+    }
+
     func testQueueIsPersistedAndRestored() throws {
         let t1 = try makeTrack(name: "one.wav", seconds: 2)
         let t2 = try makeTrack(name: "two.wav", seconds: 1)

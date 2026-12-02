@@ -27,6 +27,8 @@ final class PlayerController {
     let spectrum = SpectrumAnalyzer()
     private var timeObserverToken: Any?
     private var isSeeking = false
+    /// 拖拽排序后，下一次“上一曲”优先回到上一首，而不是按 >3 秒规则重播当前曲目
+    private var previousAfterReorder = false
     private let context: ModelContext
     private let defaults: UserDefaults
 
@@ -66,6 +68,7 @@ final class PlayerController {
         let playable = list.filter { $0.exists }
         guard !playable.isEmpty else { return }
         let safeIndex = min(max(index, 0), playable.count - 1)
+        previousAfterReorder = false
         queue = playable
         queueIndex = safeIndex
         loadCurrent()
@@ -94,6 +97,7 @@ final class PlayerController {
 
     func playNext() {
         guard !queue.isEmpty else { return }
+        previousAfterReorder = false
         if repeatMode == .one {
             seek(0)
             player.play()
@@ -126,7 +130,9 @@ final class PlayerController {
 
     func playPrevious() {
         guard !queue.isEmpty else { return }
-        if currentTime > 3 {
+        let goToPreviousItem = previousAfterReorder
+        previousAfterReorder = false
+        if currentTime > 3 && !goToPreviousItem {
             seek(0)
             return
         }
@@ -230,6 +236,7 @@ final class PlayerController {
 
         queue = newQueue
         updatePlayPosition(from: from, to: toPosition)
+        previousAfterReorder = true
         persistQueue()
         notifyPlaybackObserver()
     }
@@ -282,6 +289,7 @@ final class PlayerController {
     }
 
     func clearQueue() {
+        previousAfterReorder = false
         queue = []
         queueIndex = 0
         currentTrack = nil

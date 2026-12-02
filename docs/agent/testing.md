@@ -8,7 +8,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
   -configuration Debug -derivedDataPath build/DiagDerived test
 ```
 
-当前 **91 个用例，全绿**。测试宿主是 App 本体，跑完可能残留进程：
+当前 **93 个用例，全绿**。测试宿主是 App 本体，跑完可能残留进程：
 
 ```bash
 pkill -9 -f "DerivedData.*WhaleSong.app/Contents/MacOS" 2>/dev/null
