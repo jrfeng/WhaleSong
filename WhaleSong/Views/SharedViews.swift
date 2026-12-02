@@ -55,8 +55,45 @@ struct ArtworkImage: View {
         ArtworkPlaceholderStyle.defaultStyle.rawValue
 
     var body: some View {
+        ArtworkImageContent(
+            data: data,
+            size: size,
+            symbol: symbol,
+            title: title,
+            placeholderStyle: placeholderStyle
+        )
+        .equatable()
+    }
+
+    private var placeholderStyle: ArtworkPlaceholderStyle {
+        ArtworkPlaceholderStyle(rawValue: placeholderStyleRaw) ?? ArtworkPlaceholderStyle.defaultStyle
+    }
+}
+
+/// 封面内容单独成 Equatable 视图：父视图因为显示/隐藏按钮而重绘时，
+/// 只要输入没变就跳过重建 Image，避免封面在过渡动画里闪一下。
+private struct ArtworkImageContent: View, Equatable {
+    let data: Data?
+    let size: CGFloat
+    let symbol: String
+    let title: String
+    let placeholderStyle: ArtworkPlaceholderStyle
+
+    /// 缓存解码后的图片，避免每次重绘都重新 NSImage(data:)
+    @State private var cachedImage: NSImage?
+    @State private var cachedData: Data?
+
+    static func == (lhs: ArtworkImageContent, rhs: ArtworkImageContent) -> Bool {
+        lhs.data == rhs.data
+            && lhs.size == rhs.size
+            && lhs.symbol == rhs.symbol
+            && lhs.title == rhs.title
+            && lhs.placeholderStyle == rhs.placeholderStyle
+    }
+
+    var body: some View {
         Group {
-            if let data, let image = NSImage(data: data) {
+            if let image = resolvedImage {
                 Image(nsImage: image)
                     .resizable()
                     .interpolation(.medium)
@@ -69,10 +106,19 @@ struct ArtworkImage: View {
         }
         .frame(width: size, height: size)
         .clipShape(.rect(cornerRadius: size * 0.12))
+        .onAppear(perform: cacheImageIfNeeded)
+        .onChange(of: data) { _, _ in cacheImageIfNeeded() }
     }
 
-    private var placeholderStyle: ArtworkPlaceholderStyle {
-        ArtworkPlaceholderStyle(rawValue: placeholderStyleRaw) ?? ArtworkPlaceholderStyle.defaultStyle
+    private var resolvedImage: NSImage? {
+        if cachedData == data { return cachedImage }
+        return data.flatMap(NSImage.init(data:))
+    }
+
+    private func cacheImageIfNeeded() {
+        guard cachedData != data else { return }
+        cachedData = data
+        cachedImage = data.flatMap(NSImage.init(data:))
     }
 
     private var symbolPlaceholder: some View {

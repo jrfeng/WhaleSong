@@ -8,6 +8,7 @@ struct NowPlayingView: View {
     @State private var showQueue = false
 
     @State private var auroraPalette = ArtworkPalette.fallback
+    @State private var backdropImage: NSImage?
     @State private var escapeMonitor: Any?
     @State private var clickMonitor: Any?
     @State private var closeVisible = false
@@ -118,12 +119,17 @@ struct NowPlayingView: View {
         }
         .onChange(of: player.currentTrack?.uid) { _, _ in
             updateAuroraPalette()
+            backdropImage = player.currentTrack?.artworkData.flatMap(NSImage.init(data:))
         }
         .onChange(of: placeholderStyleRaw) { _, _ in
             updateAuroraPalette()
         }
+        .onChange(of: player.currentTrack?.artworkData) { _, data in
+            backdropImage = data.flatMap(NSImage.init(data:))
+        }
         .onAppear {
             updateAuroraPalette()
+            backdropImage = player.currentTrack?.artworkData.flatMap(NSImage.init(data:))
 
             let mainWindow = NSApp.windows.first { $0.identifier?.rawValue.hasPrefix("main") == true }
             mainWindow?.acceptsMouseMovedEvents = true
@@ -226,8 +232,8 @@ struct NowPlayingView: View {
     private var background: some View {
         ZStack {
             Color(nsColor: .windowBackgroundColor)
-            if let data = player.currentTrack?.artworkData, let image = NSImage(data: data) {
-                Image(nsImage: image)
+            if let backdropImage {
+                Image(nsImage: backdropImage)
                     .resizable()
                     .scaledToFill()
                     .blur(radius: 80)
