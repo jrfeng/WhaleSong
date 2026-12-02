@@ -37,6 +37,10 @@ struct TrackListView: View {
         if case .playlist = selection {
             _usesPlaylistOrder = State(initialValue: true)
         }
+        if case .library(.mostPlayed) = selection {
+            _sortKey = State(initialValue: .playCount)
+            _ascending = State(initialValue: false)
+        }
     }
 
     // MARK: - 数据
@@ -73,7 +77,7 @@ struct TrackListView: View {
         if usesPlaylistOrder, currentPlaylist != nil {
             return result
         }
-        result.sort { sortKey.isOrderedBefore($0, $1, ascending: ascending) }
+        result.sort { effectiveSortKey.isOrderedBefore($0, $1, ascending: ascending) }
         return result
     }
 
@@ -84,10 +88,16 @@ struct TrackListView: View {
             && search.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
-    private var showsPlayCount: Bool {
+    private var isMostPlayed: Bool {
         if case .library(.mostPlayed) = selection { return true }
         return false
     }
+
+    private var effectiveSortKey: TrackSortKey {
+        isMostPlayed ? .playCount : sortKey
+    }
+
+    private var showsPlayCount: Bool { isMostPlayed }
 
     private var selectedTracks: [Track] {
         visibleTracks.filter { selectedIDs.contains($0.uid) }
@@ -351,9 +361,10 @@ struct TrackListView: View {
                 }
                 ForEach(TrackSortKey.allCases) { key in
                     Toggle(key.label, isOn: Binding(
-                        get: { !usesPlaylistOrder && sortKey == key },
+                        get: { !usesPlaylistOrder && effectiveSortKey == key },
                         set: { if $0 { sortKey = key; usesPlaylistOrder = false; saveSortPreference() } }
                     ))
+                    .disabled(isMostPlayed && key != .playCount)
                 }
                 Divider()
                 Toggle("升序排列", isOn: Binding(
@@ -367,7 +378,7 @@ struct TrackListView: View {
             } label: {
                 Label("排序", systemImage: "arrow.up.arrow.down")
             }
-            .help("排序：\(usesPlaylistOrder ? String(localized: "默认顺序") : sortKey.label)")
+            .help("排序：\(usesPlaylistOrder ? String(localized: "默认顺序") : effectiveSortKey.label)")
 
             Menu {
                 Button(role: .destructive) {
@@ -427,7 +438,17 @@ struct TrackListView: View {
             usesPlaylistOrder = false
             sortKey = TrackSortKey(rawValue: folder.sortKeyRaw ?? "") ?? .title
             ascending = folder.sortAscending
-        case .library, .album, .artist:
+        case .library(let filter):
+            usesPlaylistOrder = false
+            let defaults = UserDefaults.standard
+            if filter == .mostPlayed {
+                sortKey = .playCount
+                ascending = defaults.object(forKey: sortAscendingDefaultsKey) as? Bool ?? false
+            } else {
+                sortKey = TrackSortKey(rawValue: defaults.string(forKey: sortDefaultsKey) ?? "") ?? .title
+                ascending = defaults.object(forKey: sortAscendingDefaultsKey) as? Bool ?? true
+            }
+        case .album, .artist:
             usesPlaylistOrder = false
             let defaults = UserDefaults.standard
             sortKey = TrackSortKey(rawValue: defaults.string(forKey: sortDefaultsKey) ?? "") ?? .title
@@ -452,7 +473,7 @@ struct TrackListView: View {
             try? context.save()
         case .library, .album, .artist:
             let defaults = UserDefaults.standard
-            defaults.set(sortKey.rawValue, forKey: sortDefaultsKey)
+            defaults.set(effectiveSortKey.rawValue, forKey: sortDefaultsKey)
             defaults.set(ascending, forKey: sortAscendingDefaultsKey)
         }
     }
