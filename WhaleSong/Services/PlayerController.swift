@@ -243,14 +243,15 @@ final class PlayerController {
             }
         }
 
+        guard oldQueue.indices.contains(queueIndex) else { return }
+        let newIndex = newIndexByOld[queueIndex]
+
         queue = newQueue
-        if oldQueue.indices.contains(queueIndex) {
-            queueIndex = newIndexByOld[queueIndex]
-        }
-        playOrder = playOrder.map { oldIndex in
-            oldQueue.indices.contains(oldIndex) ? newIndexByOld[oldIndex] : oldIndex
-        }
-        // orderPosition 不变：playOrder 里“下一首是谁”的顺序没有变
+        queueIndex = newIndex
+        // 拖拽只在顺序播放时可用，播放顺序就是新的队列顺序；
+        // 当前曲目在新队列里的位置就是“播到哪了”，下一首也随之更新
+        playOrder = Array(0..<queue.count)
+        orderPosition = newIndex
         persistQueue()
         notifyPlaybackObserver()
     }

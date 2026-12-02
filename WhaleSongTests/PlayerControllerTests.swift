@@ -117,6 +117,27 @@ final class PlayerControllerTests: XCTestCase {
         XCTAssertEqual(player.currentTrack?.uid, t3.uid, "拖拽后下一首仍应是原来的下一首")
     }
 
+    func testMoveQueueItemsRecomputesNextTrackFromNewOrder() throws {
+        let a = try makeTrack(name: "a.wav", seconds: 1)
+        let b = try makeTrack(name: "b.wav", seconds: 1)
+        let c = try makeTrack(name: "c.wav", seconds: 1)
+        let d = try makeTrack(name: "d.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+
+        player.play(list: [a, b, c, d], startAt: 1)
+        XCTAssertEqual(player.currentTrack?.uid, b.uid)
+
+        // 把原来的“下一首” c 拖到最前面：新顺序 c, a, b, d
+        player.moveQueueItems(from: IndexSet(integer: 2), to: 0)
+
+        XCTAssertEqual(player.queue.map(\.uid), [c.uid, a.uid, b.uid, d.uid])
+        XCTAssertEqual(player.currentTrack?.uid, b.uid)
+        XCTAssertEqual(player.queueIndex, 2, "当前曲目索引应指向新位置")
+
+        player.playNext()
+        XCTAssertEqual(player.currentTrack?.uid, d.uid, "下一首应按拖拽后的新顺序")
+    }
+
     func testMoveQueueItemsIsIgnoredWhileShuffled() throws {
         let t1 = try makeTrack(name: "a.wav", seconds: 1)
         let t2 = try makeTrack(name: "b.wav", seconds: 1)
