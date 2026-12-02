@@ -2,6 +2,11 @@ import AppKit
 import SwiftData
 import SwiftUI
 
+/// 设置选项卡：用稳定的 id 保存选择，避免增删 tab 后落到错误的页
+private enum SettingsTab: String {
+    case general, library, audio, about
+}
+
 /// 设置窗口（⌘,）
 struct SettingsView: View {
     @Query private var tracks: [Track]
@@ -12,17 +17,25 @@ struct SettingsView: View {
     @AppStorage(SpectrumStyle.defaultsKey) private var spectrumStyle = SpectrumStyle.defaultStyle.rawValue
     @AppStorage(ArtworkPlaceholderStyle.defaultsKey) private var artworkPlaceholder = ArtworkPlaceholderStyle.defaultStyle.rawValue
     @AppStorage(AppLanguage.defaultsKey) private var languageRaw = AppLanguage.system.rawValue
+    @AppStorage("settings.selectedTab") private var selectedTab = SettingsTab.general.rawValue
     @State private var showRestartAlert = false
 
     var body: some View {
-        TabView {
+        TabView(selection: Binding(
+            get: { SettingsTab(rawValue: selectedTab) ?? .general },
+            set: { selectedTab = $0.rawValue }
+        )) {
             generalTab
+                .tag(SettingsTab.general)
                 .tabItem { Label("通用", systemImage: "gearshape") }
             libraryTab
+                .tag(SettingsTab.library)
                 .tabItem { Label("资料库", systemImage: "music.note.list") }
             AudioSettingsView()
+                .tag(SettingsTab.audio)
                 .tabItem { Label("音频", systemImage: "waveform") }
             aboutTab
+                .tag(SettingsTab.about)
                 .tabItem { Label("关于", systemImage: "info.circle") }
         }
         .frame(width: 620, height: 560)
