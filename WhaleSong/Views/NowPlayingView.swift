@@ -379,6 +379,15 @@ struct NowPlayingView: View {
                     .foregroundStyle(.tertiary)
                     .lineLimit(1)
             }
+            if let track = player.currentTrack, !track.fileFormat.isEmpty {
+                Text("\(track.fileFormat.uppercased()) · \(NumberFormatting.sampleRate(track.sampleRate))")
+                    .font(.caption2.weight(.medium))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 4)
+                    .background(.quaternary, in: Capsule())
+                    .padding(.top, 4)
+            }
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: 520)
