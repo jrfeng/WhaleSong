@@ -85,7 +85,7 @@ struct NowPlayingView: View {
                             .font(.system(size: 11, weight: .semibold))
                             .foregroundStyle(.secondary)
                             .frame(width: 18, height: 52)
-                            .background(.thinMaterial, in: Capsule())
+                            .modifier(GlassPanelSurface(cornerRadius: 9, interactive: true))
                     }
                     .buttonStyle(.plain)
                     .help("收起播放列表")
