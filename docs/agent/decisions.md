@@ -71,7 +71,7 @@
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
 ### 21. 播放列表（队列）拖拽排序
-- 主窗口右侧栏的 `QueueView` 用标准的 `List + ForEach.onMove`（方案 A）：原生拖拽、原生插入指示线，随机模式下 `moveDisabled`。
+- 主窗口右侧栏的 `QueueView` 用标准的 `List + ForEach.onMove`（方案 A）：原生拖拽、原生插入指示线；随机模式也允许拖拽。
 - 播放页 overlay 里的 `NowPlayingQueueView` 也试过同一套，但拖拽在 overlay 上下文里不触发；目前暂用 `ScrollView + LazyVStack` + 行尾手柄的自定义方案。之后两处应统一/重构，避免两套实现。
 
 ### 19. 播放界面控制按钮的液态玻璃方案

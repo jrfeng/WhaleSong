@@ -228,8 +228,7 @@ final class PlayerController {
 
     /// 播放列表拖拽排序：只在非随机模式下可用，保持当前曲目跟随条目移动
     func moveQueueItems(from source: IndexSet, to destination: Int) {
-        guard !isShuffled,
-              !queue.isEmpty,
+        guard !queue.isEmpty,
               source.count == 1,
               let from = source.first,
               queue.indices.contains(from),
@@ -244,11 +243,24 @@ final class PlayerController {
 
         queue = newQueue
         updatePlayPosition(from: from, to: toPosition)
-        // 拖拽只在顺序播放时可用，播放顺序就是新的队列顺序
-        playOrder = Array(0..<queue.count)
-        orderPosition = queueIndex
+        if isShuffled {
+            // 随机播放：保留已经排好的随机顺序，只把下标跟着条目挪动
+            playOrder = playOrder.map { remappedQueueIndex($0, from: from, to: toPosition) }
+        } else {
+            // 顺序播放：播放顺序就是新的队列顺序
+            playOrder = Array(0..<queue.count)
+            orderPosition = queueIndex
+        }
         persistQueue()
         notifyPlaybackObserver()
+    }
+
+    /// 单条移动后，任意旧下标在新队列里的位置
+    private func remappedQueueIndex(_ index: Int, from fromPosition: Int, to toPosition: Int) -> Int {
+        if index == fromPosition { return toPosition }
+        if fromPosition < index && index <= toPosition { return index - 1 }
+        if toPosition <= index && index < fromPosition { return index + 1 }
+        return index
     }
 
     /// 与 SnowPlayer 的 `updatePlayPosition(fromPosition:toPosition:)` 一致：

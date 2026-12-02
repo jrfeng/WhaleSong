@@ -58,7 +58,6 @@ struct QueueView: View {
             .onMove { source, destination in
                 player.moveQueueItems(from: source, to: destination)
             }
-            .moveDisabled(player.isShuffled)
             ListBottomSpacer()
         }
         .listStyle(.inset)

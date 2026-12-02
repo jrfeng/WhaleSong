@@ -19,7 +19,6 @@ struct NowPlayingQueueView: View {
                             index: index,
                             track: track,
                             onDragChanged: { translation in
-                                guard !player.isShuffled else { return }
                                 draggingTrackID = track.uid
                                 dragOffset = translation
                             },
@@ -28,8 +27,7 @@ struct NowPlayingQueueView: View {
                                     draggingTrackID = nil
                                     dragOffset = 0
                                 }
-                                guard !player.isShuffled,
-                                      let from = player.queue.firstIndex(where: { $0.uid == track.uid }) else { return }
+                                guard let from = player.queue.firstIndex(where: { $0.uid == track.uid }) else { return }
                                 let steps = Int((translation / rowHeight).rounded())
                                 guard steps != 0 else { return }
                                 let target = min(max(from + steps, 0), player.queue.count - 1)

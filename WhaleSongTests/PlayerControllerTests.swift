@@ -198,19 +198,23 @@ final class PlayerControllerTests: XCTestCase {
         XCTAssertEqual(player.currentTrack?.uid, a.uid, "列表循环下应回到第一首")
     }
 
-    func testMoveQueueItemsIsIgnoredWhileShuffled() throws {
-        let t1 = try makeTrack(name: "a.wav", seconds: 1)
-        let t2 = try makeTrack(name: "b.wav", seconds: 1)
-        let t3 = try makeTrack(name: "c.wav", seconds: 1)
+    func testMoveQueueItemsWorksWhileShuffled() throws {
+        let a = try makeTrack(name: "a.wav", seconds: 1)
+        let b = try makeTrack(name: "b.wav", seconds: 1)
+        let c = try makeTrack(name: "c.wav", seconds: 1)
+        let d = try makeTrack(name: "d.wav", seconds: 1)
         let player = PlayerController(context: context, defaults: defaults)
 
-        player.play(list: [t1, t2, t3], startAt: 0)
+        player.play(list: [a, b, c, d], startAt: 0)
         player.toggleShuffle()
-        let before = player.queue.map(\.uid)
+        XCTAssertTrue(player.isShuffled)
 
-        player.moveQueueItems(from: IndexSet(integer: 0), to: 3)
+        // 随机模式下把 c 拖到最前：队列顺序应改变，当前曲目 a 的下标跟着挪到 1
+        player.moveQueueItems(from: IndexSet(integer: 2), to: 0)
 
-        XCTAssertEqual(player.queue.map(\.uid), before, "随机模式下不允许通过拖拽改变队列")
+        XCTAssertEqual(player.queue.map(\.uid), [c.uid, a.uid, b.uid, d.uid])
+        XCTAssertEqual(player.currentTrack?.uid, a.uid)
+        XCTAssertEqual(player.queueIndex, 1, "当前曲目下标应跟随条目移动")
     }
 
     func testRepeatOneRestartsCurrentTrack() async throws {
