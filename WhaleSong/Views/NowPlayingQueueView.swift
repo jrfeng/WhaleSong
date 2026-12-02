@@ -50,6 +50,7 @@ struct NowPlayingQueueView: View {
             Spacer()
             Button("定位") { scrollToCurrent(proxy) }
                 .disabled(player.currentTrack == nil || player.queue.isEmpty)
+                .buttonStyle(.borderedProminent)
                 .help("定位到正在播放")
             Button("清空", role: .destructive) { player.clearQueue() }
                 .disabled(player.queue.isEmpty)
