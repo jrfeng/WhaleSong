@@ -35,8 +35,9 @@ Whale Song（鲸歌）：macOS 本地音乐播放器，SwiftUI + SwiftData + AVF
    ```
    `project.pbxproj` 是脚本生成的，不是 Xcode 自动维护的。
 3. **分支约定**：日常开发在 `dev`，**`dev` 的推送由代理自行决定**；`main` 只在发版时合并，**合并前必须得到用户明确同意**。
-4. **UI 用原生 SwiftUI**：`NavigationSplitView`、`List(selection:)`、`Form`、工具栏、SF Symbols。不要自绘图标、不要彩色渐变占位图（用户明确要求过）。
-5. **不要动已验证的窗口行为**：见 [decisions.md](docs/agent/decisions.md)，尤其是「播放界面是主窗口内 overlay」「主窗口是 `WindowGroup`」「不要给根视图加 `.frame(minWidth:)` / 全局 `.animation`」。
+4. **AI 提交身份**：提交时用 `git -c user.name="AI-Assistant" -c user.email="$(git config user.email)" commit -m "…"`。`user.name` 固定为 `"AI-Assistant"`，`user.email` 保持仓库已有邮箱；不要改全局/仓库配置，也不要把邮箱写死。
+5. **UI 用原生 SwiftUI**：`NavigationSplitView`、`List(selection:)`、`Form`、工具栏、SF Symbols。不要自绘图标、不要彩色渐变占位图（用户明确要求过）。
+6. **不要动已验证的窗口行为**：见 [decisions.md](docs/agent/decisions.md)，尤其是「播放界面是主窗口内 overlay」「主窗口是 `WindowGroup`」「不要给根视图加 `.frame(minWidth:)` / 全局 `.animation`」。
 
 ## 4. 常用命令
 

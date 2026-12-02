@@ -60,7 +60,19 @@ python3 Tools/generate_project.py
 
 注意：**`xcodebuild` 不会回写 catalog**，只有 Xcode GUI 会（还会改写格式）；提交前确认 `.xcstrings` 的 diff 只包含本次文案。
 
-## 7. 发版
+## 7. 提交身份
+
+AI 提交时用一次性 `-c` 覆盖作者名，不要改全局或仓库配置：
+
+```bash
+git -c user.name="AI-Assistant" -c user.email="$(git config user.email)" commit -m "message"
+```
+
+- `user.name` 固定为 `AI-Assistant`
+- `user.email` 使用仓库已有的邮箱（用 `$(git config user.email)` 读取），不要写死、不要修改配置
+- 合并、打 tag 等其它 git 操作不需要覆盖身份
+
+## 8. 发版
 
 前置：`dev` 上功能完成、测试全绿、**用户明确同意发版**。
 
@@ -94,7 +106,7 @@ ditto -c -k --keepParent build/WhaleSong.app build/WhaleSong-X.Y.zip
 
 发布记录（0.1、0.2 的 Release 链接）在 README 底部。
 
-## 8. 排障
+## 9. 排障
 
 | 现象 | 原因 / 解法 |
 |---|---|
