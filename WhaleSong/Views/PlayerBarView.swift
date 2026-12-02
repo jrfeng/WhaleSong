@@ -115,6 +115,7 @@ struct PlayerBarView: View {
                 Button(action: player.togglePlay) {
                     Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
                         .font(.system(size: 30, weight: .medium))
+                        .frame(minWidth: 36)
                 }
                 .buttonStyle(.borderless)
                 .help("播放 / 暂停")
