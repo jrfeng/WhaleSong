@@ -341,22 +341,17 @@ struct TrackListView: View {
 
             Menu {
                 if currentPlaylist != nil {
-                    Button {
-                        usesPlaylistOrder = true
-                    } label: {
-                        if usesPlaylistOrder {
-                            Label("默认顺序", systemImage: "checkmark")
-                        } else {
-                            Text("默认顺序")
-                        }
-                    }
+                    Toggle("默认顺序", isOn: Binding(
+                        get: { usesPlaylistOrder },
+                        set: { if $0 { usesPlaylistOrder = true } }
+                    ))
                     Divider()
                 }
                 ForEach(TrackSortKey.allCases) { key in
-                    Button(key.label) {
-                        sortKey = key
-                        usesPlaylistOrder = false
-                    }
+                    Toggle(key.label, isOn: Binding(
+                        get: { !usesPlaylistOrder && sortKey == key },
+                        set: { if $0 { sortKey = key; usesPlaylistOrder = false } }
+                    ))
                 }
                 Divider()
                 Toggle("升序排列", isOn: Binding(
