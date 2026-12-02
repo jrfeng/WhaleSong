@@ -4,22 +4,54 @@ import SwiftUI
 struct NowPlayingQueueView: View {
     @Environment(PlayerController.self) private var player
     @Binding var isPresented: Bool
-    @State private var selectedQueueIDs: Set<UUID> = []
+    @State private var draggingTrackID: UUID?
+    @State private var dragOffset: CGFloat = 0
+
+    private let rowHeight: CGFloat = 40
 
     var body: some View {
         VStack(spacing: 0) {
             header
-            List(selection: $selectedQueueIDs) {
-                ForEach(Array(player.queue.enumerated()), id: \.element.uid) { index, track in
-                    NowPlayingQueueRow(index: index, track: track)
+            ScrollView {
+                LazyVStack(spacing: 0) {
+                    ForEach(Array(player.queue.enumerated()), id: \.element.uid) { index, track in
+                        NowPlayingQueueRow(
+                            index: index,
+                            track: track,
+                            onDragChanged: { translation in
+                                guard !player.isShuffled else { return }
+                                draggingTrackID = track.uid
+                                dragOffset = translation
+                            },
+                            onDragEnded: { translation in
+                                defer {
+                                    draggingTrackID = nil
+                                    dragOffset = 0
+                                }
+                                guard !player.isShuffled,
+                                      let from = player.queue.firstIndex(where: { $0.uid == track.uid }) else { return }
+                                let steps = Int((translation / rowHeight).rounded())
+                                guard steps != 0 else { return }
+                                let target = min(max(from + steps, 0), player.queue.count - 1)
+                                guard target != from else { return }
+                                player.moveQueueItems(
+                                    from: IndexSet(integer: from),
+                                    to: target > from ? target + 1 : target
+                                )
+                            }
+                        )
+                        .frame(height: rowHeight)
+                        .background {
+                            if draggingTrackID == track.uid {
+                                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                    .fill(.tint.opacity(0.12))
+                            }
+                        }
+                        .zIndex(draggingTrackID == track.uid ? 1 : 0)
+                    }
                 }
-                .onMove { source, destination in
-                    player.moveQueueItems(from: source, to: destination)
-                }
-                .moveDisabled(player.isShuffled)
+                .padding(.horizontal, 8)
             }
-            .listStyle(.sidebar)
-            .scrollContentBackground(.hidden)
             .overlay {
                 if player.queue.isEmpty {
                     ContentUnavailableView {
@@ -57,6 +89,8 @@ private struct NowPlayingQueueRow: View {
     @Environment(PlayerController.self) private var player
     let index: Int
     let track: Track
+    var onDragChanged: (CGFloat) -> Void = { _ in }
+    var onDragEnded: (CGFloat) -> Void = { _ in }
 
     private var isCurrent: Bool { player.queueIndex == index }
 
@@ -92,6 +126,21 @@ private struct NowPlayingQueueRow: View {
                 .font(.caption)
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
+
+            Image(systemName: "line.3.horizontal")
+                .font(.system(size: 9, weight: .semibold))
+                .foregroundStyle(.tertiary)
+                .padding(.leading, 2)
+                .padding(.vertical, 6)
+                .padding(.trailing, 4)
+                .contentShape(.rect)
+                .highPriorityGesture(
+                    DragGesture(minimumDistance: 2)
+                        .onChanged { onDragChanged($0.translation.height) }
+                        .onEnded { onDragEnded($0.translation.height) }
+                )
+                .help("拖动调整顺序")
+                .accessibilityLabel("拖动排序")
         }
         .contentShape(.rect)
         .onTapGesture(count: 2) {

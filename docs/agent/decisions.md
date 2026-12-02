@@ -71,14 +71,10 @@
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
 ### 21. 播放列表（队列）拖拽排序
-- 队列侧栏用 `List(selection:)` + `ForEach.onMove`，和曲目列表同一套模式（macOS 上无 selection 的 List 拖拽不生效）。
-- 拖拽只在非随机模式下可用（`moveDisabled(player.isShuffled)`）：随机时 `playOrder` 才是播放顺序，改 `queue` 顺序没有意义。
-- `moveQueueItems` 会同步重映射 `queueIndex` 与 `playOrder`，保持当前曲目和“下一首是谁”不变，并持久化队列。
-
-### 20. 歌单内曲目用「默认顺序」+ 拖拽排序
-- 歌单默认按 `Playlist.trackIDs` 的顺序展示（`usesPlaylistOrder`），其它列表仍按列排序；排序菜单里歌单多一个「默认顺序」选项。
-- 只有「歌单 + 默认顺序 + 未搜索」时 `List` 的 `.onMove` 才可用；拖拽后按可见顺序重写 `trackIDs`，丢失文件对应的 id 保留在原位。
-- 搜索、或切到标题/艺术家等排序时禁用拖拽，避免把“排序后的下标”误写回歌单顺序。
+- 队列侧栏不再用 `List`：macOS 的 `NSTableView` 会吞掉行上的拖拽事件（`onMove`、`onDrag`、`DragGesture` 都试过，均不触发），改用 `ScrollView + LazyVStack`。
+- 每行右侧有一个「≡」拖拽手柄，`DragGesture` 只挂在这个手柄上，避免和滚动冲突；按 `translation / 40pt` 计算移动几行。
+- 只在非随机模式下可用：随机时 `playOrder` 才是播放顺序，改 `queue` 没有意义。
+- `moveQueueItems` 同步重映射 `queueIndex` 与 `playOrder`，保持当前曲目和「下一首是谁」不变，并持久化队列。
 
 ### 19. 播放界面控制按钮的液态玻璃方案
 - 底部 7 个控制按钮统一加圆形玻璃底：复用 `GlassCircleButton`（macOS 26 用 `.glassEffect(.regular.interactive())`，旧系统回退 `.regularMaterial`）。
