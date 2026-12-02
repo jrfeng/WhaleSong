@@ -84,6 +84,11 @@ struct TrackListView: View {
             && search.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
+    private var showsPlayCount: Bool {
+        if case .library(.mostPlayed) = selection { return true }
+        return false
+    }
+
     private var selectedTracks: [Track] {
         visibleTracks.filter { selectedIDs.contains($0.uid) }
     }
@@ -192,7 +197,7 @@ struct TrackListView: View {
                 Array(visibleTracks.enumerated()),
                 id: \.element.uid
             ) { index, track in
-                TrackRowView(track: track)
+                TrackRowView(track: track, showsPlayCount: showsPlayCount)
                     .onTapGesture(count: 2) {
                         player.play(list: visibleTracks, startAt: index)
                     }
@@ -448,6 +453,7 @@ struct TrackListView: View {
 /// 单行曲目
 struct TrackRowView: View {
     let track: Track
+    var showsPlayCount = false
     @State private var cloudState: CloudFileMonitor.State = .local
 
     var body: some View {
@@ -473,6 +479,16 @@ struct TrackRowView: View {
                     .font(.caption)
                     .foregroundStyle(displayState == .downloaded ? AnyShapeStyle(.green) : AnyShapeStyle(.secondary))
                     .help(displayState.helpText)
+            }
+            if showsPlayCount {
+                HStack(spacing: 3) {
+                    Image(systemName: "play.circle")
+                    Text(verbatim: String(track.playCount))
+                        .monospacedDigit()
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .help("播放次数")
             }
             Text(track.durationText)
                 .font(.caption)
