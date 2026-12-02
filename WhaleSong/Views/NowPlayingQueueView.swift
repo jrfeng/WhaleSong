@@ -41,7 +41,7 @@ struct NowPlayingQueueView: View {
                 .disabled(player.queue.isEmpty)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 4)
-                .background(.ultraThinMaterial, in: Capsule())
+                .buttonStyle(.borderedProminent)
         }
         .padding(.horizontal, 14)
         .padding(.top, 14)
