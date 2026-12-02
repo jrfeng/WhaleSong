@@ -76,6 +76,7 @@
 - 蓝牙：`kAudioDevicePropertyTransportType` 为 Bluetooth/BluetoothLE，再用 IOBluetooth 的 Class of Device 判断耳机/耳麦；音箱、车载、HiFi 不触发。
 - 只在“旧设备是同一个内置设备”或“旧设备已从设备列表消失”时暂停；手动切到其他设备不暂停。
 - 只在 `player.isPlaying` 时暂停，不自动恢复。
+- IOBluetooth 属于隐私敏感 API，`Info.plist` 必须有 `NSBluetoothAlwaysUsageDescription`（否则 TCC 会直接终止进程）；描述放在 `InfoPlist.xcstrings` 做中英本地化。
 
 ### 30. Core Audio 查询不能放主线程
 - `AudioSessionController.refresh` 里的设备、其他 App 音频活动查询全部移到后台 `Task.detached`，主线程只接收 snapshot 并更新状态。

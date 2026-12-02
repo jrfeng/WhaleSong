@@ -5,15 +5,15 @@
       "comment": "Bundle display name",
       "extractionState": "extracted_with_value",
       "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "new",
-            "value": "Whale Song"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
+            "value": "Whale Song"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
             "value": "Whale Song"
           }
         }
@@ -23,16 +23,34 @@
       "comment": "Bundle name",
       "extractionState": "extracted_with_value",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whale Song"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "new",
             "value": "Whale Song"
           }
-        },
+        }
+      }
+    },
+    "NSBluetoothAlwaysUsageDescription": {
+      "comment": "Bluetooth permission for headphone disconnect detection",
+      "extractionState": "manual",
+      "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Whale Song"
+            "value": "Used to tell whether a Bluetooth audio device is headphones or a speaker, so playback can pause when headphones disconnect."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于判断蓝牙音频设备是耳机还是音箱，以便在耳机断开时暂停播放。"
           }
         }
       }
