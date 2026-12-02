@@ -70,6 +70,10 @@
 - 原来用 App 级 `NSEvent.addLocalMonitorForEvents(.mouseMoved)`，指针在 App 的任意窗口/区域移动都会唤出关闭按钮和控制区。
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
+### 25. 传输按钮的命中区域在 label 内
+- 播放页的圆形玻璃按钮把 `.frame(width:height:)`、`.contentShape(Circle())` 和玻璃都放在 Button 的 **label 内部**；放在 Button 外面的 `.frame` 只影响布局，命中区域仍只有图标本身，点玻璃边缘会没反应。
+- 关闭按钮一直是这种写法，所以它整块圆都可点。
+
 ### 24. 播放界面的点击也重置自动隐藏计时
 - 关闭按钮 1 秒、控制区 5 秒的自动隐藏，除了鼠标移动，任何左键按下（主窗口内）也会重置计时；实现用 `NSEvent.addLocalMonitorForEvents(.leftMouseDown)`，只在播放界面可见期间安装，`onDisappear` 移除。
 
