@@ -70,6 +70,10 @@
 - 原来用 App 级 `NSEvent.addLocalMonitorForEvents(.mouseMoved)`，指针在 App 的任意窗口/区域移动都会唤出关闭按钮和控制区。
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
+### 22. 播放条的传输控制严格居中
+- 播放条用「左右两栏等宽 + 中间传输区」的三段布局：两侧 `.frame(minWidth: 190 / 紧凑 90, maxWidth: .infinity)`，中间 `layoutPriority(1)`，保证「播放/暂停」按钮中心始终落在播放条中心线上（实测 1100/900/800/760/700 宽度偏差均为 0）。
+- 不要用固定宽度 + 容器实测宽度反推：会让播放条按子视图宽度撑大，窄窗口下被裁切。
+
 ### 21. 播放列表（队列）拖拽排序 / 随机播放
 - 主窗口右侧栏的 `QueueView` 用 `List + ForEach.onMove`（方案 A）：原生拖拽、原生插入指示线。
 - 播放页 overlay 的 `NowPlayingQueueView` 同样用 `List + onMove`：整行拖拽、系统插入指示线。之前误判为 overlay 里不触发，实际是验证脚本读到了 overlay 背后的主列表。两处现在只差外观，可抽公共组件。

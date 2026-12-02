@@ -14,15 +14,18 @@ struct PlayerBarView: View {
     private static let compactExitWidth: CGFloat = 740
 
     var body: some View {
-        HStack(spacing: isCompact ? 10 : 16) {
+        let horizontalPadding: CGFloat = isCompact ? 12 : 18
+        let sideMin: CGFloat = isCompact ? 90 : 190
+
+        return HStack(spacing: 0) {
             trackInfo
+                .frame(minWidth: sideMin, maxWidth: .infinity, alignment: .leading)
             transportControls
-            Spacer(minLength: isCompact ? 4 : 0)
-            favoriteButton
-            queueButton
-            volumeControls
+                .layoutPriority(1)
+            rightControls
+                .frame(minWidth: sideMin, maxWidth: .infinity, alignment: .trailing)
         }
-        .padding(.horizontal, isCompact ? 12 : 18)
+        .padding(.horizontal, horizontalPadding)
         .padding(.vertical, 10)
         .modifier(GlassPanelSurface(cornerRadius: 22, interactive: true))
         .background {
@@ -159,6 +162,16 @@ struct PlayerBarView: View {
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
                 .frame(width: isCompact ? 36 : 44, alignment: .leading)
+        }
+    }
+
+    // MARK: - 右侧控件
+
+    private var rightControls: some View {
+        HStack(spacing: isCompact ? 10 : 16) {
+            favoriteButton
+            queueButton
+            volumeControls
         }
     }
 
