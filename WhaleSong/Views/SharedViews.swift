@@ -202,6 +202,9 @@ struct ImportProgressOverlay: View {
                     Text("新增 \(importer.progress.added)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                    Button("取消") { importer.cancelImport() }
+                        .font(.caption)
+                        .buttonStyle(.borderless)
                 }
                 if !importer.progress.currentFile.isEmpty {
                     Text(importer.progress.currentFile)

@@ -28,13 +28,16 @@ struct SidebarFolderRow: View {
         (Text(Image(nsImage: SymbolImage.raster(symbol))).foregroundColor(iconColor).baselineOffset(SymbolImage.baselineOffset(for: symbol))
             + Text(verbatim: "  ")
             + Text(folder.name))
-        .task(id: folder.path) {
+        .task(id: "\(folder.path)|\(folder.isVolumeMounted)") {
             symbol = Self.symbol(for: folder)
         }
     }
 
     /// iCloud 里的文件夹用云盘图标，替代普通文件夹图标
     private static func symbol(for folder: LibraryFolder) -> String {
+        if folder.isNetworkVolume && !folder.isVolumeMounted {
+            return "externaldrive.badge.questionmark"
+        }
         if CloudFileMonitor.shared.isCloudFolder(folder.url) {
             return "externaldrive.badge.icloud"
         }

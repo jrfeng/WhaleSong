@@ -22,6 +22,11 @@ final class LibraryImporter {
     var isImporting = false
     var progress = ImportProgress()
     var includeHiddenFiles: Bool
+    /// 卷挂载状态变化时 +1，供视图刷新网络卷提示
+    private(set) var volumeRevision = 0
+
+    private var cancelRequested = false
+    private var volumeObserverTokens: [NSObjectProtocol] = []
 
     private let context: ModelContext
 
@@ -33,6 +38,75 @@ final class LibraryImporter {
     init(context: ModelContext, includeHiddenFiles: Bool = false) {
         self.context = context
         self.includeHiddenFiles = includeHiddenFiles
+        installVolumeObservers()
+        backfillVolumeInfo()
+        resolveVolumes()
+    }
+
+    /// 取消当前导入/扫描
+    func cancelImport() {
+        guard isImporting else { return }
+        cancelRequested = true
+    }
+
+    /// 重新识别卷挂载状态、必要时重映射路径，并刷新丢失状态
+    func resolveVolumes() {
+        let volumes = VolumeLocator.mountedVolumes()
+        let folders = (try? context.fetch(FetchDescriptor<LibraryFolder>())) ?? []
+        for folder in folders {
+            if folder.volumeIdentifier == nil, folder.exists {
+                applyVolumeInfo(to: folder, url: folder.url)
+            }
+            guard let identifier = folder.volumeIdentifier else { continue }
+            if let volume = volumes.first(where: { $0.identifier == identifier }) {
+                folder.isVolumeMounted = true
+                if let oldRoot = folder.volumeRootPath,
+                   oldRoot != volume.url.path,
+                   let newPath = VolumeLocator.remap(path: folder.path, from: oldRoot, to: volume.url.path) {
+                    let oldPath = folder.path
+                    folder.path = newPath
+                    for track in folder.tracks where track.filePath.hasPrefix(oldPath + "/") {
+                        track.filePath = newPath + String(track.filePath.dropFirst(oldPath.count))
+                    }
+                    folder.volumeRootPath = volume.url.path
+                } else if folder.volumeRootPath == nil {
+                    folder.volumeRootPath = volume.url.path
+                }
+            } else if folder.isNetworkVolume {
+                folder.isVolumeMounted = false
+            }
+        }
+        try? context.save()
+        volumeRevision += 1
+    }
+
+    private func installVolumeObservers() {
+        let center = NSWorkspace.shared.notificationCenter
+        for name in [NSWorkspace.didMountNotification, NSWorkspace.didUnmountNotification] {
+            let token = center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                Task { @MainActor in
+                    self?.resolveVolumes()
+                    self?.refreshMissingStatus()
+                }
+            }
+            volumeObserverTokens.append(token)
+        }
+    }
+
+    private func backfillVolumeInfo() {
+        let folders = (try? context.fetch(FetchDescriptor<LibraryFolder>())) ?? []
+        for folder in folders where folder.volumeIdentifier == nil && folder.exists {
+            applyVolumeInfo(to: folder, url: folder.url)
+        }
+        try? context.save()
+    }
+
+    private func applyVolumeInfo(to folder: LibraryFolder, url: URL) {
+        let info = VolumeLocator.info(for: url)
+        folder.volumeIdentifier = info.identifier
+        folder.volumeRootPath = info.root?.path
+        folder.isNetworkVolume = !info.isLocal
+        folder.isVolumeMounted = true
     }
 
     /// 导入一批文件夹；返回新增曲目数
@@ -69,9 +143,11 @@ final class LibraryImporter {
     private func performImport(_ urls: [URL], decision: SubfolderDecision) async -> Int {
         isImporting = true
         progress = ImportProgress()
+        cancelRequested = false
         defer {
             isImporting = false
             progress.currentFile = ""
+            cancelRequested = false
         }
 
         importAdded = 0
@@ -84,6 +160,7 @@ final class LibraryImporter {
         }
 
         for url in urls {
+            if cancelRequested { break }
             let path = canonicalPath(url.path)
             var isDir: ObjCBool = false
             guard FileManager.default.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue else { continue }
@@ -103,6 +180,7 @@ final class LibraryImporter {
                     includeHiddenFiles: includeHiddenFiles
                 )
                 for subfolder in subfolders {
+                    if cancelRequested { break }
                     await importDirectory(
                         subfolder,
                         name: subfolder.lastPathComponent,
@@ -143,6 +221,7 @@ final class LibraryImporter {
         progress.total += files.count
 
         for fileURL in files {
+            if cancelRequested { break }
             let key = canonicalPath(fileURL.path)
             progress.scanned += 1
             progress.currentFile = fileURL.lastPathComponent
@@ -194,9 +273,15 @@ final class LibraryImporter {
     /// 重新扫描某个文件夹：补新增文件、标记丢失文件
     @discardableResult
     func rescan(folder: LibraryFolder) async -> Int {
-        guard folder.exists else { return 0 }
+        guard !isImporting, folder.exists else { return 0 }
         isImporting = true
         progress = ImportProgress()
+        cancelRequested = false
+        defer {
+            isImporting = false
+            progress.currentFile = ""
+            cancelRequested = false
+        }
 
         let dir = folder.url
         let files = AudioFileScanner.scanAudioFiles(
@@ -213,6 +298,7 @@ final class LibraryImporter {
 
         var added = 0
         for fileURL in files {
+            if cancelRequested { break }
             let key = canonicalPath(fileURL.path)
             progress.scanned += 1
             progress.currentFile = fileURL.lastPathComponent
@@ -250,8 +336,6 @@ final class LibraryImporter {
         }
 
         folder.lastScanAt = .now
-        progress.currentFile = ""
-        isImporting = false
         try? context.save()
         return added
     }
@@ -282,7 +366,14 @@ final class LibraryImporter {
     func refreshMissingStatus() {
         let tracks = (try? context.fetch(FetchDescriptor<Track>())) ?? []
         for track in tracks {
-            track.isMissing = !track.exists
+            if track.exists {
+                track.isMissing = false
+            } else if let folder = track.folder, folder.isNetworkVolume, !folder.isVolumeMounted {
+                // 网络卷暂时没挂上，不是文件丢失
+                continue
+            } else {
+                track.isMissing = true
+            }
         }
         try? context.save()
     }
@@ -357,6 +448,7 @@ final class LibraryImporter {
 
         var result: [Track] = []
         for url in urls {
+            if cancelRequested { break }
             let path = canonicalPath(url.path)
             var isDir: ObjCBool = false
             guard FileManager.default.fileExists(atPath: path, isDirectory: &isDir), !isDir.boolValue else { continue }
@@ -417,9 +509,21 @@ final class LibraryImporter {
     private func findOrCreateFolder(path: String, name: String) -> LibraryFolder {
         let descriptor = FetchDescriptor<LibraryFolder>(predicate: #Predicate<LibraryFolder> { $0.path == path })
         if let existing = try? context.fetch(descriptor), let folder = existing.first {
+            if folder.volumeIdentifier == nil {
+                applyVolumeInfo(to: folder, url: folder.url)
+            }
             return folder
         }
-        let folder = LibraryFolder(path: path, name: name, sortOrder: nextFolderSortOrder())
+        let url = URL(fileURLWithPath: path, isDirectory: true)
+        let info = VolumeLocator.info(for: url)
+        let folder = LibraryFolder(
+            path: path,
+            name: name,
+            sortOrder: nextFolderSortOrder(),
+            volumeIdentifier: info.identifier,
+            volumeRootPath: info.root?.path,
+            isNetworkVolume: !info.isLocal
+        )
         context.insert(folder)
         return folder
     }

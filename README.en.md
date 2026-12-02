@@ -40,6 +40,8 @@ Requires macOS 14 or later.
 
 ## Features
 
+> **Experimental**: network volume support has not been fully tested. The app does not implement SMB/WebDAV itself; it relies on volumes mounted by macOS via Finder. Back up your library first.
+
 **Library**
 
 - Drag a folder onto the window, use *Import Music Folder* from the toolbar, or double-click an audio file in Finder; if the folder has subfolders, Whale Song asks whether to include them first, with a *Merge folders* option to either merge them into the current folder or create one folder entry per subfolder
@@ -47,6 +49,7 @@ Requires macOS 14 or later.
 - Reads title, artist, album, genre, composer, year, track number, duration, sample rate, channels, bitrate, and embedded artwork
 - iCloud Drive support: cloud-only files get a badge and are downloaded before playback, turning into a green checkmark once local; music folders stored in iCloud show a cloud-drive badge in the sidebar
 - Sidebar: All Tracks / Favorites / Albums / Artists / Recently Added / Most Played / Folders, with search and multi-column sorting; music folders can be reordered by dragging
+- Network volumes (SMB / WebDAV / NFS mounted via Finder) can be imported as regular folders; volume renames are remapped automatically, unmounted volumes no longer mark tracks as missing, and imports/scans can be cancelled
 
 **Playback**
 

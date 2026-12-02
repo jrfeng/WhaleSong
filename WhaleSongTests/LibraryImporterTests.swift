@@ -373,6 +373,45 @@ final class LibraryImporterTests: XCTestCase {
         XCTAssertTrue(track.isMissing, "文件被删除后应标记为丢失")
     }
 
+    func testOfflineNetworkVolumeDoesNotMarkMissing() throws {
+        let container = try makeContainer()
+        let context = container.mainContext
+        let folder = LibraryFolder(
+            path: "/Volumes/Offline/Music",
+            name: "Offline",
+            isNetworkVolume: true,
+            isVolumeMounted: false
+        )
+        context.insert(folder)
+        let track = Track(title: "x", filePath: "/Volumes/Offline/Music/x.flac")
+        track.folder = folder
+        context.insert(track)
+
+        let importer = LibraryImporter(context: context)
+        importer.refreshMissingStatus()
+        XCTAssertFalse(track.isMissing, "网络卷未挂载时不应标记为丢失")
+
+        folder.isVolumeMounted = true
+        importer.refreshMissingStatus()
+        XCTAssertTrue(track.isMissing, "卷已挂载但文件不存在时应标记为丢失")
+    }
+
+    func testVolumePathRemap() {
+        XCTAssertEqual(
+            VolumeLocator.remap(
+                path: "/Volumes/Media/Music/a.flac",
+                from: "/Volumes/Media",
+                to: "/Volumes/Media-1"
+            ),
+            "/Volumes/Media-1/Music/a.flac"
+        )
+        XCTAssertNil(VolumeLocator.remap(
+            path: "/Users/me/Music/a.flac",
+            from: "/Volumes/Media",
+            to: "/Volumes/Media-1"
+        ))
+    }
+
     /// 与 LibraryImporter 一致的路径规范化，便于断言
     private func importerCanonical(_ url: URL) -> String {
         URL(fileURLWithPath: url.path).resolvingSymlinksInPath().path

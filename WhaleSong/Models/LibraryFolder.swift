@@ -13,6 +13,14 @@ final class LibraryFolder {
     var includesSubfolders: Bool = true
     /// 侧栏「音乐文件夹」里的排序，越小越靠前
     var sortOrder: Int = 0
+    /// 所在卷的稳定标识（UUID / fsid）；网络卷重挂载后可能改名
+    var volumeIdentifier: String?
+    /// 导入时卷的根路径，例如 /Volumes/Media
+    var volumeRootPath: String?
+    /// 是否为网络卷（SMB / WebDAV / NFS 等）
+    var isNetworkVolume: Bool = false
+    /// 当前卷是否处于挂载状态
+    var isVolumeMounted: Bool = true
 
     var tracks: [Track] = []
 
@@ -23,7 +31,11 @@ final class LibraryFolder {
         addedAt: Date = .now,
         lastScanAt: Date? = nil,
         includesSubfolders: Bool = true,
-        sortOrder: Int = 0
+        sortOrder: Int = 0,
+        volumeIdentifier: String? = nil,
+        volumeRootPath: String? = nil,
+        isNetworkVolume: Bool = false,
+        isVolumeMounted: Bool = true
     ) {
         self.uid = uid
         self.path = path
@@ -32,6 +44,10 @@ final class LibraryFolder {
         self.lastScanAt = lastScanAt
         self.includesSubfolders = includesSubfolders
         self.sortOrder = sortOrder
+        self.volumeIdentifier = volumeIdentifier
+        self.volumeRootPath = volumeRootPath
+        self.isNetworkVolume = isNetworkVolume
+        self.isVolumeMounted = isVolumeMounted
     }
 
     var url: URL { URL(fileURLWithPath: path, isDirectory: true) }
@@ -41,4 +57,7 @@ final class LibraryFolder {
     }
 
     var trackCount: Int { tracks.count }
+
+    /// 网络卷未挂载：文件暂时不可访问，但不应标记为丢失
+    var isOffline: Bool { isNetworkVolume && !isVolumeMounted }
 }

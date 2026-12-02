@@ -98,6 +98,29 @@ struct TrackListView: View {
         }
     }
 
+    private var offlineFolder: LibraryFolder? {
+        guard case .folder(let id) = selection,
+              let folder = folders.first(where: { $0.uid == id }),
+              folder.isNetworkVolume,
+              !folder.isVolumeMounted else { return nil }
+        return folder
+    }
+
+    private func offlineBanner(_ folder: LibraryFolder) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: "network.slash")
+            Text("网络卷「\(folder.name)」未挂载，暂时无法访问")
+            Spacer()
+            Button("重新检查") { importer.resolveVolumes() }
+                .buttonStyle(.borderless)
+        }
+        .font(.callout)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.orange.opacity(0.12))
+    }
+
     private var currentPlaylist: Playlist? {
         if case .playlist(let id) = selection { playlists.first(where: { $0.uid == id }) }
         else { nil }
@@ -106,11 +129,16 @@ struct TrackListView: View {
     // MARK: - 布局
 
     var body: some View {
-        Group {
-            if visibleTracks.isEmpty {
-                emptyView
-            } else {
-                trackList
+        VStack(spacing: 0) {
+            if let folder = offlineFolder {
+                offlineBanner(folder)
+            }
+            Group {
+                if visibleTracks.isEmpty {
+                    emptyView
+                } else {
+                    trackList
+                }
             }
         }
         .navigationTitle(playbackOverlayVisible ? Text(verbatim: "") : Text(headerTitle))
