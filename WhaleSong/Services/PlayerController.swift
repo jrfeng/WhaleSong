@@ -226,35 +226,45 @@ final class PlayerController {
         orderPosition = 0
     }
 
-    /// 播放列表拖拽排序：只在非随机模式下可用，保持当前曲目与播放顺序
+    /// 播放列表拖拽排序：只在非随机模式下可用，保持当前曲目跟随条目移动
     func moveQueueItems(from source: IndexSet, to destination: Int) {
-        guard !isShuffled, !queue.isEmpty, !source.isEmpty else { return }
-        let oldQueue = queue
+        guard !isShuffled,
+              !queue.isEmpty,
+              source.count == 1,
+              let from = source.first,
+              queue.indices.contains(from),
+              destination != from else { return }
+
         var newQueue = queue
         newQueue.move(fromOffsets: source, toOffset: destination)
-        guard newQueue.count == oldQueue.count else { return }
+        guard newQueue.count == queue.count else { return }
 
-        var newIndexByOld = [Int](repeating: 0, count: oldQueue.count)
-        var oldIndexByUID: [UUID: Int] = [:]
-        for (index, track) in oldQueue.enumerated() { oldIndexByUID[track.uid] = index }
-        for (newIndex, track) in newQueue.enumerated() {
-            if let oldIndex = oldIndexByUID[track.uid] {
-                newIndexByOld[oldIndex] = newIndex
-            }
-        }
-
-        guard oldQueue.indices.contains(queueIndex) else { return }
-        let newIndex = newIndexByOld[queueIndex]
+        // SwiftUI 的 destination 是“移除前”的插入位置，换算成 SnowPlayer 的“最终下标”
+        let toPosition = destination > from ? destination - 1 : destination
 
         queue = newQueue
-        queueIndex = newIndex
-        // 当前曲目按条目身份跟到新下标（等价于 SnowPlayer 的 updatePlayPosition）：
-        // 拖到它前面的条目会让它后移，拖到它后面的条目会让它前移，拖它本身则直接落到目标位置。
-        // 拖拽只在顺序播放时可用，所以播放顺序就是新的队列顺序。
+        updatePlayPosition(from: from, to: toPosition)
+        // 拖拽只在顺序播放时可用，播放顺序就是新的队列顺序
         playOrder = Array(0..<queue.count)
-        orderPosition = newIndex
+        orderPosition = queueIndex
         persistQueue()
         notifyPlaybackObserver()
+    }
+
+    /// 与 SnowPlayer 的 `updatePlayPosition(fromPosition:toPosition:)` 一致：
+    /// 拖到当前曲目之前/之后的条目会把当前下标挤动；拖当前曲目自己则落到目标位置。
+    private func updatePlayPosition(from fromPosition: Int, to toPosition: Int) {
+        let playPosition = queueIndex
+        if playPosition > max(fromPosition, toPosition) || playPosition < min(fromPosition, toPosition) {
+            return
+        }
+        if fromPosition < playPosition {
+            queueIndex = playPosition - 1
+        } else if fromPosition == playPosition {
+            queueIndex = toPosition
+        } else {
+            queueIndex = playPosition + 1
+        }
     }
 
     /// 把播放队列整体替换为某个列表（用于播放歌单/筛选结果）
