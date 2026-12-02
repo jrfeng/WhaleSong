@@ -70,6 +70,9 @@
 - 原来用 App 级 `NSEvent.addLocalMonitorForEvents(.mouseMoved)`，指针在 App 的任意窗口/区域移动都会唤出关闭按钮和控制区。
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
+### 24. 播放界面的点击也重置自动隐藏计时
+- 关闭按钮 1 秒、控制区 5 秒的自动隐藏，除了鼠标移动，任何左键按下（主窗口内）也会重置计时；实现用 `NSEvent.addLocalMonitorForEvents(.leftMouseDown)`，只在播放界面可见期间安装，`onDisappear` 移除。
+
 ### 23. 「下一首播放」用一次性标记
 - 曲目右键「下一首播放」把目标曲目移到 `queueIndex + 1`（已在队列里就先移除再插入），并记录 `queuedNextTrackID`。
 - `playNext()` 优先消费这个标记，所以随机播放、单曲循环下也能保证下一次切歌先播指定曲目；播放新列表、清空、移除该曲目时清掉标记。

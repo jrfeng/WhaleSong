@@ -9,6 +9,7 @@ struct NowPlayingView: View {
 
     @State private var auroraPalette = ArtworkPalette.fallback
     @State private var escapeMonitor: Any?
+    @State private var clickMonitor: Any?
     @State private var closeVisible = false
     @State private var isFullscreen = false
     @State private var fullscreenObservers: [NSObjectProtocol] = []
@@ -153,12 +154,22 @@ struct NowPlayingView: View {
                 }
                 return nil
             }
+            clickMonitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown]) { event in
+                if let mainWindow, event.window === mainWindow {
+                    revealCloseButton()
+                    revealControls()
+                }
+                return event
+            }
+
             revealCloseButton()
             revealControls()
         }
         .onDisappear {
             escapeMonitor.map { NSEvent.removeMonitor($0) }
             escapeMonitor = nil
+            clickMonitor.map { NSEvent.removeMonitor($0) }
+            clickMonitor = nil
             closeHideTask?.cancel()
             closeHideTask = nil
             controlsHideTask?.cancel()
