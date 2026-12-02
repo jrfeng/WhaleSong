@@ -160,6 +160,8 @@ struct TrackListView: View {
         } message: {
             Text("只会删除资料库中的记录与歌单里的引用，磁盘上的音频文件不会被删除。")
         }
+        .onAppear { loadSortPreference() }
+        .onChange(of: selection) { _, _ in loadSortPreference() }
         .alert("新建歌单", isPresented: $showNewPlaylistFromSelection) {
             TextField("歌单名称", text: $newPlaylistName)
             Button("创建") { createPlaylistFromAlertWithSelection() }
@@ -343,24 +345,24 @@ struct TrackListView: View {
                 if currentPlaylist != nil {
                     Toggle("默认顺序", isOn: Binding(
                         get: { usesPlaylistOrder },
-                        set: { if $0 { usesPlaylistOrder = true } }
+                        set: { if $0 { usesPlaylistOrder = true; saveSortPreference() } }
                     ))
                     Divider()
                 }
                 ForEach(TrackSortKey.allCases) { key in
                     Toggle(key.label, isOn: Binding(
                         get: { !usesPlaylistOrder && sortKey == key },
-                        set: { if $0 { sortKey = key; usesPlaylistOrder = false } }
+                        set: { if $0 { sortKey = key; usesPlaylistOrder = false; saveSortPreference() } }
                     ))
                 }
                 Divider()
                 Toggle("升序排列", isOn: Binding(
                     get: { ascending },
-                    set: { if $0 { ascending = true } }
+                    set: { if $0 { ascending = true; saveSortPreference() } }
                 ))
                 Toggle("降序排列", isOn: Binding(
                     get: { !ascending },
-                    set: { if $0 { ascending = false } }
+                    set: { if $0 { ascending = false; saveSortPreference() } }
                 ))
             } label: {
                 Label("排序", systemImage: "arrow.up.arrow.down")
@@ -400,6 +402,58 @@ struct TrackListView: View {
                 Label("更多", systemImage: "ellipsis.circle")
             }
             .help("更多操作")
+        }
+    }
+
+    // MARK: - 排序偏好
+
+    private var sortDefaultsKey: String { "trackSort.\(selection.id).key" }
+    private var sortAscendingDefaultsKey: String { "trackSort.\(selection.id).ascending" }
+
+    private func loadSortPreference() {
+        switch selection {
+        case .playlist(let id):
+            guard let playlist = playlists.first(where: { $0.uid == id }) else {
+                usesPlaylistOrder = true
+                return
+            }
+            usesPlaylistOrder = playlist.usesDefaultOrder
+            if !playlist.usesDefaultOrder {
+                sortKey = TrackSortKey(rawValue: playlist.sortKeyRaw ?? "") ?? .title
+                ascending = playlist.sortAscending
+            }
+        case .folder(let id):
+            guard let folder = folders.first(where: { $0.uid == id }) else { return }
+            usesPlaylistOrder = false
+            sortKey = TrackSortKey(rawValue: folder.sortKeyRaw ?? "") ?? .title
+            ascending = folder.sortAscending
+        case .library, .album, .artist:
+            usesPlaylistOrder = false
+            let defaults = UserDefaults.standard
+            sortKey = TrackSortKey(rawValue: defaults.string(forKey: sortDefaultsKey) ?? "") ?? .title
+            ascending = defaults.object(forKey: sortAscendingDefaultsKey) as? Bool ?? true
+        }
+    }
+
+    private func saveSortPreference() {
+        switch selection {
+        case .playlist(let id):
+            guard let playlist = playlists.first(where: { $0.uid == id }) else { return }
+            playlist.usesDefaultOrder = usesPlaylistOrder
+            if !usesPlaylistOrder {
+                playlist.sortKeyRaw = sortKey.rawValue
+                playlist.sortAscending = ascending
+            }
+            try? context.save()
+        case .folder(let id):
+            guard let folder = folders.first(where: { $0.uid == id }) else { return }
+            folder.sortKeyRaw = sortKey.rawValue
+            folder.sortAscending = ascending
+            try? context.save()
+        case .library, .album, .artist:
+            let defaults = UserDefaults.standard
+            defaults.set(sortKey.rawValue, forKey: sortDefaultsKey)
+            defaults.set(ascending, forKey: sortAscendingDefaultsKey)
         }
     }
 

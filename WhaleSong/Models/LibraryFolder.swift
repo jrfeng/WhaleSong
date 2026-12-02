@@ -21,6 +21,9 @@ final class LibraryFolder {
     var isNetworkVolume: Bool = false
     /// 当前卷是否处于挂载状态
     var isVolumeMounted: Bool = true
+    /// 文件夹内列表的排序偏好
+    var sortKeyRaw: String?
+    var sortAscending: Bool = true
 
     var tracks: [Track] = []
 
@@ -35,7 +38,9 @@ final class LibraryFolder {
         volumeIdentifier: String? = nil,
         volumeRootPath: String? = nil,
         isNetworkVolume: Bool = false,
-        isVolumeMounted: Bool = true
+        isVolumeMounted: Bool = true,
+        sortKeyRaw: String? = nil,
+        sortAscending: Bool = true
     ) {
         self.uid = uid
         self.path = path
@@ -48,6 +53,8 @@ final class LibraryFolder {
         self.volumeRootPath = volumeRootPath
         self.isNetworkVolume = isNetworkVolume
         self.isVolumeMounted = isVolumeMounted
+        self.sortKeyRaw = sortKeyRaw
+        self.sortAscending = sortAscending
     }
 
     var url: URL { URL(fileURLWithPath: path, isDirectory: true) }

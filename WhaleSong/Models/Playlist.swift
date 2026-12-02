@@ -14,6 +14,10 @@ final class Playlist {
     var accentIndex: Int   // 用于封面的配色索引
     /// 侧栏「歌单」里的排序，越小越靠前
     var sortOrder: Int = 0
+    /// 歌单内列表的排序偏好（默认按歌单手动顺序）
+    var usesDefaultOrder: Bool = true
+    var sortKeyRaw: String?
+    var sortAscending: Bool = true
 
     init(
         uid: UUID = UUID(),
@@ -23,7 +27,10 @@ final class Playlist {
         modifiedAt: Date = .now,
         trackIDs: [UUID] = [],
         accentIndex: Int = 0,
-        sortOrder: Int = 0
+        sortOrder: Int = 0,
+        usesDefaultOrder: Bool = true,
+        sortKeyRaw: String? = nil,
+        sortAscending: Bool = true
     ) {
         self.uid = uid
         self.name = name
@@ -33,6 +40,9 @@ final class Playlist {
         self.trackIDs = trackIDs
         self.accentIndex = accentIndex
         self.sortOrder = sortOrder
+        self.usesDefaultOrder = usesDefaultOrder
+        self.sortKeyRaw = sortKeyRaw
+        self.sortAscending = sortAscending
     }
 
     var count: Int { trackIDs.count }
