@@ -41,6 +41,10 @@ struct TrackListView: View {
             _sortKey = State(initialValue: .playCount)
             _ascending = State(initialValue: false)
         }
+        if case .library(.recent) = selection {
+            _sortKey = State(initialValue: .addedAt)
+            _ascending = State(initialValue: false)
+        }
     }
 
     // MARK: - 数据
@@ -93,8 +97,15 @@ struct TrackListView: View {
         return false
     }
 
+    private var isRecentlyAdded: Bool {
+        if case .library(.recent) = selection { return true }
+        return false
+    }
+
     private var effectiveSortKey: TrackSortKey {
-        isMostPlayed ? .playCount : sortKey
+        if isMostPlayed { return .playCount }
+        if isRecentlyAdded { return .addedAt }
+        return sortKey
     }
 
     private var showsPlayCount: Bool { isMostPlayed }
@@ -364,7 +375,7 @@ struct TrackListView: View {
                         get: { !usesPlaylistOrder && effectiveSortKey == key },
                         set: { if $0 { sortKey = key; usesPlaylistOrder = false; saveSortPreference() } }
                     ))
-                    .disabled(isMostPlayed && key != .playCount)
+                    .disabled((isMostPlayed || isRecentlyAdded) && key != effectiveSortKey)
                 }
                 Divider()
                 Toggle("升序排列", isOn: Binding(
@@ -443,6 +454,9 @@ struct TrackListView: View {
             let defaults = UserDefaults.standard
             if filter == .mostPlayed {
                 sortKey = .playCount
+                ascending = defaults.object(forKey: sortAscendingDefaultsKey) as? Bool ?? false
+            } else if filter == .recent {
+                sortKey = .addedAt
                 ascending = defaults.object(forKey: sortAscendingDefaultsKey) as? Bool ?? false
             } else {
                 sortKey = TrackSortKey(rawValue: defaults.string(forKey: sortDefaultsKey) ?? "") ?? .title
