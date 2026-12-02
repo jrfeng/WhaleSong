@@ -503,7 +503,7 @@ struct NowPlayingView: View {
             Button(action: player.playPrevious) {
                 Image(systemName: "backward.fill")
                     .font(.system(size: 16, weight: .medium))
-                    .frame(width: 46, height: 46)
+                    .frame(width: 42, height: 42)
                     .contentShape(Circle())
                     .modifier(GlassCircleButton())
             }
@@ -513,8 +513,8 @@ struct NowPlayingView: View {
             // MARK: - 播放/暂停
             Button(action: player.togglePlay) {
                 Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                    .font(.system(size: 32, weight: .medium))
-                    .frame(width: 64, height: 64)
+                    .font(.system(size: 28, weight: .medium))
+                    .frame(width: 60, height: 60)
                     .contentShape(Circle())
                     .modifier(GlassCircleButton())
             }
@@ -525,7 +525,7 @@ struct NowPlayingView: View {
             Button(action: player.playNext) {
                 Image(systemName: "forward.fill")
                     .font(.system(size: 16, weight: .medium))
-                    .frame(width: 46, height: 46)
+                    .frame(width: 42, height: 42)
                     .contentShape(Circle())
                     .modifier(GlassCircleButton())
             }
