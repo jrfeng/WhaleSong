@@ -488,23 +488,6 @@
         }
       }
     },
-    "settings.tab.playback" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Playback"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "播放"
-          }
-        }
-      }
-    },
     "sidebar.albums" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1554,17 +1537,6 @@
         }
       }
     },
-    "当前曲目" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Current Track"
-          }
-        }
-      }
-    },
     "循环模式" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1572,17 +1544,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Repeat Mode"
-          }
-        }
-      }
-    },
-    "恢复上次播放" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restore Last Session"
           }
         }
       }
@@ -1962,17 +1923,6 @@
         }
       }
     },
-    "无" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "None"
-          }
-        }
-      }
-    },
     "时长" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2281,17 +2231,6 @@
         }
       }
     },
-    "清空队列" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clear Queue"
-          }
-        }
-      }
-    },
     "版本 %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2579,17 +2518,6 @@
         }
       }
     },
-    "退出 App 后会记住当前队列与播放进度，下次启动自动恢复。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The app remembers the queue and playback position after quitting and restores them on next launch."
-          }
-        }
-      }
-    },
     "选中的文件夹里有 %lld 个子文件夹含有音乐。勾选「合并文件夹」会并进当前文件夹；不勾选则逐个创建文件夹。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2723,17 +2651,6 @@
         }
       }
     },
-    "队列" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Queue"
-          }
-        }
-      }
-    },
     "降序排列" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2796,17 +2713,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Music Folder"
-          }
-        }
-      }
-    },
-    "音量" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Volume"
           }
         }
       }

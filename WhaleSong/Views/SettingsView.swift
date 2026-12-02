@@ -7,7 +7,6 @@ struct SettingsView: View {
     @Query private var tracks: [Track]
     @Query private var playlists: [Playlist]
     @Query private var folders: [LibraryFolder]
-    @Environment(PlayerController.self) private var player
     @Environment(LibraryImporter.self) private var importer
     @Environment(AudioSessionController.self) private var audioSession
     @AppStorage(SpectrumStyle.defaultsKey) private var spectrumStyle = SpectrumStyle.defaultStyle.rawValue
@@ -19,8 +18,6 @@ struct SettingsView: View {
         TabView {
             generalTab
                 .tabItem { Label("通用", systemImage: "gearshape") }
-            playbackTab
-                .tabItem { Label("settings.tab.playback", systemImage: "speaker.wave.2") }
             libraryTab
                 .tabItem { Label("资料库", systemImage: "music.note.list") }
             AudioSettingsView()
@@ -52,22 +49,7 @@ struct SettingsView: View {
             } footer: {
                 Text("更改语言后需要重新启动 App 才能生效。")
             }
-        }
-        .formStyle(.grouped)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
-        .alert("需要重新启动", isPresented: $showRestartAlert) {
-            Button("重新启动") { AppLanguage.relaunch() }
-            Button("稍后", role: .cancel) {}
-        } message: {
-            Text("更改语言后需要重新启动 App 才能生效。")
-        }
-    }
 
-    // MARK: - 播放
-
-    private var playbackTab: some View {
-        Form {
             Section {
                 Toggle("断开耳机时暂停播放", isOn: Binding(
                     get: { audioSession.pauseOnHeadphoneDisconnect },
@@ -114,21 +96,16 @@ struct SettingsView: View {
             } footer: {
                 Text("没有内嵌封面的曲目会使用所选占位图；首字符模式取歌曲名的第一个字。")
             }
-
-            Section {
-                LabeledContent("队列", value: String(localized: "\(player.queue.count) 首"))
-                LabeledContent("当前曲目", value: player.currentTrack?.displayTitle ?? String(localized: "无"))
-                Button("清空队列", action: player.clearQueue)
-                    .disabled(player.queue.isEmpty)
-            } header: {
-                Text("恢复上次播放")
-            } footer: {
-                Text("退出 App 后会记住当前队列与播放进度，下次启动自动恢复。")
-            }
         }
         .formStyle(.grouped)
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
+        .alert("需要重新启动", isPresented: $showRestartAlert) {
+            Button("重新启动") { AppLanguage.relaunch() }
+            Button("稍后", role: .cancel) {}
+        } message: {
+            Text("更改语言后需要重新启动 App 才能生效。")
+        }
     }
 
     // MARK: - 资料库
