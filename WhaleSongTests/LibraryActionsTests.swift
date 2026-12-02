@@ -251,6 +251,49 @@ final class LibraryActionsTests: XCTestCase {
         XCTAssertEqual(third.sortOrder, 2)
     }
 
+    // MARK: - 歌单内拖拽排序
+
+    func testReorderPlaylistTracksFollowsTheVisibleOrder() {
+        let a = insertTrack(title: "a", path: "/tmp/a.mp3")
+        let b = insertTrack(title: "b", path: "/tmp/b.mp3")
+        let c = insertTrack(title: "c", path: "/tmp/c.mp3")
+        let playlist = try! LibraryActions.createPlaylist(
+            name: "p",
+            trackIDs: [a.uid, b.uid, c.uid],
+            context: context
+        )
+
+        LibraryActions.reorderPlaylistTracks(
+            playlist,
+            visibleIDs: [a.uid, b.uid, c.uid],
+            from: IndexSet(integer: 0),
+            to: 3
+        )
+
+        XCTAssertEqual(playlist.trackIDs, [b.uid, c.uid, a.uid])
+    }
+
+    func testReorderPlaylistTracksKeepsMissingIDsInPlace() {
+        let a = insertTrack(title: "a", path: "/tmp/a.mp3")
+        let b = insertTrack(title: "b", path: "/tmp/b.mp3")
+        let c = insertTrack(title: "c", path: "/tmp/c.mp3")
+        let missing = UUID()
+        let playlist = try! LibraryActions.createPlaylist(
+            name: "p",
+            trackIDs: [a.uid, missing, b.uid, c.uid],
+            context: context
+        )
+
+        LibraryActions.reorderPlaylistTracks(
+            playlist,
+            visibleIDs: [a.uid, b.uid, c.uid],
+            from: IndexSet(integer: 0),
+            to: 3
+        )
+
+        XCTAssertEqual(playlist.trackIDs, [b.uid, missing, c.uid, a.uid])
+    }
+
     func testFormattingHelpers() {
         XCTAssertEqual(TimeFormatting.string(0), "0:00")
         XCTAssertEqual(TimeFormatting.string(65), "1:05")

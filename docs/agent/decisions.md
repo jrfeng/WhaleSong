@@ -70,6 +70,11 @@
 - 原来用 App 级 `NSEvent.addLocalMonitorForEvents(.mouseMoved)`，指针在 App 的任意窗口/区域移动都会唤出关闭按钮和控制区。
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
+### 20. 歌单内曲目用「默认顺序」+ 拖拽排序
+- 歌单默认按 `Playlist.trackIDs` 的顺序展示（`usesPlaylistOrder`），其它列表仍按列排序；排序菜单里歌单多一个「默认顺序」选项。
+- 只有「歌单 + 默认顺序 + 未搜索」时 `List` 的 `.onMove` 才可用；拖拽后按可见顺序重写 `trackIDs`，丢失文件对应的 id 保留在原位。
+- 搜索、或切到标题/艺术家等排序时禁用拖拽，避免把“排序后的下标”误写回歌单顺序。
+
 ### 19. 播放界面控制按钮的液态玻璃方案
 - 底部 7 个控制按钮统一加圆形玻璃底：复用 `GlassCircleButton`（macOS 26 用 `.glassEffect(.regular.interactive())`，旧系统回退 `.regularMaterial`）。
 - 尺寸：工具按钮 30pt、上一首/下一首 46pt、播放/暂停 64pt，间距 12；图标 14 / 16 / 32。

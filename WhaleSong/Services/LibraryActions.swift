@@ -12,6 +12,23 @@ enum LibraryActions {
         }
     }
 
+    /// 歌单内曲目拖拽排序：按拖拽后的可见顺序重写 `trackIDs`，
+    /// 不在可见列表里的 id（例如丢失文件）保持在原来的位置
+    static func reorderPlaylistTracks(
+        _ playlist: Playlist,
+        visibleIDs: [UUID],
+        from source: IndexSet,
+        to destination: Int
+    ) {
+        var reordered = visibleIDs
+        reordered.move(fromOffsets: source, toOffset: destination)
+        let visibleSet = Set(visibleIDs)
+        var iterator = reordered.makeIterator()
+        playlist.trackIDs = playlist.trackIDs.map { id in
+            visibleSet.contains(id) ? (iterator.next() ?? id) : id
+        }
+    }
+
     /// 侧栏「音乐文件夹」拖拽排序：把拖拽后的新顺序写回 `sortOrder`
     static func reorderFolders(_ folders: [LibraryFolder], from source: IndexSet, to destination: Int) {
         var ordered = folders

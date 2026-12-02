@@ -19,6 +19,8 @@ struct TrackListView: View {
     @State private var search = ""
     @State private var sortKey: TrackSortKey = .title
     @State private var ascending = true
+    /// 歌单默认按 `trackIDs` 的手动顺序展示，选择其它排序后关闭
+    @State private var usesPlaylistOrder = false
     @State private var selectedIDs: Set<UUID> = []
     @State private var showDeleteConfirm = false
     @State private var showNewPlaylistFromSelection = false
@@ -29,6 +31,9 @@ struct TrackListView: View {
         _tracks = Query(sort: \Track.addedAt)
         _playlists = Query(sort: \Playlist.name)
         _folders = Query(sort: \LibraryFolder.name)
+        if case .playlist = selection {
+            _usesPlaylistOrder = State(initialValue: true)
+        }
     }
 
     // MARK: - 数据
@@ -62,8 +67,18 @@ struct TrackListView: View {
                 || $0.fileName.lowercased().contains(needle)
             }
         }
+        if usesPlaylistOrder, currentPlaylist != nil {
+            return result
+        }
         result.sort { sortKey.isOrderedBefore($0, $1, ascending: ascending) }
         return result
+    }
+
+    /// 只有在歌单、手动顺序且没有搜索时才允许拖拽
+    private var canReorderPlaylist: Bool {
+        currentPlaylist != nil
+            && usesPlaylistOrder
+            && search.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     private var selectedTracks: [Track] {
@@ -185,8 +200,21 @@ struct TrackListView: View {
                         }
                     }
             }
+            .onMove(perform: movePlaylistTracks)
+            .moveDisabled(!canReorderPlaylist)
             ListBottomSpacer()
         }
+    }
+
+    private func movePlaylistTracks(from source: IndexSet, to destination: Int) {
+        guard let playlist = currentPlaylist, canReorderPlaylist else { return }
+        LibraryActions.reorderPlaylistTracks(
+            playlist,
+            visibleIDs: visibleTracks.map(\.uid),
+            from: source,
+            to: destination
+        )
+        try? context.save()
     }
 
     @ViewBuilder
@@ -274,8 +302,23 @@ struct TrackListView: View {
             .help("把选中歌曲加入歌单")
 
             Menu {
+                if currentPlaylist != nil {
+                    Button {
+                        usesPlaylistOrder = true
+                    } label: {
+                        if usesPlaylistOrder {
+                            Label("默认顺序", systemImage: "checkmark")
+                        } else {
+                            Text("默认顺序")
+                        }
+                    }
+                    Divider()
+                }
                 ForEach(TrackSortKey.allCases) { key in
-                    Button(key.label) { sortKey = key }
+                    Button(key.label) {
+                        sortKey = key
+                        usesPlaylistOrder = false
+                    }
                 }
                 Divider()
                 Button {
@@ -286,7 +329,7 @@ struct TrackListView: View {
             } label: {
                 Label("排序", systemImage: "arrow.up.arrow.down")
             }
-            .help("排序：\(sortKey.label)")
+            .help("排序：\(usesPlaylistOrder ? String(localized: "默认顺序") : sortKey.label)")
 
             Menu {
                 Button(role: .destructive) {
