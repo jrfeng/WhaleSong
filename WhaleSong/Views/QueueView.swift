@@ -10,10 +10,28 @@ struct QueueView: View {
             VStack(spacing: 0) {
                 header(proxy)
                 Divider()
-                if player.queue.isEmpty {
-                    emptyState
-                } else {
-                    queueList
+                Group {
+                    if player.queue.isEmpty {
+                        emptyState
+                    } else {
+                        queueList
+                    }
+                }
+                .overlay(alignment: .leading) {
+                    Button {
+                        isPresented = false
+                    } label: {
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(.secondary)
+                            .frame(width: 18, height: 52)
+                            .modifier(GlassPanelSurface(cornerRadius: 9, interactive: true))
+                            .shadow(color: .black.opacity(0.18), radius: 5, x: 0, y: 2)
+                    }
+                    .buttonStyle(.plain)
+                    .help("收起播放列表")
+                    .accessibilityLabel("收起播放列表")
+                    .padding(.leading, 4)
                 }
             }
         }
@@ -61,6 +79,7 @@ struct QueueView: View {
             ForEach(Array(player.queue.enumerated()), id: \.element.uid) { index, track in
                 QueueRowView(index: index, track: track)
                     .id(track.uid)
+                    .padding(.leading, 22)
             }
             .onMove { source, destination in
                 player.moveQueueItems(from: source, to: destination)
