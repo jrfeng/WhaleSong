@@ -2359,17 +2359,6 @@
         }
       }
     },
-    "系统音量" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "System Volume"
-          }
-        }
-      }
-    },
     "统计" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2410,17 +2399,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Switching devices (unplugging headphones, connecting Bluetooth) updates this automatically."
-          }
-        }
-      }
-    },
-    "该设备不支持音量控制" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This device doesn’t support volume control"
           }
         }
       }

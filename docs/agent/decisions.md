@@ -71,10 +71,11 @@
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
 ### 30. Core Audio 查询不能放主线程
-- `AudioSessionController.refresh` 里的设备、系统音量、其他 App 音频活动查询全部移到后台 `Task.detached`，主线程只接收 snapshot 并更新状态。
+- `AudioSessionController.refresh` 里的设备、其他 App 音频活动查询全部移到后台 `Task.detached`，主线程只接收 snapshot 并更新状态。
 - 0.4.1 实际出现过主线程卡在 `AudioObjectGetPropertyData`（coreaudiod 响应慢）导致界面假死；`poll` 也改走同一条异步刷新。
 - 只在输出设备变化时重装设备监听；`refresh` 用 `isRefreshing`/`needsRefresh` 做单飞合并，避免属性回调引发刷新风暴。
-- 所有 HAL 调用（属性读取、监听器增删、写系统音量）统一走 `WhaleSong.hal` 串行队列；监听回调也在该队列，主线程只 apply snapshot。候选 PID 在主线程用 `NSWorkspace` 过滤后传给后台。
+- 所有 HAL 调用（属性读取、监听器增删）统一走 `WhaleSong.hal` 串行队列；监听回调也在该队列，主线程只 apply snapshot。候选 PID 在主线程用 `NSWorkspace` 过滤后传给后台。
+- 系统音量控制已移除：设置页不读写系统音量，音量只走 App 内部的 `player.volume`（播放条 / 播放页）。
 
 ### 29. 文件信息用独立模态窗口
 - 「显示文件信息」打开 `Window("文件信息", id: "fileInfo")`（Window scene），内容在 `FileInfoWindow.swift`；打开后对窗口调用 `NSApp.runModal(for:)`，关闭前主窗口不可交互。

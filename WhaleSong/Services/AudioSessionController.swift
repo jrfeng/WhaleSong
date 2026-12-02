@@ -5,7 +5,7 @@ import SwiftData
 
 /// macOS 上的「音频会话」：AVAudioSession 只在 iOS 可用（`API_UNAVAILABLE(macos)`），
 /// 这里用 Core Audio 的 HAL 属性监听实现同等职责——
-/// 输出设备路由变化、系统输出音量、以及「其他 App 正在输出音频」的打断检测。
+/// 输出设备路由变化、以及「其他 App 正在输出音频」的打断检测。
 @MainActor
 @Observable
 final class AudioSessionController {
@@ -18,7 +18,6 @@ final class AudioSessionController {
     }
 
     private(set) var output: OutputDevice?
-    private(set) var systemVolume: Double?
     private(set) var otherAudioActive = false
     private(set) var routeChangeCount = 0
     private(set) var lastRouteChangeAt: Date?
@@ -72,11 +71,10 @@ final class AudioSessionController {
 
     private struct Snapshot {
         var device: OutputDevice?
-        var volume: Double?
         var otherAudioActive: Bool
     }
 
-    /// 重新读取输出设备、系统音量与其他 App 的音频活动。
+    /// 重新读取输出设备与其他 App 的音频活动。
     /// Core Audio 查询可能被 coreaudiod 卡住，绝不能放在主线程同步执行。
     func refresh() {
         if isRefreshing {
@@ -108,7 +106,6 @@ final class AudioSessionController {
         }
 
         output = snapshot.device
-        systemVolume = snapshot.volume
         otherAudioActive = snapshot.otherAudioActive
 
         if snapshot.device != nil && !deviceListenersInstalled {
@@ -129,30 +126,11 @@ final class AudioSessionController {
         let device = currentOutputDevice()
         return Snapshot(
             device: device,
-            volume: device.flatMap { systemVolume(of: $0.id) },
             otherAudioActive: isOtherAudioActive(excludingPID: getpid(), candidatePIDs: candidatePIDs)
         )
     }
 
-    /// 设置系统输出音量（设备支持时）。HAL 写入放后台，滑块先乐观更新。
-    func setSystemVolume(_ value: Double) {
-        guard let device = output else { return }
-        let clamped = min(max(value, 0), 1)
-        systemVolume = clamped
-        let queue = halQueue
-        queue.async {
-            var address = AudioObjectPropertyAddress(
-                mSelector: kAudioDevicePropertyVolumeScalar,
-                mScope: kAudioObjectPropertyScopeOutput,
-                mElement: kAudioObjectPropertyElementMain
-            )
-            var volume = Float32(clamped)
-            let size = UInt32(MemoryLayout<Float32>.size)
-            _ = AudioObjectSetPropertyData(device.id, &address, 0, nil, size, &volume)
-        }
-    }
-
-    // MARK: - 设备与音量查询
+    // MARK: - 设备查询
 
     nonisolated static func currentOutputDevice() -> OutputDevice? {
         let deviceID = defaultOutputDeviceID()
@@ -226,22 +204,6 @@ final class AudioSessionController {
         guard AudioObjectGetPropertyData(deviceID, &address, 0, nil, &size, raw) == noErr else { return 0 }
         let buffers = UnsafeMutableAudioBufferListPointer(raw.assumingMemoryBound(to: AudioBufferList.self))
         return buffers.reduce(0) { $0 + Int($1.mNumberChannels) }
-    }
-
-    nonisolated static func systemVolume(of deviceID: AudioObjectID) -> Double? {
-        for element in [kAudioObjectPropertyElementMain, 1, 2] {
-            var address = AudioObjectPropertyAddress(
-                mSelector: kAudioDevicePropertyVolumeScalar,
-                mScope: kAudioObjectPropertyScopeOutput,
-                mElement: element
-            )
-            var volume: Float32 = 0
-            var size = UInt32(MemoryLayout<Float32>.size)
-            if AudioObjectGetPropertyData(deviceID, &address, 0, nil, &size, &volume) == noErr {
-                return Double(volume)
-            }
-        }
-        return nil
     }
 
     /// 是否有其他进程正在向输出设备送音频（排除本进程与系统守护进程）
@@ -330,7 +292,6 @@ final class AudioSessionController {
     private func installDeviceListeners() {
         guard let device = output else { return }
         addListener(objectID: device.id, selector: kAudioDevicePropertyNominalSampleRate, scope: kAudioObjectPropertyScopeOutput)
-        addListener(objectID: device.id, selector: kAudioDevicePropertyVolumeScalar, scope: kAudioObjectPropertyScopeOutput, element: kAudioObjectPropertyElementMain)
         addListener(objectID: device.id, selector: kAudioDevicePropertyDeviceIsRunningSomewhere, scope: kAudioObjectPropertyScopeOutput)
     }
 

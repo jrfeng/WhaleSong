@@ -124,9 +124,6 @@ final class NowPlayingTests: XCTestCase {
         XCTAssertFalse(device.name.isEmpty, "应能读到输出设备名称")
         XCTAssertGreaterThan(device.sampleRate, 0, "应能读到采样率")
         XCTAssertGreaterThanOrEqual(device.channels, 0)
-        if let volume = AudioSessionController.systemVolume(of: device.id) {
-            XCTAssertTrue((0...1).contains(volume), "系统音量应在 0...1")
-        }
     }
 
     func testOtherAudioActivityQuery() {

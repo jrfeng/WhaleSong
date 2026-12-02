@@ -70,7 +70,7 @@ Requires macOS 14 or later.
 **System integration**
 
 - Now Playing in Control Center and the menu bar, plus keyboard media keys
-- Live output device, sample rate, channels, and system volume
+- Live output device, sample rate, channels, and device switching
 - Automatically pauses when another app starts playing, and resumes when it stops
 
 **Interface and localization**

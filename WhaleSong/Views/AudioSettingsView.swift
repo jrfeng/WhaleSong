@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 设置 → 音频：输出设备、系统音量、打断处理、系统媒体中心
+/// 设置 → 音频：输出设备、打断处理、系统媒体中心
 struct AudioSettingsView: View {
     @Environment(AudioSessionController.self) private var session
     @Environment(NowPlayingController.self) private var nowPlaying
@@ -22,32 +22,11 @@ struct AudioSettingsView: View {
             LabeledContent("输出设备", value: deviceNameText)
             LabeledContent("采样率", value: sampleRateText)
             LabeledContent("声道", value: channelText)
-            systemVolumeRow
             Button("刷新设备信息") { session.refresh() }
         } header: {
             Text("输出设备")
         } footer: {
             Text("设备切换（如拔掉耳机、连接蓝牙）会自动更新这里的信息。")
-        }
-    }
-
-    private var systemVolumeRow: some View {
-        HStack {
-            Text("系统音量")
-            if let volume = session.systemVolume {
-                Slider(
-                    value: Binding(get: { volume }, set: { session.setSystemVolume($0) }),
-                    in: 0...1
-                )
-                Text(volume, format: .percent.precision(.fractionLength(0)))
-                    .monospacedDigit()
-                    .foregroundStyle(.secondary)
-                    .frame(width: 42, alignment: .trailing)
-            } else {
-                Spacer()
-                Text("该设备不支持音量控制")
-                    .foregroundStyle(.secondary)
-            }
         }
     }
 
