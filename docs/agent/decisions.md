@@ -110,7 +110,8 @@
 - 拖拽后 `updatePlayPosition(from:to:)` 按 SnowPlayer 的规则更新当前下标；SwiftUI 的 `destination` 要先换算成最终下标（`destination > from ? destination - 1 : destination`）。
 - 随机模式也允许拖拽：改变的是可见队列顺序，当前曲目下标跟随；下一首仍是随机挑位置。
 
-- 上一曲默认有「播放超过 3 秒则重播当前曲目」的规则；队列拖拽排序后的**下一次**上一曲会跳过这条规则，直接回到新顺序里的上一首（`previousAfterReorder`），之后恢复正常。
+- 手动「上一首」始终切到上一首（随机模式随机挑一个），不再有「超过 3 秒重播当前曲目」的规则；已经是第一首且不循环时保持当前播放，避免重播。
+- 手动「下一首」始终前进，单曲循环只影响自动播完后的续播；队尾时循环模式回到第一首，不循环则停止。
 ### 19. 播放界面控制按钮的液态玻璃方案
 - 底部 7 个控制按钮统一加圆形玻璃底：复用 `GlassCircleButton`（macOS 26 用 `.glassEffect(.regular.interactive())`，旧系统回退 `.regularMaterial`）。
 - 尺寸：工具按钮 30pt、上一首/下一首 46pt、播放/暂停 64pt，间距 12；图标 14 / 16 / 32。

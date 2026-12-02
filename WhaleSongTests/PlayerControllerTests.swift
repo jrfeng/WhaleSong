@@ -217,7 +217,7 @@ final class PlayerControllerTests: XCTestCase {
         XCTAssertEqual(player.queueIndex, 1, "当前曲目下标应跟随条目移动")
     }
 
-    func testRepeatOneRestartsCurrentTrack() async throws {
+    func testRepeatOneStillAdvancesOnManualNext() async throws {
         let t1 = try makeTrack(name: "one.wav", seconds: 2)
         let t2 = try makeTrack(name: "two.wav", seconds: 1)
         let player = PlayerController(context: context, defaults: defaults)
@@ -229,10 +229,8 @@ final class PlayerControllerTests: XCTestCase {
         XCTAssertTrue(seeked, "进度应到达 1 秒，实际为 \(player.currentTime)")
 
         player.playNext()
-        XCTAssertEqual(player.currentTrack?.uid, t1.uid, "单曲循环不应切到下一首")
+        XCTAssertEqual(player.currentTrack?.uid, t2.uid, "手动下一首应切歌；单曲循环只影响自动续播")
         XCTAssertTrue(player.isPlaying)
-        let restarted = await waitUntil { player.currentTime < 0.5 }
-        XCTAssertTrue(restarted, "单曲循环应从头开始，实际为 \(player.currentTime)")
     }
 
     func testRepeatNoneStopsAtEnd() throws {
@@ -330,7 +328,7 @@ final class PlayerControllerTests: XCTestCase {
         XCTAssertEqual(player.currentTrack?.uid, d.uid)
     }
 
-    func testPreviousRestartsCurrentAfterThreeSeconds() async throws {
+    func testPreviousAlwaysGoesToPreviousTrack() async throws {
         let a = try makeTrack(name: "a.wav", seconds: 30)
         let b = try makeTrack(name: "b.wav", seconds: 30)
         let player = PlayerController(context: context, defaults: defaults)
@@ -340,8 +338,7 @@ final class PlayerControllerTests: XCTestCase {
         _ = await waitUntil { player.currentTime > 3 }
 
         player.playPrevious()
-        XCTAssertEqual(player.currentTrack?.uid, b.uid, "没有拖拽时应保持 >3 秒重播当前曲目")
-        _ = await waitUntil { player.currentTime < 1 }
+        XCTAssertEqual(player.currentTrack?.uid, a.uid, "上一首应始终切到上一曲，而不是重播当前曲目")
     }
 
     func testPlayNextTrackMovesExistingTrackAfterCurrent() throws {

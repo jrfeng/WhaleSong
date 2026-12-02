@@ -27,8 +27,6 @@ final class PlayerController {
     let spectrum = SpectrumAnalyzer()
     private var timeObserverToken: Any?
     private var isSeeking = false
-    /// 拖拽排序后，下一次“上一曲”优先回到上一首，而不是按 >3 秒规则重播当前曲目
-    private var previousAfterReorder = false
     /// 「下一首播放」指定的一次性曲目
     private var queuedNextTrackID: UUID?
     private let context: ModelContext
@@ -70,7 +68,6 @@ final class PlayerController {
         let playable = list.filter { $0.exists }
         guard !playable.isEmpty else { return }
         let safeIndex = min(max(index, 0), playable.count - 1)
-        previousAfterReorder = false
         queuedNextTrackID = nil
         queue = playable
         queueIndex = safeIndex
@@ -100,8 +97,6 @@ final class PlayerController {
 
     func playNext() {
         guard !queue.isEmpty else { return }
-        previousAfterReorder = false
-
         if let queuedNextTrackID {
             self.queuedNextTrackID = nil
             if let index = queue.firstIndex(where: { $0.uid == queuedNextTrackID }) {
@@ -112,13 +107,6 @@ final class PlayerController {
             }
         }
 
-        if repeatMode == .one {
-            seek(0)
-            player.play()
-            isPlaying = true
-            notifyPlaybackObserver()
-            return
-        }
         if isShuffled {
             queueIndex = randomIndex(excluding: queueIndex)
             loadCurrent()
@@ -127,7 +115,7 @@ final class PlayerController {
         }
         if queueIndex + 1 < queue.count {
             queueIndex += 1
-        } else if repeatMode == .all {
+        } else if repeatMode != .none {
             queueIndex = 0
         } else {
             // 列表播放结束
@@ -167,12 +155,6 @@ final class PlayerController {
 
     func playPrevious() {
         guard !queue.isEmpty else { return }
-        let goToPreviousItem = previousAfterReorder
-        previousAfterReorder = false
-        if currentTime > 3 && !goToPreviousItem {
-            seek(0)
-            return
-        }
         if isShuffled {
             queueIndex = randomIndex(excluding: queueIndex)
             loadCurrent()
@@ -183,6 +165,9 @@ final class PlayerController {
             queueIndex -= 1
         } else if repeatMode == .all {
             queueIndex = queue.count - 1
+        } else {
+            // 已经是第一首且不循环：保持当前播放，不要重播
+            return
         }
         loadCurrent()
         playCurrent()
@@ -273,7 +258,6 @@ final class PlayerController {
 
         queue = newQueue
         updatePlayPosition(from: from, to: toPosition)
-        previousAfterReorder = true
         persistQueue()
         notifyPlaybackObserver()
     }
@@ -328,7 +312,6 @@ final class PlayerController {
     }
 
     func clearQueue() {
-        previousAfterReorder = false
         queuedNextTrackID = nil
         queue = []
         queueIndex = 0
@@ -488,7 +471,14 @@ final class PlayerController {
             Task { @MainActor in
                 guard let self, self.isPlaying else { return }
                 self.currentTime = self.duration
-                self.playNext()
+                if self.repeatMode == .one {
+                    self.seek(0)
+                    self.player.play()
+                    self.isPlaying = true
+                    self.notifyPlaybackObserver()
+                } else {
+                    self.playNext()
+                }
             }
         }
     }
