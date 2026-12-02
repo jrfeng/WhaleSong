@@ -54,8 +54,12 @@ final class LibraryImporter {
         let volumes = VolumeLocator.mountedVolumes()
         let folders = (try? context.fetch(FetchDescriptor<LibraryFolder>())) ?? []
         for folder in folders {
-            if folder.volumeIdentifier == nil, folder.exists {
-                applyVolumeInfo(to: folder, url: folder.url)
+            if folder.volumeIdentifier == nil {
+                if folder.exists {
+                    applyVolumeInfo(to: folder, url: folder.url)
+                } else {
+                    markUnmountedVolumeIfNeeded(folder)
+                }
             }
             guard let identifier = folder.volumeIdentifier else { continue }
             if let volume = volumes.first(where: { $0.identifier == identifier }) {
@@ -95,10 +99,25 @@ final class LibraryImporter {
 
     private func backfillVolumeInfo() {
         let folders = (try? context.fetch(FetchDescriptor<LibraryFolder>())) ?? []
-        for folder in folders where folder.volumeIdentifier == nil && folder.exists {
-            applyVolumeInfo(to: folder, url: folder.url)
+        for folder in folders where folder.volumeIdentifier == nil {
+            if folder.exists {
+                applyVolumeInfo(to: folder, url: folder.url)
+            } else {
+                markUnmountedVolumeIfNeeded(folder)
+            }
         }
         try? context.save()
+    }
+
+    /// 旧版本创建的文件夹没有卷标识；路径在 /Volumes 下但当前不存在时，
+    /// 先按“所在卷未挂载”处理，避免升级后把曲目全部标成丢失。
+    private func markUnmountedVolumeIfNeeded(_ folder: LibraryFolder) {
+        guard !folder.exists else { return }
+        let components = URL(fileURLWithPath: folder.path).pathComponents
+        guard components.count >= 3, components[1] == "Volumes" else { return }
+        folder.volumeRootPath = "/" + components[1] + "/" + components[2]
+        folder.isNetworkVolume = true
+        folder.isVolumeMounted = false
     }
 
     private func applyVolumeInfo(to folder: LibraryFolder, url: URL) {

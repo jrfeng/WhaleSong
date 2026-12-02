@@ -396,6 +396,23 @@ final class LibraryImporterTests: XCTestCase {
         XCTAssertTrue(track.isMissing, "卷已挂载但文件不存在时应标记为丢失")
     }
 
+    func testLegacyVolumeFolderIsTreatedAsUnmounted() throws {
+        let container = try makeContainer()
+        let context = container.mainContext
+        let folder = LibraryFolder(path: "/Volumes/LegacyNAS/Music", name: "LegacyNAS")
+        context.insert(folder)
+        let track = Track(title: "legacy", filePath: "/Volumes/LegacyNAS/Music/legacy.flac")
+        track.folder = folder
+        context.insert(track)
+
+        let importer = LibraryImporter(context: context)
+        importer.refreshMissingStatus()
+
+        XCTAssertTrue(folder.isNetworkVolume, "旧版 /Volumes 路径应识别为卷")
+        XCTAssertFalse(folder.isVolumeMounted)
+        XCTAssertFalse(track.isMissing, "卷未挂载时不应标记丢失")
+    }
+
     func testVolumePathRemap() {
         XCTAssertEqual(
             VolumeLocator.remap(

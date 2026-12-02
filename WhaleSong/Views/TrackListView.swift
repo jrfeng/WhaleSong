@@ -135,7 +135,7 @@ struct TrackListView: View {
     private func offlineBanner(_ folder: LibraryFolder) -> some View {
         HStack(spacing: 8) {
             Image(systemName: "network.slash")
-            Text("网络卷「\(folder.name)」未挂载，暂时无法访问")
+            Text("「\(folder.name)」所在的卷未挂载，暂时无法访问")
             Spacer()
             Button("重新检查") { importer.resolveVolumes() }
                 .buttonStyle(.borderless)

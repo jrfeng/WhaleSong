@@ -1,13 +1,13 @@
 {
   "sourceLanguage" : "zh-Hans",
   "strings" : {
-    "网络卷「%@」未挂载，暂时无法访问" : {
+    "「%@」所在的卷未挂载，暂时无法访问" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Network volume “%@” is not mounted"
+            "value" : "The volume containing “%@” is not mounted"
           }
         }
       }
