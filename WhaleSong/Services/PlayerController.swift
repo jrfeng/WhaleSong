@@ -21,8 +21,6 @@ final class PlayerController {
     var isPreparingTrack = false
 
     // 播放顺序（随机模式下是索引重排）
-    private var playOrder: [Int] = []
-    private var orderPosition: Int = 0
 
     private let player = AVPlayer()
     /// 频谱分析器：播放界面的方块频谱数据来源
@@ -69,13 +67,7 @@ final class PlayerController {
         guard !playable.isEmpty else { return }
         let safeIndex = min(max(index, 0), playable.count - 1)
         queue = playable
-        if isShuffled {
-            playOrder = shuffledIndices(startingAt: safeIndex)
-            orderPosition = 0
-        } else {
-            playOrder = Array(0..<playable.count)
-            orderPosition = safeIndex
-        }
+        queueIndex = safeIndex
         loadCurrent()
         playCurrent()
     }
@@ -83,7 +75,7 @@ final class PlayerController {
     func togglePlay() {
         guard let track = currentTrack else {
             guard !queue.isEmpty else { return }
-            orderPosition = 0
+            queueIndex = 0
             loadCurrent()
             playCurrent()
             return
@@ -109,10 +101,16 @@ final class PlayerController {
             notifyPlaybackObserver()
             return
         }
-        if orderPosition + 1 < playOrder.count {
-            orderPosition += 1
+        if isShuffled {
+            queueIndex = randomIndex(excluding: queueIndex)
+            loadCurrent()
+            playCurrent()
+            return
+        }
+        if queueIndex + 1 < queue.count {
+            queueIndex += 1
         } else if repeatMode == .all {
-            orderPosition = 0
+            queueIndex = 0
         } else {
             // 列表播放结束
             player.pause()
@@ -132,10 +130,16 @@ final class PlayerController {
             seek(0)
             return
         }
-        if orderPosition - 1 >= 0 {
-            orderPosition -= 1
+        if isShuffled {
+            queueIndex = randomIndex(excluding: queueIndex)
+            loadCurrent()
+            playCurrent()
+            return
+        }
+        if queueIndex > 0 {
+            queueIndex -= 1
         } else if repeatMode == .all {
-            orderPosition = playOrder.count - 1
+            queueIndex = queue.count - 1
         }
         loadCurrent()
         playCurrent()
@@ -181,7 +185,6 @@ final class PlayerController {
     func setShuffled(_ value: Bool) {
         isShuffled = value
         defaults.set(value, forKey: Self.shuffleKey)
-        rebuildPlayOrder()
         notifyPlaybackObserver()
     }
 
@@ -196,18 +199,6 @@ final class PlayerController {
         notifyPlaybackObserver()
     }
 
-    private func rebuildPlayOrder() {
-        guard !queue.isEmpty else { return }
-        let current = orderPosition < playOrder.count ? playOrder[orderPosition] : 0
-        if isShuffled {
-            playOrder = shuffledIndices(startingAt: current)
-            orderPosition = 0
-        } else {
-            playOrder = Array(0..<queue.count)
-            orderPosition = current
-        }
-    }
-
     func cycleRepeat() {
         let modes = RepeatMode.allCases
         let index = (modes.firstIndex(of: repeatMode) ?? 0) + 1
@@ -219,11 +210,7 @@ final class PlayerController {
     func toggleShuffle() {
         isShuffled.toggle()
         defaults.set(isShuffled, forKey: Self.shuffleKey)
-        guard !queue.isEmpty, orderPosition < playOrder.count else { return }
-        let currentTrackID = queue[playOrder[orderPosition]].uid
-        let anchor = queue.firstIndex(where: { $0.uid == currentTrackID }) ?? 0
-        playOrder = isShuffled ? shuffledIndices(startingAt: anchor) : Array(0..<queue.count)
-        orderPosition = 0
+        notifyPlaybackObserver()
     }
 
     /// 播放列表拖拽排序：只在非随机模式下可用，保持当前曲目跟随条目移动
@@ -243,24 +230,8 @@ final class PlayerController {
 
         queue = newQueue
         updatePlayPosition(from: from, to: toPosition)
-        if isShuffled {
-            // 随机播放：保留已经排好的随机顺序，只把下标跟着条目挪动
-            playOrder = playOrder.map { remappedQueueIndex($0, from: from, to: toPosition) }
-        } else {
-            // 顺序播放：播放顺序就是新的队列顺序
-            playOrder = Array(0..<queue.count)
-            orderPosition = queueIndex
-        }
         persistQueue()
         notifyPlaybackObserver()
-    }
-
-    /// 单条移动后，任意旧下标在新队列里的位置
-    private func remappedQueueIndex(_ index: Int, from fromPosition: Int, to toPosition: Int) -> Int {
-        if index == fromPosition { return toPosition }
-        if fromPosition < index && index <= toPosition { return index - 1 }
-        if toPosition <= index && index < fromPosition { return index + 1 }
-        return index
     }
 
     /// 与 SnowPlayer 的 `updatePlayPosition(fromPosition:toPosition:)` 一致：
@@ -282,39 +253,24 @@ final class PlayerController {
     /// 把播放队列整体替换为某个列表（用于播放歌单/筛选结果）
     /// 从队列里移除一首（重排播放顺序，必要时推进当前曲目）
     func removeFromQueue(at index: Int) {
-        guard index >= 0, index < queue.count, !queue.isEmpty else { return }
-        let isCurrent = index == queueIndex
+        guard index >= 0, index < queue.count else { return }
+        let wasCurrent = index == queueIndex
         queue.remove(at: index)
-        var newOrder: [Int] = []
-        var newPosition = orderPosition
-        for (pos, idx) in playOrder.enumerated() {
-            if idx == index {
-                if pos < orderPosition { newPosition -= 1 }
-                continue
-            }
-            newOrder.append(idx > index ? idx - 1 : idx)
-        }
-        playOrder = newOrder
-        guard !playOrder.isEmpty else {
-            orderPosition = 0
-            queueIndex = 0
-            spectrum.detach()
-            player.replaceCurrentItem(with: nil)
-            currentTrack = nil
-            isPlaying = false
-            currentTime = 0
-            duration = 0
-            persistQueue()
-            notifyPlaybackObserver()
+
+        guard !queue.isEmpty else {
+            clearQueue()
             return
         }
-        orderPosition = min(max(newPosition, 0), playOrder.count - 1)
-        queueIndex = playOrder[orderPosition]
-        if isCurrent {
+
+        if index < queueIndex {
+            queueIndex -= 1
+        } else if wasCurrent {
+            queueIndex = min(queueIndex, queue.count - 1)
             loadCurrent()
             playCurrent()
         }
         persistQueue()
+        notifyPlaybackObserver()
     }
 
     /// 创建播放条目并挂上频谱 tap
@@ -327,8 +283,6 @@ final class PlayerController {
 
     func clearQueue() {
         queue = []
-        playOrder = []
-        orderPosition = 0
         queueIndex = 0
         currentTrack = nil
         isPreparingTrack = false
@@ -351,8 +305,6 @@ final class PlayerController {
 
         if currentRemoved {
             queue.removeAll { ids.contains($0.uid) }
-            playOrder = Array(0..<queue.count)
-            orderPosition = 0
             queueIndex = 0
             currentTrack = nil
             isPreparingTrack = false
@@ -376,42 +328,30 @@ final class PlayerController {
         }
         let oldCurrentIndex = queueIndex
         queue = newQueue
-        if let mapped = indexMap[oldCurrentIndex] {
-            queueIndex = mapped
-            playOrder = playOrder.compactMap { indexMap[$0] }
-            orderPosition = playOrder.firstIndex(of: mapped) ?? 0
-        } else {
-            queueIndex = 0
-            playOrder = Array(0..<queue.count)
-            orderPosition = 0
-        }
+        queueIndex = indexMap[oldCurrentIndex] ?? 0
         persistQueue()
         notifyPlaybackObserver()
     }
 
     func setQueue(_ tracks: [Track]) {
         queue = tracks.filter { $0.exists }
-        playOrder = isShuffled ? shuffledIndices(startingAt: 0) : Array(0..<queue.count)
-        orderPosition = 0
         queueIndex = 0
         notifyPlaybackObserver()
     }
 
     // MARK: - 内部
 
-    private func shuffledIndices(startingAt start: Int) -> [Int] {
-        var rest = Array(0..<queue.count)
-        rest.removeAll { $0 == start }
-        rest.shuffle()
-        return [start] + rest
+    /// 随机挑一个与当前不同的位置（参考 SnowPlayer 的 getRandomPosition）
+    private func randomIndex(excluding position: Int) -> Int {
+        guard queue.count > 1 else { return 0 }
+        var next = Int.random(in: 0..<queue.count)
+        while next == position { next = Int.random(in: 0..<queue.count) }
+        return next
     }
 
     private func loadCurrent() {
-        guard orderPosition < playOrder.count, orderPosition >= 0 else { return }
-        let index = playOrder[orderPosition]
-        guard index >= 0, index < queue.count else { return }
-        let track = queue[index]
-        queueIndex = index
+        guard queue.indices.contains(queueIndex) else { return }
+        let track = queue[queueIndex]
         currentTrack = track
         currentTime = 0
         duration = track.duration
@@ -526,12 +466,10 @@ final class PlayerController {
             (ids.firstIndex(of: a.uid) ?? Int.max) < (ids.firstIndex(of: b.uid) ?? Int.max)
         }
         queue = restored.filter { $0.exists }
-        playOrder = Array(0..<queue.count)
-        orderPosition = 0
+        queueIndex = 0
         guard !queue.isEmpty else { return }
         if let path = defaults.string(forKey: Self.currentPathKey),
            let idx = queue.firstIndex(where: { $0.filePath == path }) {
-            orderPosition = idx
             queueIndex = idx
             currentTrack = queue[idx]
             duration = queue[idx].duration

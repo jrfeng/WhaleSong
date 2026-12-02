@@ -70,9 +70,12 @@
 - 原来用 App 级 `NSEvent.addLocalMonitorForEvents(.mouseMoved)`，指针在 App 的任意窗口/区域移动都会唤出关闭按钮和控制区。
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
-### 21. 播放列表（队列）拖拽排序
-- 主窗口右侧栏的 `QueueView` 用标准的 `List + ForEach.onMove`（方案 A）：原生拖拽、原生插入指示线；随机模式也允许拖拽。
-- 播放页 overlay 里的 `NowPlayingQueueView` 也试过同一套，但拖拽在 overlay 上下文里不触发；目前暂用 `ScrollView + LazyVStack` + 行尾手柄的自定义方案。之后两处应统一/重构，避免两套实现。
+### 21. 播放列表（队列）拖拽排序 / 随机播放
+- 主窗口右侧栏的 `QueueView` 用 `List + ForEach.onMove`（方案 A）：原生拖拽、原生插入指示线。
+- 播放页 overlay 的 `NowPlayingQueueView` 里同一套 `onMove` 不触发（List 在 overlay 上下文吞事件），暂用 `ScrollView + LazyVStack` + 行尾手柄的自定义方案；之后两处应统一。
+- 队列不再维护 `playOrder`/`orderPosition`：顺序播放时 `queueIndex` 就是播放位置；随机播放时上一首/下一首直接随机挑一个不同于当前的下标（参考 SnowPlayer 的 `getRandomPosition`），所以随机模式没有“预先排好的随机序列”。
+- 拖拽后 `updatePlayPosition(from:to:)` 按 SnowPlayer 的规则更新当前下标；SwiftUI 的 `destination` 要先换算成最终下标（`destination > from ? destination - 1 : destination`）。
+- 随机模式也允许拖拽：改变的是可见队列顺序，当前曲目下标跟随；下一首仍是随机挑位置。
 
 ### 19. 播放界面控制按钮的液态玻璃方案
 - 底部 7 个控制按钮统一加圆形玻璃底：复用 `GlassCircleButton`（macOS 26 用 `.glassEffect(.regular.interactive())`，旧系统回退 `.regularMaterial`）。

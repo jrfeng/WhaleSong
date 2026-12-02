@@ -265,6 +265,49 @@ final class PlayerControllerTests: XCTestCase {
         XCTAssertEqual(player.queue.count, 3)
     }
 
+    func testShuffleNextPicksAnotherTrack() throws {
+        let a = try makeTrack(name: "a.wav", seconds: 1)
+        let b = try makeTrack(name: "b.wav", seconds: 1)
+        let c = try makeTrack(name: "c.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.play(list: [a, b, c], startAt: 0)
+        player.setShuffled(true)
+
+        for _ in 0..<30 {
+            let previous = player.currentTrack?.uid
+            player.playNext()
+            XCTAssertNotNil(player.currentTrack, "随机播放不应在队尾停止")
+            XCTAssertNotEqual(player.currentTrack?.uid, previous, "随机下一首不应是当前曲目")
+        }
+    }
+
+    func testShufflePreviousPicksAnotherTrack() throws {
+        let a = try makeTrack(name: "a.wav", seconds: 1)
+        let b = try makeTrack(name: "b.wav", seconds: 1)
+        let c = try makeTrack(name: "c.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.play(list: [a, b, c], startAt: 1)
+        player.setShuffled(true)
+
+        for _ in 0..<30 {
+            let previous = player.currentTrack?.uid
+            player.playPrevious()
+            XCTAssertNotNil(player.currentTrack)
+            XCTAssertNotEqual(player.currentTrack?.uid, previous, "随机上一首不应是当前曲目")
+        }
+    }
+
+    func testShuffleSingleTrackReplaysIt() throws {
+        let a = try makeTrack(name: "a.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.play(list: [a], startAt: 0)
+        player.setShuffled(true)
+
+        player.playNext()
+        XCTAssertEqual(player.currentTrack?.uid, a.uid)
+        XCTAssertEqual(player.queueIndex, 0)
+    }
+
     func testQueueIsPersistedAndRestored() throws {
         let t1 = try makeTrack(name: "one.wav", seconds: 2)
         let t2 = try makeTrack(name: "two.wav", seconds: 1)
