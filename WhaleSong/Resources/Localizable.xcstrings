@@ -1,6 +1,17 @@
 {
   "sourceLanguage" : "zh-Hans",
   "strings" : {
+    "歌单删除后将无法恢复！" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This playlist cannot be recovered after deletion."
+          }
+        }
+      }
+    },
     "曲目不存在" : {
       "extractionState" : "manual",
       "localizations" : {

@@ -397,6 +397,8 @@ struct SidebarView: View {
                 playlistToDelete = nil
             }
             Button("取消", role: .cancel) { playlistToDelete = nil }
+        } message: {
+            Text("歌单删除后将无法恢复！")
         }
         .alert("从资料库移除文件夹", isPresented: Binding(
             get: { folderToDelete != nil },
