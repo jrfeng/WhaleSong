@@ -359,11 +359,14 @@ struct TrackListView: View {
                     }
                 }
                 Divider()
-                Button {
-                    ascending.toggle()
-                } label: {
-                    Label(ascending ? "升序排列" : "降序排列", systemImage: ascending ? "arrow.up" : "arrow.down")
-                }
+                Toggle("升序排列", isOn: Binding(
+                    get: { ascending },
+                    set: { if $0 { ascending = true } }
+                ))
+                Toggle("降序排列", isOn: Binding(
+                    get: { !ascending },
+                    set: { if $0 { ascending = false } }
+                ))
             } label: {
                 Label("排序", systemImage: "arrow.up.arrow.down")
             }
