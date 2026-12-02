@@ -10,6 +10,7 @@ struct WhaleSongApp: App {
     @State private var importer: LibraryImporter
     @State private var nowPlaying: NowPlayingController
     @State private var audioSession: AudioSessionController
+    @State private var fileInfoSelection = FileInfoSelection()
 
     init() {
         let schema = Schema([Track.self, Playlist.self, LibraryFolder.self])
@@ -48,11 +49,20 @@ struct WhaleSongApp: App {
                 .environment(importer)
                 .environment(nowPlaying)
                 .environment(audioSession)
+                .environment(fileInfoSelection)
         }
         .defaultSize(width: 1000, height: 640)
         .commands {
             MusicCommands(player: player, importer: importer)
         }
+
+        Window("文件信息", id: "fileInfo") {
+            FileInfoWindow()
+                .modelContainer(container)
+                .environment(fileInfoSelection)
+        }
+        .windowResizability(.contentSize)
+        .defaultSize(width: 520, height: 560)
 
         Settings {
             SettingsView()

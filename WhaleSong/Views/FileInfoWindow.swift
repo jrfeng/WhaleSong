@@ -1,0 +1,231 @@
+import AppKit
+import SwiftData
+import SwiftUI
+
+/// 当前要展示文件信息的曲目
+@Observable
+final class FileInfoSelection {
+    var trackID: UUID?
+}
+
+/// 文件信息窗口：由 Window scene 承载，出现后进入应用模态，关闭前主窗口不可交互
+struct FileInfoWindow: View {
+    @Environment(FileInfoSelection.self) private var selection
+    @Environment(\.modelContext) private var context
+
+    @State private var track: Track?
+    @State private var closeObserver: NSObjectProtocol?
+
+    var body: some View {
+        Group {
+            if let track {
+                FileInfoView(track: track, onClose: closeWindow)
+            } else {
+                ContentUnavailableView {
+                    Label("曲目不存在", systemImage: "music.note")
+                } description: {
+                    Text("这首歌可能已从资料库移除。")
+                }
+            }
+        }
+        .frame(width: 520, height: 560)
+        .onAppear {
+            loadTrack()
+            presentAsModal()
+        }
+        .onChange(of: selection.trackID) { _, _ in
+            loadTrack()
+        }
+        .onDisappear {
+            if let closeObserver {
+                NotificationCenter.default.removeObserver(closeObserver)
+                self.closeObserver = nil
+            }
+            if NSApp.modalWindow != nil {
+                NSApp.stopModal()
+            }
+        }
+    }
+
+    private func loadTrack() {
+        guard let id = selection.trackID else {
+            track = nil
+            return
+        }
+        let descriptor = FetchDescriptor<Track>(predicate: #Predicate { $0.uid == id })
+        track = try? context.fetch(descriptor).first
+    }
+
+    private func presentAsModal() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
+            guard let window = NSApp.windows.first(where: { $0.identifier?.rawValue.hasPrefix("fileInfo") == true }) else {
+                return
+            }
+            window.level = .modalPanel
+            window.styleMask.remove([.resizable, .miniaturizable])
+            window.standardWindowButton(.zoomButton)?.isHidden = true
+            window.standardWindowButton(.miniaturizeButton)?.isHidden = true
+            window.makeKeyAndOrderFront(nil)
+            closeObserver = NotificationCenter.default.addObserver(
+                forName: NSWindow.willCloseNotification,
+                object: window,
+                queue: .main
+            ) { _ in
+                if NSApp.modalWindow != nil {
+                    NSApp.stopModal()
+                }
+            }
+            NSApp.runModal(for: window)
+        }
+    }
+
+    private func closeWindow() {
+        if NSApp.modalWindow != nil {
+            NSApp.stopModal()
+        }
+        NSApp.windows.first(where: { $0.identifier?.rawValue.hasPrefix("fileInfo") == true })?.close()
+    }
+}
+
+/// 文件信息内容
+struct FileInfoView: View {
+    let track: Track
+    let onClose: () -> Void
+
+    @State private var createdAt: Date?
+    @State private var modifiedAt: Date?
+    @State private var diskSize: Int64?
+    @State private var fileExists = false
+
+    var body: some View {
+        VStack(spacing: 0) {
+            header
+            Divider()
+            ScrollView {
+                VStack(spacing: 14) {
+                    if !fileExists {
+                        Label("文件不存在或已被移动", systemImage: "exclamationmark.triangle.fill")
+                            .font(.callout)
+                            .foregroundStyle(.orange)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(12)
+                            .background(.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    }
+
+                    card("音频") {
+                        detailRow("格式", track.fileFormat.isEmpty ? "—" : track.fileFormat.uppercased())
+                        detailRow("时长", track.durationText)
+                        detailRow("采样率", NumberFormatting.sampleRate(track.sampleRate))
+                        detailRow("声道", track.channels > 0 ? "\(track.channels)" : "—")
+                        detailRow("比特率", track.bitrate > 0 ? "\(track.bitrate) kbps" : "—")
+                        detailRow("文件大小", NumberFormatting.bytes(Int(diskSize ?? Int64(track.fileSize))))
+                    }
+
+                    card("文件") {
+                        pathRow
+                        detailRow("创建时间", createdAt?.formatted(date: .abbreviated, time: .shortened) ?? "—")
+                        detailRow("修改时间", modifiedAt?.formatted(date: .abbreviated, time: .shortened) ?? "—")
+                        detailRow("添加到资料库", track.addedAt.formatted(date: .abbreviated, time: .shortened))
+                    }
+                }
+                .padding(20)
+            }
+            Divider()
+            footer
+        }
+        .background(Color(nsColor: .windowBackgroundColor))
+        .onAppear(perform: loadFileAttributes)
+        .onExitCommand(perform: onClose)
+    }
+
+    private var header: some View {
+        HStack(spacing: 14) {
+            ArtworkImage(data: track.artworkData, size: 56, title: track.artworkPlaceholderSeed)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(track.displayTitle)
+                    .font(.title3.weight(.semibold))
+                    .lineLimit(1)
+                Text(track.displayArtist)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                if !track.displayAlbum.isEmpty {
+                    Text(track.displayAlbum)
+                        .font(.caption)
+                        .foregroundStyle(.tertiary)
+                        .lineLimit(1)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(20)
+    }
+
+    private var footer: some View {
+        HStack {
+            Button("在访达中显示") {
+                NSWorkspace.shared.activateFileViewerSelecting([track.fileURL])
+            }
+            .disabled(!fileExists)
+            Spacer()
+            Button("关闭", action: onClose)
+                .keyboardShortcut(.cancelAction)
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 14)
+    }
+
+    private func card<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 8) {
+                content()
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .strokeBorder(.separator, lineWidth: 0.5)
+        }
+    }
+
+    private func detailRow(_ label: LocalizedStringKey, _ value: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text(label)
+                .foregroundStyle(.secondary)
+                .frame(width: 88, alignment: .leading)
+            Text(value)
+                .textSelection(.enabled)
+                .lineLimit(1)
+                .truncationMode(.middle)
+            Spacer(minLength: 0)
+        }
+    }
+
+    private var pathRow: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Text("路径")
+                .foregroundStyle(.secondary)
+                .frame(width: 88, alignment: .leading)
+            Text(track.filePath)
+                .font(.caption.monospaced())
+                .textSelection(.enabled)
+                .multilineTextAlignment(.leading)
+                .lineLimit(3)
+            Spacer(minLength: 0)
+        }
+    }
+
+    private func loadFileAttributes() {
+        let url = track.fileURL
+        fileExists = FileManager.default.fileExists(atPath: url.path)
+        guard fileExists,
+              let attributes = try? FileManager.default.attributesOfItem(atPath: url.path) else { return }
+        createdAt = attributes[.creationDate] as? Date
+        modifiedAt = attributes[.modificationDate] as? Date
+        diskSize = attributes[.size] as? Int64
+    }
+}

@@ -15,6 +15,8 @@ struct TrackListView: View {
     @Environment(\.playbackOverlayVisible) private var playbackOverlayVisible
     @Environment(PlayerController.self) private var player
     @Environment(LibraryImporter.self) private var importer
+    @Environment(FileInfoSelection.self) private var fileInfoSelection
+    @Environment(\.openWindow) private var openWindow
 
     @State private var search = ""
     @State private var sortKey: TrackSortKey = .title
@@ -24,7 +26,6 @@ struct TrackListView: View {
     @State private var selectedIDs: Set<UUID> = []
     @State private var showDeleteConfirm = false
     @State private var showNewPlaylistFromSelection = false
-    @State private var fileInfoTrack: Track?
 
     init(selection: SidebarSelection, onOpenPlaylist: @escaping (UUID) -> Void = { _ in }) {
         self.selection = selection
@@ -131,9 +132,6 @@ struct TrackListView: View {
                 onCreate: createPlaylistWithSelection
             )
         }
-        .sheet(item: $fileInfoTrack) { track in
-            FileInfoSheet(track: track)
-        }
     }
 
     // MARK: - 操作
@@ -190,7 +188,8 @@ struct TrackListView: View {
                             NSWorkspace.shared.selectFile(track.filePath, inFileViewerRootedAtPath: "")
                         }
                         Button("显示文件信息") {
-                            fileInfoTrack = track
+                            fileInfoSelection.trackID = track.uid
+                            openWindow(id: "fileInfo")
                         }
                         if currentPlaylist != nil {
                             Button("从当前歌单移除") {

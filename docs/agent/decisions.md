@@ -70,6 +70,11 @@
 - 原来用 App 级 `NSEvent.addLocalMonitorForEvents(.mouseMoved)`，指针在 App 的任意窗口/区域移动都会唤出关闭按钮和控制区。
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
+### 29. 文件信息用独立模态窗口
+- 「显示文件信息」打开 `Window("文件信息", id: "fileInfo")`（Window scene），内容在 `FileInfoWindow.swift`；打开后对窗口调用 `NSApp.runModal(for:)`，关闭前主窗口不可交互。
+- 关闭按钮/红色关闭/Esc 都会 `NSApp.stopModal()`（`willCloseNotification` 兜底），避免窗口关了但模态循环还在。
+- 窗口去掉 resizable/miniaturizable，尺寸固定 520×560；内容用「音频 / 文件」两张卡片 + 顶部曲目头 + 底部操作栏。
+
 ### 28. 主窗口队列的收起按钮在左缘
 - `QueueView` 头部不再放关闭（xmark），收起按钮放进面板内部：`QueueView` 内容区 `.overlay(alignment: .leading)` 放 18×52 的玻璃 chevron 胶囊（无阴影），列表用 `.listStyle(.plain)` + `.listRowInsets(leading: 10)`，让行内容与按钮右侧留出和按钮左侧相同的 4pt 间距。
 - 收起按钮用 `GlassPanelSurface(cornerRadius: 9, interactive: true)`（液态玻璃胶囊）；播放页的收起按钮也用同一套玻璃样式。

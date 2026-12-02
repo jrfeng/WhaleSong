@@ -161,6 +161,7 @@ private struct PreviewEnvironment: ViewModifier {
             .environment(dependencies.importer)
             .environment(dependencies.nowPlaying)
             .environment(dependencies.session)
+            .environment(FileInfoSelection())
     }
 }
 
