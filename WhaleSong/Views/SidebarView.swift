@@ -122,6 +122,7 @@ struct SidebarView: View {
     @Environment(PlayerController.self) private var player
 
     @State private var showNewPlaylist = false
+    @State private var newPlaylistName = ""
     @State private var renameTarget: Playlist?
     @State private var renameText = ""
     @State private var folderToDelete: LibraryFolder?
@@ -304,6 +305,21 @@ struct SidebarView: View {
         }
     }
 
+    private var effectiveNewPlaylistName: String {
+        let trimmed = newPlaylistName.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? String(localized: "新歌单") : trimmed
+    }
+
+    private var newPlaylistNameTaken: Bool {
+        LibraryActions.playlistNameExists(effectiveNewPlaylistName, context: context)
+    }
+
+    private func createPlaylistFromAlert() {
+        guard !newPlaylistNameTaken else { return }
+        _ = createPlaylist(named: effectiveNewPlaylistName)
+        newPlaylistName = ""
+    }
+
     @discardableResult
     private func createPlaylist(named name: String) -> Bool {
         guard let playlist = try? LibraryActions.createPlaylist(name: name, context: context) else {
@@ -333,11 +349,11 @@ struct SidebarView: View {
         } message: {
             Text(transferMessage ?? "")
         }
-        .sheet(isPresented: $showNewPlaylist) {
-            NewPlaylistSheet(
-                isNameAvailable: { !LibraryActions.playlistNameExists($0, context: context) },
-                onCreate: createPlaylist
-            )
+        .alert("新建歌单", isPresented: $showNewPlaylist) {
+            TextField("歌单名称", text: $newPlaylistName)
+            Button("创建") { createPlaylistFromAlert() }
+                .disabled(newPlaylistNameTaken)
+            Button("取消", role: .cancel) { newPlaylistName = "" }
         }
         .alert("重命名歌单", isPresented: Binding(
             get: { renameTarget != nil },
@@ -393,101 +409,8 @@ struct SidebarView: View {
     }
 }
 
-/// 新建歌单表单
-struct NewPlaylistSheet: View {
-    /// 名字是否可用；返回 false 时表单内提示重名并禁用「创建」
-    var isNameAvailable: (String) -> Bool = { _ in true }
-    /// 返回 false 表示创建失败，表单保持打开
-    var onCreate: (String) -> Bool
-    @Environment(\.dismiss) private var dismiss
-    @State private var name = ""
-    @FocusState private var nameFocused: Bool
-
-    private var effectiveName: String {
-        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? String(localized: "新歌单") : trimmed
-    }
-
-    private var nameTaken: Bool {
-        !isNameAvailable(effectiveName)
-    }
-
-    var body: some View {
-        VStack(spacing: 0) {
-            header
-            Divider()
-            VStack(alignment: .leading, spacing: 8) {
-                Text("歌单名称")
-                    .font(.subheadline.weight(.medium))
-                TextField("新歌单", text: $name)
-                    .textFieldStyle(.roundedBorder)
-                    .focused($nameFocused)
-                    .onSubmit(create)
-                if nameTaken {
-                    Label("已有同名歌单", systemImage: "exclamationmark.circle.fill")
-                        .font(.caption)
-                        .foregroundStyle(.red)
-                } else {
-                    Text("留空将使用「新歌单」")
-                        .font(.caption)
-                        .foregroundStyle(.tertiary)
-                        .opacity(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 1 : 0)
-                }
-            }
-            .padding(20)
-            Divider()
-            footer
-        }
-        .frame(width: 400)
-        .onAppear { nameFocused = true }
-    }
-
-    private var header: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "music.note.list")
-                .font(.system(size: 22, weight: .medium))
-                .foregroundStyle(.tint)
-                .frame(width: 40, height: 40)
-                .background(.quaternary, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text("新建歌单")
-                    .font(.headline)
-                Text("给歌单起个名字，之后可以随时重命名。")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            Spacer(minLength: 0)
-        }
-        .padding(20)
-    }
-
-    private var footer: some View {
-        HStack(spacing: 10) {
-            Spacer()
-            Button("取消") { dismiss() }
-                .keyboardShortcut(.cancelAction)
-            Button("创建", action: create)
-                .buttonStyle(.borderedProminent)
-                .keyboardShortcut(.defaultAction)
-                .disabled(nameTaken)
-        }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 14)
-    }
-
-    private func create() {
-        guard !nameTaken else { return }
-        if onCreate(effectiveName) { dismiss() }
-    }
-}
-
 #Preview("侧边栏") {
     SidebarView(selection: .constant(.library(.all)))
         .previewEnvironment()
         .frame(width: 240, height: 560)
-}
-
-#Preview("新建歌单") {
-    NewPlaylistSheet(onCreate: { _ in true })
 }

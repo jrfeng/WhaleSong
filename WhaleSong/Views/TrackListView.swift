@@ -26,6 +26,7 @@ struct TrackListView: View {
     @State private var selectedIDs: Set<UUID> = []
     @State private var showDeleteConfirm = false
     @State private var showNewPlaylistFromSelection = false
+    @State private var newPlaylistName = ""
 
     init(selection: SidebarSelection, onOpenPlaylist: @escaping (UUID) -> Void = { _ in }) {
         self.selection = selection
@@ -126,11 +127,11 @@ struct TrackListView: View {
         } message: {
             Text("只会删除资料库中的记录与歌单里的引用，磁盘上的音频文件不会被删除。")
         }
-        .sheet(isPresented: $showNewPlaylistFromSelection) {
-            NewPlaylistSheet(
-                isNameAvailable: { !LibraryActions.playlistNameExists($0, context: context) },
-                onCreate: createPlaylistWithSelection
-            )
+        .alert("新建歌单", isPresented: $showNewPlaylistFromSelection) {
+            TextField("歌单名称", text: $newPlaylistName)
+            Button("创建") { createPlaylistFromAlertWithSelection() }
+                .disabled(newPlaylistNameTaken)
+            Button("取消", role: .cancel) { newPlaylistName = "" }
         }
     }
 
@@ -381,7 +382,22 @@ struct TrackListView: View {
         LibraryActions.addToPlaylist(trackIDs: [track.uid], playlist: playlist, context: context)
     }
 
-    /// 新建歌单并把当前选中歌曲加进去；同名时返回 false 让表单保持打开
+    private var effectiveNewPlaylistName: String {
+        let trimmed = newPlaylistName.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? String(localized: "新歌单") : trimmed
+    }
+
+    private var newPlaylistNameTaken: Bool {
+        LibraryActions.playlistNameExists(effectiveNewPlaylistName, context: context)
+    }
+
+    private func createPlaylistFromAlertWithSelection() {
+        guard !newPlaylistNameTaken else { return }
+        _ = createPlaylistWithSelection(named: effectiveNewPlaylistName)
+        newPlaylistName = ""
+    }
+
+    /// 新建歌单并把当前选中歌曲加进去
     @discardableResult
     private func createPlaylistWithSelection(named name: String) -> Bool {
         guard let playlist = try? LibraryActions.createPlaylist(
