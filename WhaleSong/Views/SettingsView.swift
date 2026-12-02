@@ -80,19 +80,6 @@ struct SettingsView: View {
             }
 
             Section {
-                Toggle("随机播放", isOn: Binding(get: { player.isShuffled }, set: { player.setShuffled($0) }))
-                Picker("循环模式", selection: Binding(get: { player.repeatMode }, set: { player.setRepeat($0) })) {
-                    ForEach(RepeatMode.allCases) { mode in
-                        Text(mode.label).tag(mode)
-                    }
-                }
-                Toggle("静音", isOn: Binding(get: { player.isMuted }, set: { player.setMuted($0) }))
-                volumeRow
-            } header: {
-                Text("播放")
-            }
-
-            Section {
                 Picker("频谱样式", selection: Binding(
                     get: { SpectrumStyle(rawValue: spectrumStyle) ?? SpectrumStyle.defaultStyle },
                     set: { spectrumStyle = $0.rawValue }
@@ -142,17 +129,6 @@ struct SettingsView: View {
         .formStyle(.grouped)
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
-    }
-
-    private var volumeRow: some View {
-        HStack(spacing: 12) {
-            Text("音量")
-            Slider(value: Binding(get: { player.volume }, set: { player.setVolume($0) }), in: 0...1)
-            Text(player.volume, format: .percent.precision(.fractionLength(0)))
-                .monospacedDigit()
-                .foregroundStyle(.secondary)
-                .frame(width: 44, alignment: .trailing)
-        }
     }
 
     // MARK: - 资料库
