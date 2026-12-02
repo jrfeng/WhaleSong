@@ -42,7 +42,6 @@ struct NowPlayingView: View {
     private var currentStyle: SpectrumStyle {
         SpectrumStyle(rawValue: spectrumStyleRaw) ?? SpectrumStyle.defaultStyle
     }
-    @State private var breathingIntensity: Double = 1
 
     var body: some View {
         ZStack {
@@ -125,7 +124,6 @@ struct NowPlayingView: View {
         }
         .onAppear {
             updateAuroraPalette()
-            breathingIntensity = player.isPlaying ? 1 : 0
 
             let mainWindow = NSApp.windows.first { $0.identifier?.rawValue.hasPrefix("main") == true }
             mainWindow?.acceptsMouseMovedEvents = true
@@ -176,11 +174,6 @@ struct NowPlayingView: View {
             controlsHideTask = nil
             fullscreenObservers.forEach { NotificationCenter.default.removeObserver($0) }
             fullscreenObservers.removeAll()
-        }
-        .onChange(of: player.isPlaying) { _, playing in
-            withAnimation(.easeInOut(duration: 1.2)) {
-                breathingIntensity = playing ? 1 : 0
-            }
         }
         .onTapGesture {
             showQueue = false
@@ -243,7 +236,6 @@ struct NowPlayingView: View {
             Rectangle()
                 .fill(.ultraThinMaterial)
             auroraGlow
-            breathingGlow
         }
     }
 
@@ -293,31 +285,6 @@ struct NowPlayingView: View {
         .allowsHitTesting(false)
     }
 
-    /// 随播放状态呼吸的径向光：播放时脉动，暂停时保持低亮度
-    private var breathingGlow: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 24.0)) { context in
-            let time = context.date.timeIntervalSinceReferenceDate
-            let pulse = 0.5 + 0.5 * sin(time * 1.6)
-            let wave = (0.35 + 0.65 * pulse) * breathingIntensity
-            RadialGradient(
-                colors: [
-                    auroraPalette[2].opacity(0.55),
-                    auroraPalette[0].opacity(0.35),
-                    Color.clear
-                ],
-                center: UnitPoint(x: 0.5, y: 0.62),
-                startRadius: 0,
-                endRadius: 520
-            )
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .blur(radius: 50)
-            .scaleEffect(0.9 + 0.14 * wave)
-            .opacity(0.06 + 0.32 * wave)
-            .compositingGroup()
-            .allowsHitTesting(false)
-        }
-    }
-
     private var emptyState: some View {
         VStack(spacing: 16) {
             Spacer()
@@ -349,7 +316,6 @@ struct NowPlayingView: View {
                     )
                     .background {
                         ZStack {
-                            artworkHalo(side: artSide)
                             if currentStyle == .radial {
                                 RadialSpectrumView(
                                     analyzer: player.spectrum,
@@ -395,32 +361,6 @@ struct NowPlayingView: View {
                 }
             }
         }
-    }
-
-    /// 封面背后的呼吸光晕
-    private func artworkHalo(side: CGFloat) -> some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 24.0)) { context in
-            let time = context.date.timeIntervalSinceReferenceDate
-            let pulse = 0.5 + 0.5 * sin(time * 1.2)
-            // 光晕本身持续呼吸，播放/暂停只平滑地改变强度，避免相位跳变导致颜色突变
-            let intensity = 0.45 + 0.55 * breathingIntensity
-            Circle()
-                .fill(
-                    RadialGradient(
-                        colors: [Color.pink.opacity(0.55), Color.purple.opacity(0.25), .clear],
-                        center: .center,
-                        startRadius: 0,
-                        endRadius: side * 0.9
-                    )
-                )
-                .frame(width: side * 1.6, height: side * 1.6)
-                .blur(radius: 40)
-                .scaleEffect(0.95 + 0.10 * pulse * intensity)
-                .opacity((0.35 + 0.30 * pulse) * intensity)
-                .blendMode(.plusLighter)
-        }
-        .compositingGroup()
-        .allowsHitTesting(false)
     }
 
     private var titles: some View {
