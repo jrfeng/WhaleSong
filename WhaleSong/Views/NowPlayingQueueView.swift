@@ -92,6 +92,7 @@ private struct NowPlayingQueueRow: View {
         }
         .contextMenu {
             Button("播放") { player.play(list: player.queue, startAt: index) }
+            Button("下一首播放") { player.playNext(track) }
             Button("从播放列表移除") { player.removeFromQueue(at: index) }
         }
     }

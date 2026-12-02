@@ -1,24 +1,13 @@
 {
   "sourceLanguage" : "zh-Hans",
   "strings" : {
-    "拖动排序" : {
+    "下一首播放" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reorder"
-          }
-        }
-      }
-    },
-    "拖动调整顺序" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drag to reorder"
+            "value" : "Play Next"
           }
         }
       }

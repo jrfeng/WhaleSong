@@ -344,6 +344,60 @@ final class PlayerControllerTests: XCTestCase {
         _ = await waitUntil { player.currentTime < 1 }
     }
 
+    func testPlayNextTrackMovesExistingTrackAfterCurrent() throws {
+        let a = try makeTrack(name: "a.wav", seconds: 1)
+        let b = try makeTrack(name: "b.wav", seconds: 1)
+        let c = try makeTrack(name: "c.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.play(list: [a, b, c], startAt: 0)
+
+        player.playNext(c)
+
+        XCTAssertEqual(player.queue.map(\.uid), [a.uid, c.uid, b.uid])
+        XCTAssertEqual(player.currentTrack?.uid, a.uid)
+
+        player.playNext()
+        XCTAssertEqual(player.currentTrack?.uid, c.uid)
+    }
+
+    func testPlayNextTrackInsertsANewTrack() throws {
+        let a = try makeTrack(name: "a.wav", seconds: 1)
+        let b = try makeTrack(name: "b.wav", seconds: 1)
+        let d = try makeTrack(name: "d.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.play(list: [a, b], startAt: 0)
+
+        player.playNext(d)
+
+        XCTAssertEqual(player.queue.map(\.uid), [a.uid, d.uid, b.uid])
+        player.playNext()
+        XCTAssertEqual(player.currentTrack?.uid, d.uid)
+    }
+
+    func testPlayNextTrackWorksWhileShuffled() throws {
+        let a = try makeTrack(name: "a.wav", seconds: 1)
+        let b = try makeTrack(name: "b.wav", seconds: 1)
+        let c = try makeTrack(name: "c.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.play(list: [a, b, c], startAt: 0)
+        player.setShuffled(true)
+
+        player.playNext(c)
+        player.playNext()
+
+        XCTAssertEqual(player.currentTrack?.uid, c.uid, "随机模式下也应先播指定曲目")
+    }
+
+    func testPlayNextTrackStartsPlaybackWhenQueueIsEmpty() throws {
+        let a = try makeTrack(name: "a.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+
+        player.playNext(a)
+
+        XCTAssertEqual(player.currentTrack?.uid, a.uid)
+        XCTAssertTrue(player.isPlaying)
+    }
+
     func testQueueIsPersistedAndRestored() throws {
         let t1 = try makeTrack(name: "one.wav", seconds: 2)
         let t2 = try makeTrack(name: "two.wav", seconds: 1)

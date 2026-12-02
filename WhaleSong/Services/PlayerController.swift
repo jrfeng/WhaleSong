@@ -29,6 +29,8 @@ final class PlayerController {
     private var isSeeking = false
     /// 拖拽排序后，下一次“上一曲”优先回到上一首，而不是按 >3 秒规则重播当前曲目
     private var previousAfterReorder = false
+    /// 「下一首播放」指定的一次性曲目
+    private var queuedNextTrackID: UUID?
     private let context: ModelContext
     private let defaults: UserDefaults
 
@@ -69,6 +71,7 @@ final class PlayerController {
         guard !playable.isEmpty else { return }
         let safeIndex = min(max(index, 0), playable.count - 1)
         previousAfterReorder = false
+        queuedNextTrackID = nil
         queue = playable
         queueIndex = safeIndex
         loadCurrent()
@@ -98,6 +101,17 @@ final class PlayerController {
     func playNext() {
         guard !queue.isEmpty else { return }
         previousAfterReorder = false
+
+        if let queuedNextTrackID {
+            self.queuedNextTrackID = nil
+            if let index = queue.firstIndex(where: { $0.uid == queuedNextTrackID }) {
+                queueIndex = index
+                loadCurrent()
+                playCurrent()
+                return
+            }
+        }
+
         if repeatMode == .one {
             seek(0)
             player.play()
@@ -126,6 +140,29 @@ final class PlayerController {
         }
         loadCurrent()
         playCurrent()
+    }
+
+    /// 「下一首播放」：把曲目插到当前曲目后面，并保证下一次切歌先播它
+    func playNext(_ track: Track) {
+        guard track.exists else { return }
+
+        guard !queue.isEmpty, currentTrack != nil else {
+            play(list: [track], startAt: 0)
+            return
+        }
+
+        if track.uid == currentTrack?.uid { return }
+
+        if let existing = queue.firstIndex(where: { $0.uid == track.uid }) {
+            queue.remove(at: existing)
+            if existing < queueIndex { queueIndex -= 1 }
+        }
+
+        let insertIndex = min(queueIndex + 1, queue.count)
+        queue.insert(track, at: insertIndex)
+        queuedNextTrackID = track.uid
+        persistQueue()
+        notifyPlaybackObserver()
     }
 
     func playPrevious() {
@@ -262,7 +299,9 @@ final class PlayerController {
     func removeFromQueue(at index: Int) {
         guard index >= 0, index < queue.count else { return }
         let wasCurrent = index == queueIndex
+        let removedUID = queue[index].uid
         queue.remove(at: index)
+        if queuedNextTrackID == removedUID { queuedNextTrackID = nil }
 
         guard !queue.isEmpty else {
             clearQueue()
@@ -290,6 +329,7 @@ final class PlayerController {
 
     func clearQueue() {
         previousAfterReorder = false
+        queuedNextTrackID = nil
         queue = []
         queueIndex = 0
         currentTrack = nil
@@ -342,6 +382,7 @@ final class PlayerController {
     }
 
     func setQueue(_ tracks: [Track]) {
+        queuedNextTrackID = nil
         queue = tracks.filter { $0.exists }
         queueIndex = 0
         notifyPlaybackObserver()

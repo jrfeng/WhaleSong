@@ -167,6 +167,7 @@ struct TrackListView: View {
                     }
                     .contextMenu {
                         Button("播放") { player.play(list: visibleTracks, startAt: index) }
+                        Button("下一首播放") { player.playNext(track) }
                         Menu("加入歌单") {
                             ForEach(playlists) { playlist in
                                 Button(playlist.name) { addToPlaylist(playlist, track: track) }
