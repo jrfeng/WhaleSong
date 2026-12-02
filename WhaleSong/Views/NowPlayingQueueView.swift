@@ -38,9 +38,7 @@ struct NowPlayingQueueView: View {
     private func scrollToCurrent(_ proxy: ScrollViewProxy) {
         guard let uid = player.currentTrack?.uid,
               player.queue.contains(where: { $0.uid == uid }) else { return }
-        withAnimation(.easeInOut(duration: 0.25)) {
-            proxy.scrollTo(uid, anchor: .center)
-        }
+        proxy.scrollTo(uid, anchor: .center)
     }
 
     private func header(_ proxy: ScrollViewProxy) -> some View {
