@@ -459,7 +459,7 @@ struct NowPlayingView: View {
             Button(action: player.toggleFavorite) {
                 Image(systemName: isFavorite ? "heart.fill" : "heart")
                     .font(.system(size: 17, weight: .medium))
-                    .foregroundStyle(isFavorite ? AnyShapeStyle(accentColor) : AnyShapeStyle(.secondary))
+                    .foregroundStyle(isFavorite ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary))
             }
             .buttonStyle(.plain)
             .frame(width: 34, height: 34)
@@ -470,7 +470,7 @@ struct NowPlayingView: View {
             Button(action: player.toggleShuffle) {
                 Image(systemName: "shuffle")
                     .font(.system(size: 17, weight: .medium))
-                    .foregroundStyle(player.isShuffled ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                    .foregroundStyle(player.isShuffled ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary))
             }
             .buttonStyle(.plain)
             .frame(width: 34, height: 34)
@@ -507,7 +507,7 @@ struct NowPlayingView: View {
             Button(action: player.cycleRepeat) {
                 Image(systemName: player.repeatMode.symbol)
                     .font(.system(size: 17, weight: .medium))
-                    .foregroundStyle(player.repeatMode == .none ? AnyShapeStyle(.secondary) : AnyShapeStyle(.tint))
+                    .foregroundStyle(player.repeatMode == .none ? AnyShapeStyle(.secondary) : AnyShapeStyle(.primary))
             }
             .buttonStyle(.plain)
             .frame(width: 34, height: 34)
