@@ -72,7 +72,7 @@
 
 ### 21. 播放列表（队列）拖拽排序 / 随机播放
 - 主窗口右侧栏的 `QueueView` 用 `List + ForEach.onMove`（方案 A）：原生拖拽、原生插入指示线。
-- 播放页 overlay 的 `NowPlayingQueueView` 里同一套 `onMove` 不触发（List 在 overlay 上下文吞事件），暂用 `ScrollView + LazyVStack` + 行尾手柄的自定义方案；之后两处应统一。
+- 播放页 overlay 的 `NowPlayingQueueView` 用 `ScrollView + LazyVStack`，整行拖拽会被滚动视图吞掉，所以拖拽挂在行尾的「≡」手柄上；拖动时在目标行上下显示蓝色插入线。之后两处可考虑统一成同一个组件。
 - 队列不再维护 `playOrder`/`orderPosition`：顺序播放时 `queueIndex` 就是播放位置；随机播放时上一首/下一首直接随机挑一个不同于当前的下标（参考 SnowPlayer 的 `getRandomPosition`），所以随机模式没有“预先排好的随机序列”。
 - 拖拽后 `updatePlayPosition(from:to:)` 按 SnowPlayer 的规则更新当前下标；SwiftUI 的 `destination` 要先换算成最终下标（`destination > from ? destination - 1 : destination`）。
 - 随机模式也允许拖拽：改变的是可见队列顺序，当前曲目下标跟随；下一首仍是随机挑位置。

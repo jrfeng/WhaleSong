@@ -5,7 +5,8 @@ struct NowPlayingQueueView: View {
     @Environment(PlayerController.self) private var player
     @Binding var isPresented: Bool
     @State private var draggingTrackID: UUID?
-    @State private var dragOffset: CGFloat = 0
+    @State private var insertionIndex: Int?
+    @State private var dropBelow = false
 
     private let rowHeight: CGFloat = 40
 
@@ -19,33 +20,47 @@ struct NowPlayingQueueView: View {
                             index: index,
                             track: track,
                             onDragChanged: { translation in
+                                guard let from = player.queue.firstIndex(where: { $0.uid == track.uid }) else { return }
                                 draggingTrackID = track.uid
-                                dragOffset = translation
+                                let steps = Int((translation / rowHeight).rounded())
+                                let target = min(max(from + steps, 0), player.queue.count - 1)
+                                insertionIndex = target
+                                dropBelow = target > from
                             },
-                            onDragEnded: { translation in
+                            onDragEnded: { _ in
                                 defer {
                                     draggingTrackID = nil
-                                    dragOffset = 0
+                                    insertionIndex = nil
+                                    dropBelow = false
                                 }
-                                guard let from = player.queue.firstIndex(where: { $0.uid == track.uid }) else { return }
-                                let steps = Int((translation / rowHeight).rounded())
-                                guard steps != 0 else { return }
-                                let target = min(max(from + steps, 0), player.queue.count - 1)
-                                guard target != from else { return }
+                                guard let from = player.queue.firstIndex(where: { $0.uid == track.uid }),
+                                      let target = insertionIndex,
+                                      target != from else { return }
                                 player.moveQueueItems(
                                     from: IndexSet(integer: from),
                                     to: target > from ? target + 1 : target
                                 )
                             }
                         )
-                        .frame(height: rowHeight)
-                        .background {
-                            if draggingTrackID == track.uid {
-                                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                    .fill(.tint.opacity(0.12))
+                            .frame(height: rowHeight)
+                            .background {
+                                if draggingTrackID == track.uid {
+                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                        .fill(.tint.opacity(0.12))
+                                }
                             }
-                        }
-                        .zIndex(draggingTrackID == track.uid ? 1 : 0)
+                            .overlay(alignment: .top) {
+                                if insertionIndex == index, !dropBelow {
+                                    dropLine
+                                }
+                            }
+                            .overlay(alignment: .bottom) {
+                                if insertionIndex == index, dropBelow {
+                                    dropLine
+                                }
+                            }
+                            .contentShape(.rect)
+                            .zIndex(draggingTrackID == track.uid ? 1 : 0)
                     }
                 }
                 .padding(.horizontal, 8)
@@ -63,6 +78,13 @@ struct NowPlayingQueueView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.thinMaterial)
 
+    }
+
+    private var dropLine: some View {
+        Capsule()
+            .fill(.tint)
+            .frame(height: 2)
+            .padding(.horizontal, 4)
     }
 
     private var header: some View {
@@ -132,8 +154,8 @@ private struct NowPlayingQueueRow: View {
                 .padding(.vertical, 6)
                 .padding(.trailing, 4)
                 .contentShape(.rect)
-                .highPriorityGesture(
-                    DragGesture(minimumDistance: 2)
+                .gesture(
+                    DragGesture(minimumDistance: 1)
                         .onChanged { onDragChanged($0.translation.height) }
                         .onEnded { onDragEnded($0.translation.height) }
                 )
