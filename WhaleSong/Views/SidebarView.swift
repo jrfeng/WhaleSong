@@ -383,7 +383,7 @@ struct SidebarView: View {
             }
             Button("取消", role: .cancel) { renameTarget = nil }
         }
-        .alert("删除歌单「\(playlistToDelete?.name ?? "")」？", isPresented: Binding(
+        .alert("删除歌单", isPresented: Binding(
             get: { playlistToDelete != nil },
             set: { if !$0 { playlistToDelete = nil } }
         )) {
@@ -398,7 +398,7 @@ struct SidebarView: View {
             }
             Button("取消", role: .cancel) { playlistToDelete = nil }
         } message: {
-            Text("歌单删除后将无法恢复！")
+            Text("歌单删除后将无法恢复，是否删除歌单「\(playlistToDelete?.name ?? "")」？")
         }
         .alert("从资料库移除文件夹", isPresented: Binding(
             get: { folderToDelete != nil },

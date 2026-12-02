@@ -1,13 +1,13 @@
 {
   "sourceLanguage" : "zh-Hans",
   "strings" : {
-    "歌单删除后将无法恢复！" : {
+    "歌单删除后将无法恢复，是否删除歌单「%@」？" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This playlist cannot be recovered after deletion."
+            "value" : "This playlist cannot be recovered after deletion. Delete “%@”?"
           }
         }
       }
@@ -899,17 +899,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Delete Playlist"
-          }
-        }
-      }
-    },
-    "删除歌单「%@」？" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete “%@”?"
           }
         }
       }
