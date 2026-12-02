@@ -296,10 +296,13 @@ struct SidebarView: View {
 
     private func beginRename(_ target: Playlist) {
         renameTarget = target
-        renameText = target.name
-        // 弹窗出现后全选旧名字，方便直接输入新名字覆盖
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
-            NSApp.sendAction(#selector(NSText.selectAll(_:)), to: nil, from: nil)
+        // 先让 alert 出现，再写入旧名字：同步写入时第二次打开会拿到空输入框
+        DispatchQueue.main.async {
+            renameText = target.name
+            // 弹窗出现后全选旧名字，方便直接输入新名字覆盖
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                NSApp.sendAction(#selector(NSText.selectAll(_:)), to: nil, from: nil)
+            }
         }
     }
 
@@ -359,10 +362,13 @@ struct SidebarView: View {
                 .disabled(newPlaylistNameTaken)
             Button("取消", role: .cancel) { newPlaylistName = "" }
         }
-        .alert("重命名歌单", isPresented: Binding(
-            get: { renameTarget != nil },
-            set: { if !$0 { renameTarget = nil } }
-        )) {
+        Color.clear
+            .frame(width: 0, height: 0)
+            .id(renameTarget?.uid)
+            .alert("重命名歌单", isPresented: Binding(
+                get: { renameTarget != nil },
+                set: { if !$0 { renameTarget = nil } }
+            )) {
             TextField("歌单名称", text: $renameText)
             Button("保存") {
                 if let target = renameTarget {
