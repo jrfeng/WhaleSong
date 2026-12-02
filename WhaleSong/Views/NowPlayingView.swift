@@ -50,6 +50,15 @@ struct NowPlayingView: View {
                     emptyState
                 } else {
                     content
+                        .overlay(alignment: .top) {
+                            // MARK: - 关闭按钮
+                            closeButton
+                                // 非全屏时内容已在标题栏下方，不需要额外留白；全屏时贴屏幕顶边，留出一点间距
+                                .padding(.top, isFullscreen ? 16 : 0)
+                                .animation(.easeInOut(duration: 0.28), value: isFullscreen)
+                                .opacity(closeVisible ? 1 : 0)
+                                .allowsHitTesting(closeVisible)
+                        }
                 }
                 if showQueue {
                     NowPlayingQueueView(isPresented: $showQueue)
@@ -101,14 +110,6 @@ struct NowPlayingView: View {
             }
             // 和面板使用同一条曲线/时长，保证线条与面板同步滑入滑出
             .animation(.snappy(duration: 0.28), value: showQueue)
-        }
-        .overlay(alignment: .top) {
-            closeButton
-                // 非全屏时内容已在标题栏下方，不需要额外留白；全屏时贴屏幕顶边，留出一点间距
-                .padding(.top, isFullscreen ? 16 : 0)
-                .animation(.easeInOut(duration: 0.28), value: isFullscreen)
-                .opacity(closeVisible ? 1 : 0)
-                .allowsHitTesting(closeVisible)
         }
         .onContinuousHover { phase in
             guard case .active = phase else { return }
@@ -169,6 +170,9 @@ struct NowPlayingView: View {
             withAnimation(.easeInOut(duration: 1.2)) {
                 breathingIntensity = playing ? 1 : 0
             }
+        }
+        .onTapGesture {
+            showQueue = false
         }
     }
 
@@ -453,75 +457,85 @@ struct NowPlayingView: View {
         }
         .frame(maxWidth: 520)
     }
+    
+    // MARK: - 播放控制按钮
 
     private var transport: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 12) {
+            
+            // MARK: - 收藏
             Button(action: player.toggleFavorite) {
                 Image(systemName: isFavorite ? "heart.fill" : "heart")
-                    .font(.system(size: 16, weight: .medium))
-                    .foregroundStyle(isFavorite ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary))
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundStyle(isFavorite ? AnyShapeStyle(.pink) : AnyShapeStyle(.secondary))
             }
             .buttonStyle(.plain)
-            .frame(width: 36, height: 36)
+            .frame(width: 30, height: 30)
             .modifier(GlassCircleButton())
             .help(String(localized: isFavorite ? "取消收藏" : "收藏"))
             .accessibilityLabel(isFavorite ? "取消收藏" : "收藏")
 
+            // MARK: - 随机播放
             Button(action: player.toggleShuffle) {
                 Image(systemName: "shuffle")
-                    .font(.system(size: 16, weight: .medium))
+                    .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(player.isShuffled ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary))
             }
             .buttonStyle(.plain)
-            .frame(width: 36, height: 36)
+            .frame(width: 30, height: 30)
             .modifier(GlassCircleButton())
             .help("随机播放")
 
+            // MARK: - 上一首
             Button(action: player.playPrevious) {
                 Image(systemName: "backward.fill")
-                    .font(.system(size: 18, weight: .medium))
+                    .font(.system(size: 16, weight: .medium))
             }
             .buttonStyle(.plain)
-            .frame(width: 52, height: 52)
+            .frame(width: 46, height: 46)
             .modifier(GlassCircleButton())
             .help("上一首")
 
+            // MARK: - 播放/暂停
             Button(action: player.togglePlay) {
                 Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                    .font(.system(size: 30, weight: .medium))
+                    .font(.system(size: 32, weight: .medium))
             }
             .buttonStyle(.plain)
-            .frame(width: 72, height: 72)
+            .frame(width: 64, height: 64)
             .modifier(GlassCircleButton())
             .help("播放 / 暂停")
 
+            // MARK: - 下一首
             Button(action: player.playNext) {
                 Image(systemName: "forward.fill")
-                    .font(.system(size: 18, weight: .medium))
+                    .font(.system(size: 16, weight: .medium))
             }
             .buttonStyle(.plain)
-            .frame(width: 52, height: 52)
+            .frame(width: 46, height: 46)
             .modifier(GlassCircleButton())
             .help("下一首")
 
+            // MARK: - 循环模式
             Button(action: player.cycleRepeat) {
                 Image(systemName: player.repeatMode.symbol)
-                    .font(.system(size: 16, weight: .medium))
+                    .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(player.repeatMode == .none ? AnyShapeStyle(.secondary) : AnyShapeStyle(.primary))
             }
             .buttonStyle(.plain)
-            .frame(width: 36, height: 36)
+            .frame(width: 30, height: 30)
             .modifier(GlassCircleButton())
             .help("循环模式")
 
+            // MARK: - 播放列表
             Button {
                 showQueue.toggle()
             } label: {
                 Image(systemName: "list.bullet")
-                    .font(.system(size: 16, weight: .medium))
+                    .font(.system(size: 14, weight: .medium))
             }
             .buttonStyle(.plain)
-            .frame(width: 36, height: 36)
+            .frame(width: 30, height: 30)
             .modifier(GlassCircleButton())
             .help(String(localized: showQueue ? "隐藏播放列表" : "显示播放列表"))
             .accessibilityLabel("播放列表")
