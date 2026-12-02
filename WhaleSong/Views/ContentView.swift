@@ -110,24 +110,24 @@ struct ContentView: View {
                 .animation(.snappy(duration: 0.28), value: showQueue)
         }
         .overlay(alignment: .trailing) {
-            if showQueue {
-                Button {
-                    showQueue = false
-                } label: {
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(.secondary)
-                        .frame(width: 18, height: 52)
-                        .background(.thinMaterial, in: Capsule())
-                }
-                .buttonStyle(.plain)
-                .help("收起播放列表")
-                .accessibilityLabel("收起播放列表")
-                .padding(.trailing, 306)
-                .transition(.opacity)
+            Button {
+                showQueue = false
+            } label: {
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 18, height: 52)
+                    .background(.thinMaterial, in: Capsule())
+                    .shadow(color: .black.opacity(0.18), radius: 5, x: 0, y: 2)
             }
+            .buttonStyle(.plain)
+            .help("收起播放列表")
+            .accessibilityLabel("收起播放列表")
+            .padding(.trailing, showQueue ? 306 : 7)
+            .opacity(showQueue ? 1 : 0)
+            .allowsHitTesting(showQueue)
+            .animation(.snappy(duration: 0.28), value: showQueue)
         }
-        .animation(.snappy(duration: 0.28), value: showQueue)
         .overlay(alignment: .bottom) {
             VStack(spacing: 8) {
                 ImportProgressOverlay()
