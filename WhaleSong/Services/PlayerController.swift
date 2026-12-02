@@ -75,6 +75,14 @@ final class PlayerController {
         playCurrent()
     }
 
+    /// 由外部事件（如耳机断开）暂停播放
+    func pause() {
+        guard isPlaying else { return }
+        player.pause()
+        isPlaying = false
+        notifyPlaybackObserver()
+    }
+
     func togglePlay() {
         guard let track = currentTrack else {
             guard !queue.isEmpty else { return }

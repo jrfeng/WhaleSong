@@ -70,6 +70,13 @@
 - 原来用 App 级 `NSEvent.addLocalMonitorForEvents(.mouseMoved)`，指针在 App 的任意窗口/区域移动都会唤出关闭按钮和控制区。
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
+### 31. 断开耳机时暂停
+- 开关 `断开耳机时暂停播放` 默认开启；关闭后不再查询 data source/IOBluetooth，并移除 data source 监听。
+- 3.5mm：监听内置输出设备的 `kAudioDevicePropertyDataSource`，从 `hdpn` 变成 `ispk` 视为拔出。
+- 蓝牙：`kAudioDevicePropertyTransportType` 为 Bluetooth/BluetoothLE，再用 IOBluetooth 的 Class of Device 判断耳机/耳麦；音箱、车载、HiFi 不触发。
+- 只在“旧设备是同一个内置设备”或“旧设备已从设备列表消失”时暂停；手动切到其他设备不暂停。
+- 只在 `player.isPlaying` 时暂停，不自动恢复。
+
 ### 30. Core Audio 查询不能放主线程
 - `AudioSessionController.refresh` 里的设备、其他 App 音频活动查询全部移到后台 `Task.detached`，主线程只接收 snapshot 并更新状态。
 - 0.4.1 实际出现过主线程卡在 `AudioObjectGetPropertyData`（coreaudiod 响应慢）导致界面假死；`poll` 也改走同一条异步刷新。

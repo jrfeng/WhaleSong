@@ -126,6 +126,29 @@ final class NowPlayingTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(device.channels, 0)
     }
 
+    func testHeadphoneLossPauseRule() {
+        XCTAssertTrue(AudioSessionController.shouldPauseOnHeadphoneLoss(
+            wasPrivate: true, isPrivate: false, oldDeviceStillExists: true, sameDevice: true
+        ), "3.5mm 拔耳机：同一内置设备切换 data source 应暂停")
+        XCTAssertTrue(AudioSessionController.shouldPauseOnHeadphoneLoss(
+            wasPrivate: true, isPrivate: false, oldDeviceStillExists: false, sameDevice: false
+        ), "蓝牙耳机断开、旧设备消失应暂停")
+        XCTAssertFalse(AudioSessionController.shouldPauseOnHeadphoneLoss(
+            wasPrivate: true, isPrivate: true, oldDeviceStillExists: true, sameDevice: false
+        ), "换成另一副耳机不应暂停")
+        XCTAssertFalse(AudioSessionController.shouldPauseOnHeadphoneLoss(
+            wasPrivate: true, isPrivate: false, oldDeviceStillExists: true, sameDevice: false
+        ), "手动切到其他设备、旧设备仍在时不应暂停")
+    }
+
+    func testBluetoothMACParsing() {
+        XCTAssertEqual(
+            AudioSessionController.bluetoothMAC(fromUID: "00-11-22-33-44-55:46"),
+            "00-11-22-33-44-55"
+        )
+        XCTAssertNil(AudioSessionController.bluetoothMAC(fromUID: "not-a-mac"))
+    }
+
     func testOtherAudioActivityQuery() {
         // 只验证查询路径可用且不崩溃
         let active = AudioSessionController.isOtherAudioActive(excludingPID: getpid())

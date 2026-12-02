@@ -1,6 +1,7 @@
 import AppKit
 import CoreAudio
 import Foundation
+import IOBluetooth
 import SwiftData
 
 /// macOS 上的「音频会话」：AVAudioSession 只在 iOS 可用（`API_UNAVAILABLE(macos)`），
@@ -36,6 +37,16 @@ final class AudioSessionController {
 
     private static let autoPauseKey = "audioSession.autoPause"
     private static let autoResumeKey = "audioSession.autoResume"
+    private static let pauseOnHeadphoneKey = "audioSession.pauseOnHeadphoneDisconnect"
+
+    /// 断开耳机/蓝牙耳机时暂停播放；关闭后不再检测
+    var pauseOnHeadphoneDisconnect: Bool {
+        didSet {
+            defaults.set(pauseOnHeadphoneDisconnect, forKey: Self.pauseOnHeadphoneKey)
+            previousPrivateOutput = false
+            refresh()
+        }
+    }
 
     private let player: PlayerController
     private let defaults: UserDefaults
@@ -54,6 +65,8 @@ final class AudioSessionController {
     private var wasPlayingBeforeInterruption = false
     private var isRefreshing = false
     private var needsRefresh = false
+    private var previousPrivateOutput = false
+    private var dataSourceListenerInstalled = false
     /// 所有 Core Audio HAL 调用都排到这条串行队列，避免阻塞主线程
     private let halQueue = DispatchQueue(label: "WhaleSong.hal", qos: .utility)
 
@@ -62,6 +75,7 @@ final class AudioSessionController {
         self.defaults = defaults
         autoPauseOnInterruption = defaults.object(forKey: Self.autoPauseKey) as? Bool ?? true
         autoResumeAfterInterruption = defaults.object(forKey: Self.autoResumeKey) as? Bool ?? true
+        pauseOnHeadphoneDisconnect = defaults.object(forKey: Self.pauseOnHeadphoneKey) as? Bool ?? true
         refresh()
         installDefaultDeviceListener()
         startPolling()
@@ -72,6 +86,9 @@ final class AudioSessionController {
     private struct Snapshot {
         var device: OutputDevice?
         var otherAudioActive: Bool
+        var deviceIDs: Set<AudioObjectID>
+        var isBuiltInOutput: Bool
+        var isPrivateOutput: Bool
     }
 
     /// 重新读取输出设备与其他 App 的音频活动。
@@ -87,9 +104,10 @@ final class AudioSessionController {
                 .filter { $0.activationPolicy == .regular }
                 .map(\.processIdentifier)
         )
+        let detectHeadphones = pauseOnHeadphoneDisconnect
         let queue = halQueue
         queue.async {
-            let snapshot = Self.readSnapshot(candidatePIDs: candidates)
+            let snapshot = Self.readSnapshot(candidatePIDs: candidates, detectHeadphones: detectHeadphones)
             Task { @MainActor [weak self] in
                 self?.apply(snapshot)
             }
@@ -103,6 +121,11 @@ final class AudioSessionController {
         if deviceChanged {
             removeDeviceListeners(for: oldDeviceID)
             deviceListenersInstalled = false
+            dataSourceListenerInstalled = false
+        }
+
+        if !pauseOnHeadphoneDisconnect && dataSourceListenerInstalled {
+            removeDataSourceListener()
         }
 
         output = snapshot.device
@@ -112,6 +135,26 @@ final class AudioSessionController {
             installDeviceListeners()
             deviceListenersInstalled = true
         }
+        if pauseOnHeadphoneDisconnect && snapshot.isBuiltInOutput && !dataSourceListenerInstalled {
+            addDataSourceListener()
+        }
+
+        if pauseOnHeadphoneDisconnect,
+           player.isPlaying,
+           previousPrivateOutput,
+           !snapshot.isPrivateOutput {
+            let oldStillExists = oldDeviceID.map { snapshot.deviceIDs.contains($0) } ?? false
+            let sameDevice = oldDeviceID != nil && oldDeviceID == snapshot.device?.id
+            if Self.shouldPauseOnHeadphoneLoss(
+                wasPrivate: previousPrivateOutput,
+                isPrivate: snapshot.isPrivateOutput,
+                oldDeviceStillExists: oldStillExists,
+                sameDevice: sameDevice
+            ) {
+                player.pause()
+            }
+        }
+        previousPrivateOutput = snapshot.isPrivateOutput
 
         evaluateInterruption()
 
@@ -122,11 +165,16 @@ final class AudioSessionController {
         }
     }
 
-    nonisolated private static func readSnapshot(candidatePIDs: Set<pid_t>) -> Snapshot {
+    nonisolated private static func readSnapshot(candidatePIDs: Set<pid_t>, detectHeadphones: Bool) -> Snapshot {
         let device = currentOutputDevice()
+        let ids = allDeviceIDs()
+        let builtIn = device.map { transportType(of: $0.id) == kAudioDeviceTransportTypeBuiltIn } ?? false
         return Snapshot(
             device: device,
-            otherAudioActive: isOtherAudioActive(excludingPID: getpid(), candidatePIDs: candidatePIDs)
+            otherAudioActive: isOtherAudioActive(excludingPID: getpid(), candidatePIDs: candidatePIDs),
+            deviceIDs: ids,
+            isBuiltInOutput: builtIn,
+            isPrivateOutput: detectHeadphones ? isPrivateHeadphone(device) : false
         )
     }
 
@@ -279,6 +327,126 @@ final class AudioSessionController {
         wasPlayingBeforeInterruption && !otherAudioActive && autoResume && !isPlaying
     }
 
+    // MARK: - 耳机/设备类型
+
+    nonisolated static func allDeviceIDs() -> Set<AudioObjectID> {
+        var address = AudioObjectPropertyAddress(
+            mSelector: kAudioHardwarePropertyDevices,
+            mScope: kAudioObjectPropertyScopeGlobal,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        let systemObject = AudioObjectID(kAudioObjectSystemObject)
+        var size: UInt32 = 0
+        guard AudioObjectGetPropertyDataSize(systemObject, &address, 0, nil, &size) == noErr, size > 0 else {
+            return []
+        }
+        let count = Int(size) / MemoryLayout<AudioObjectID>.size
+        var ids = [AudioObjectID](repeating: 0, count: count)
+        guard AudioObjectGetPropertyData(systemObject, &address, 0, nil, &size, &ids) == noErr else {
+            return []
+        }
+        return Set(ids)
+    }
+
+    nonisolated static func transportType(of deviceID: AudioObjectID) -> UInt32 {
+        var address = AudioObjectPropertyAddress(
+            mSelector: kAudioDevicePropertyTransportType,
+            mScope: kAudioObjectPropertyScopeGlobal,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        var value: UInt32 = 0
+        var size = UInt32(MemoryLayout<UInt32>.size)
+        guard AudioObjectGetPropertyData(deviceID, &address, 0, nil, &size, &value) == noErr else { return 0 }
+        return value
+    }
+
+    nonisolated static func dataSource(of deviceID: AudioObjectID) -> UInt32? {
+        var address = AudioObjectPropertyAddress(
+            mSelector: kAudioDevicePropertyDataSource,
+            mScope: kAudioObjectPropertyScopeOutput,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        var value: UInt32 = 0
+        var size = UInt32(MemoryLayout<UInt32>.size)
+        guard AudioObjectGetPropertyData(deviceID, &address, 0, nil, &size, &value) == noErr else { return nil }
+        return value
+    }
+
+    nonisolated static func fourCC(_ value: String) -> UInt32 {
+        value.utf8.reduce(0) { ($0 << 8) | UInt32($1) }
+    }
+
+    /// 当前输出是否为“私密设备”：内置耳机孔，或蓝牙耳机/耳麦
+    nonisolated static func isPrivateHeadphone(_ device: OutputDevice?) -> Bool {
+        guard let device else { return false }
+        let transport = transportType(of: device.id)
+        if transport == kAudioDeviceTransportTypeBuiltIn {
+            return dataSource(of: device.id) == fourCC("hdpn")
+        }
+        if transport == kAudioDeviceTransportTypeBluetooth || transport == kAudioDeviceTransportTypeBluetoothLE {
+            return isBluetoothHeadphone(device.id)
+        }
+        return false
+    }
+
+    nonisolated static func deviceUID(of deviceID: AudioObjectID) -> String? {
+        var address = AudioObjectPropertyAddress(
+            mSelector: kAudioDevicePropertyDeviceUID,
+            mScope: kAudioObjectPropertyScopeGlobal,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        var value: CFString = "" as CFString
+        var size = UInt32(MemoryLayout<CFString>.size)
+        let status = withUnsafeMutablePointer(to: &value) { pointer -> OSStatus in
+            AudioObjectGetPropertyData(deviceID, &address, 0, nil, &size, UnsafeMutableRawPointer(pointer))
+        }
+        guard status == noErr else { return nil }
+        return value as String
+    }
+
+    nonisolated static func bluetoothMAC(fromUID uid: String) -> String? {
+        let head = uid.split(separator: ":").first.map(String.init) ?? uid
+        let hex = head
+            .replacingOccurrences(of: "-", with: "")
+            .replacingOccurrences(of: ":", with: "")
+            .uppercased()
+        guard hex.count == 12, hex.allSatisfy(\.isHexDigit) else { return nil }
+        var pairs: [String] = []
+        var index = hex.startIndex
+        for _ in 0..<6 {
+            let next = hex.index(index, offsetBy: 2)
+            pairs.append(String(hex[index..<next]))
+            index = next
+        }
+        return pairs.joined(separator: "-")
+    }
+
+    nonisolated static func isBluetoothHeadphone(_ deviceID: AudioObjectID) -> Bool {
+        guard let uid = deviceUID(of: deviceID),
+              let mac = bluetoothMAC(fromUID: uid) else { return false }
+        let paired = (IOBluetoothDevice.pairedDevices() as? [IOBluetoothDevice]) ?? []
+        let device = paired.first { $0.addressString?.caseInsensitiveCompare(mac) == .orderedSame }
+            ?? IOBluetoothDevice(addressString: mac)
+        guard let device, device.deviceClassMajor == UInt32(kBluetoothDeviceClassMajorAudio) else { return false }
+        switch device.deviceClassMinor {
+        case UInt32(kBluetoothDeviceClassMinorAudioHeadset),
+             UInt32(kBluetoothDeviceClassMinorAudioHandsFree),
+             UInt32(kBluetoothDeviceClassMinorAudioHeadphones):
+            return true
+        default:
+            return false
+        }
+    }
+
+    nonisolated static func shouldPauseOnHeadphoneLoss(
+        wasPrivate: Bool,
+        isPrivate: Bool,
+        oldDeviceStillExists: Bool,
+        sameDevice: Bool
+    ) -> Bool {
+        wasPrivate && !isPrivate && (sameDevice || !oldDeviceStillExists)
+    }
+
     // MARK: - 监听
 
     private func installDefaultDeviceListener() {
@@ -293,6 +461,29 @@ final class AudioSessionController {
         guard let device = output else { return }
         addListener(objectID: device.id, selector: kAudioDevicePropertyNominalSampleRate, scope: kAudioObjectPropertyScopeOutput)
         addListener(objectID: device.id, selector: kAudioDevicePropertyDeviceIsRunningSomewhere, scope: kAudioObjectPropertyScopeOutput)
+    }
+
+    private func addDataSourceListener() {
+        guard let device = output else { return }
+        dataSourceListenerInstalled = true
+        addListener(
+            objectID: device.id,
+            selector: kAudioDevicePropertyDataSource,
+            scope: kAudioObjectPropertyScopeOutput
+        )
+    }
+
+    private func removeDataSourceListener() {
+        let doomed = listeners.filter { $0.address.mSelector == kAudioDevicePropertyDataSource }
+        listeners.removeAll { $0.address.mSelector == kAudioDevicePropertyDataSource }
+        dataSourceListenerInstalled = false
+        let queue = halQueue
+        queue.async {
+            for listener in doomed {
+                var address = listener.address
+                AudioObjectRemovePropertyListenerBlock(listener.objectID, &address, queue, listener.block)
+            }
+        }
     }
 
     private func removeDeviceListeners(for deviceID: AudioObjectID? = nil) {

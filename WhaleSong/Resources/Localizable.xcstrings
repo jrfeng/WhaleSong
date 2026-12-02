@@ -1,6 +1,39 @@
 {
   "sourceLanguage" : "zh-Hans",
   "strings" : {
+    "断开耳机时暂停播放" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause when headphones disconnect"
+          }
+        }
+      }
+    },
+    "耳机" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Headphones"
+          }
+        }
+      }
+    },
+    "仅检测 3.5mm 耳机拔出和蓝牙耳机/耳麦断开；蓝牙音箱不会触发。关闭后不再检测。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detects 3.5 mm headphone unplug and Bluetooth headset disconnects; Bluetooth speakers do not trigger it. Monitoring stops when disabled."
+          }
+        }
+      }
+    },
     "%@ · %@" : {
       "extractionState" : "manual",
       "localizations" : {
