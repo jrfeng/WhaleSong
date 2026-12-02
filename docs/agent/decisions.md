@@ -70,6 +70,12 @@
 - 原来用 App 级 `NSEvent.addLocalMonitorForEvents(.mouseMoved)`，指针在 App 的任意窗口/区域移动都会唤出关闭按钮和控制区。
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
+### 19. 播放界面控制按钮的液态玻璃方案
+- 底部 7 个控制按钮统一加圆形玻璃底：复用 `GlassCircleButton`（macOS 26 用 `.glassEffect(.regular.interactive())`，旧系统回退 `.regularMaterial`）。
+- 尺寸：工具按钮 30pt、上一首/下一首 46pt、播放/暂停 64pt，间距 12；图标 14 / 16 / 32。
+- 图标颜色不再取封面强调色：收藏激活用 `pink`，随机/循环激活用 `primary`，其余 `secondary`。
+- 关闭按钮移到 `content` 的 overlay 上（空状态不显示），播放界面点击空白处会关闭播放列表。
+
 ### 17. 「正在播放」信息发布要节流
 - `PlayerController` 播放时每 0.25s 回调一次观察者；`NowPlayingController` 原先只要 elapsed 差 ≥1s 就重发 `MPNowPlayingInfoCenter`，实测约 **80 次/分钟**。
 - 这些写入是同步的 MediaRemote XPC，且经常紧挨着媒体键/控制中心的命令回调执行。曾出现主线程卡死、音频继续播放的事故：日志里最后一次发布在 17:18:58，之后 36 秒主线程没有任何日志，直到强制退出。
