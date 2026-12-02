@@ -77,6 +77,7 @@
 ### 27. 两个播放列表的「定位」按钮
 - 主窗口 `QueueView` 和播放页 `NowPlayingQueueView` 的头部都有「定位」：外层包 `ScrollViewReader`，行上加 `.id(track.uid)`，点击时 `proxy.scrollTo(currentTrack.uid, anchor: .center)`，让当前播放曲目进入可视区。
 - 定位**不带动画**：List 懒加载时，带动画的长距离 scrollTo 容易只滚到估算位置，需要连点多次；直接跳转基本一次到位。
+- 两个队列在 `onAppear` 后延迟 80ms 自动定位一次，展开时就能看到当前播放曲目，不需要手动点「定位」。
 - 队列为空或没有当前曲目时按钮禁用。
 
 ### 26. 主窗口队列的分隔线要通到顶

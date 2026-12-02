@@ -33,6 +33,9 @@ struct QueueView: View {
                     .padding(.leading, 4)
                 }
             }
+            .onAppear {
+                scrollToCurrentAfterLayout(proxy)
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(nsColor: .underPageBackgroundColor))
@@ -56,6 +59,14 @@ struct QueueView: View {
         .padding(.vertical, 10)
     }
 
+    /// 展开时自动定位到当前曲目（等列表完成一次布局后再滚）
+    private func scrollToCurrentAfterLayout(_ proxy: ScrollViewProxy) {
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(80))
+            scrollToCurrent(proxy)
+        }
+    }
+
     private func scrollToCurrent(_ proxy: ScrollViewProxy) {
         guard let uid = player.currentTrack?.uid,
               player.queue.contains(where: { $0.uid == uid }) else { return }
@@ -76,7 +87,7 @@ struct QueueView: View {
             ForEach(Array(player.queue.enumerated()), id: \.element.uid) { index, track in
                 QueueRowView(index: index, track: track)
                     .id(track.uid)
-                    .listRowInsets(EdgeInsets(top: 6, leading: 18, bottom: 6, trailing: 10))
+                    
             }
             .onMove { source, destination in
                 player.moveQueueItems(from: source, to: destination)
