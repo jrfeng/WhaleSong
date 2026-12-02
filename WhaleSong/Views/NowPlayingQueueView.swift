@@ -6,24 +6,27 @@ struct NowPlayingQueueView: View {
     @Binding var isPresented: Bool
 
     var body: some View {
-        VStack(spacing: 0) {
-            header
-            List {
+        ScrollViewReader { proxy in
+            VStack(spacing: 0) {
+                header(proxy)
+                List {
                 ForEach(Array(player.queue.enumerated()), id: \.element.uid) { index, track in
                     NowPlayingQueueRow(index: index, track: track)
+                        .id(track.uid)
                 }
-                .onMove { source, destination in
-                    player.moveQueueItems(from: source, to: destination)
+                    .onMove { source, destination in
+                        player.moveQueueItems(from: source, to: destination)
+                    }
                 }
-            }
-            .listStyle(.sidebar)
-            .scrollContentBackground(.hidden)
-            .overlay {
-                if player.queue.isEmpty {
-                    ContentUnavailableView {
-                        Label("播放列表为空", systemImage: "list.bullet")
-                    } description: {
-                        Text("双击歌曲开始播放后，当前列表会出现在这里。")
+                .listStyle(.sidebar)
+                .scrollContentBackground(.hidden)
+                .overlay {
+                    if player.queue.isEmpty {
+                        ContentUnavailableView {
+                            Label("播放列表为空", systemImage: "list.bullet")
+                        } description: {
+                            Text("双击歌曲开始播放后，当前列表会出现在这里。")
+                        }
                     }
                 }
             }
@@ -32,11 +35,22 @@ struct NowPlayingQueueView: View {
         .background(.thinMaterial)
     }
 
-    private var header: some View {
+    private func scrollToCurrent(_ proxy: ScrollViewProxy) {
+        guard let uid = player.currentTrack?.uid,
+              player.queue.contains(where: { $0.uid == uid }) else { return }
+        withAnimation(.easeInOut(duration: 0.25)) {
+            proxy.scrollTo(uid, anchor: .center)
+        }
+    }
+
+    private func header(_ proxy: ScrollViewProxy) -> some View {
         HStack(spacing: 8) {
             Text("播放列表").font(.headline)
             Text("\(player.queue.count) 首").font(.subheadline).foregroundStyle(.secondary)
             Spacer()
+            Button("定位") { scrollToCurrent(proxy) }
+                .disabled(player.currentTrack == nil || player.queue.isEmpty)
+                .help("定位到正在播放")
             Button("清空", role: .destructive) { player.clearQueue() }
                 .disabled(player.queue.isEmpty)
                 .padding(.horizontal, 10)

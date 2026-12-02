@@ -6,20 +6,22 @@ struct QueueView: View {
     @Binding var isPresented: Bool
 
     var body: some View {
-        VStack(spacing: 0) {
-            header
-            Divider()
-            if player.queue.isEmpty {
-                emptyState
-            } else {
-                queueList
+        ScrollViewReader { proxy in
+            VStack(spacing: 0) {
+                header(proxy)
+                Divider()
+                if player.queue.isEmpty {
+                    emptyState
+                } else {
+                    queueList
+                }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(nsColor: .underPageBackgroundColor))
     }
 
-    private var header: some View {
+    private func header(_ proxy: ScrollViewProxy) -> some View {
         HStack(spacing: 8) {
             Text("播放列表")
                 .font(.headline)
@@ -27,6 +29,9 @@ struct QueueView: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             Spacer()
+            Button("定位") { scrollToCurrent(proxy) }
+                .disabled(player.currentTrack == nil || player.queue.isEmpty)
+                .help("定位到正在播放")
             Button("清空", role: .destructive) { player.clearQueue() }
                 .disabled(player.queue.isEmpty)
             Button {
@@ -39,6 +44,14 @@ struct QueueView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
+    }
+
+    private func scrollToCurrent(_ proxy: ScrollViewProxy) {
+        guard let uid = player.currentTrack?.uid,
+              player.queue.contains(where: { $0.uid == uid }) else { return }
+        withAnimation(.easeInOut(duration: 0.25)) {
+            proxy.scrollTo(uid, anchor: .center)
+        }
     }
 
     private var emptyState: some View {
@@ -54,6 +67,7 @@ struct QueueView: View {
         List {
             ForEach(Array(player.queue.enumerated()), id: \.element.uid) { index, track in
                 QueueRowView(index: index, track: track)
+                    .id(track.uid)
             }
             .onMove { source, destination in
                 player.moveQueueItems(from: source, to: destination)

@@ -53,7 +53,7 @@ Requires macOS 14 or later.
 - Queue, shuffle, and three repeat modes (off / all / one)
 - Right-click a track and choose “Play Next” to queue it right after the current song
 - Floating player bar with progress, volume, mute, and favorite — content scrolls behind the glass
-- Queue sidebar: inspect, clear, remove, drag to reorder, double-click to jump
+- Queue sidebar: inspect, clear, remove, drag to reorder, jump to the current song, double-click to play
 - Restores the last queue and playback position on launch (without auto-playing)
 
 **Now Playing**

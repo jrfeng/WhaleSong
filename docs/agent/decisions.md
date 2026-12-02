@@ -70,6 +70,10 @@
 - 原来用 App 级 `NSEvent.addLocalMonitorForEvents(.mouseMoved)`，指针在 App 的任意窗口/区域移动都会唤出关闭按钮和控制区。
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
+### 27. 两个播放列表的「定位」按钮
+- 主窗口 `QueueView` 和播放页 `NowPlayingQueueView` 的头部都有「定位」：外层包 `ScrollViewReader`，行上加 `.id(track.uid)`，点击时 `proxy.scrollTo(currentTrack.uid, anchor: .center)`，让当前播放曲目进入可视区。
+- 队列为空或没有当前曲目时按钮禁用。
+
 ### 26. 主窗口队列的分隔线要通到顶
 - 队列左侧的分隔线不用 `HStack` 里的 `Divider`（只覆盖内容区、到不了工具栏下方），改成 NavigationSplitView 上的 `.overlay(alignment: .topTrailing)` 画 1pt 竖线，`.ignoresSafeArea(.container, edges: .top)`。
 - 分隔线用 `padding(.trailing, showQueue ? 300 : 0)` + `opacity` + `.animation(.snappy(duration: 0.28), value: showQueue)`，和队列侧栏的展开/收起动画同步。
