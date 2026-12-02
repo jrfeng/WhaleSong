@@ -33,11 +33,6 @@ struct QueueView: View {
                     .padding(.leading, 4)
                 }
             }
-            .onAppear {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.02) {
-                    scrollToCurrent(proxy)
-                }
-            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(nsColor: .underPageBackgroundColor))
