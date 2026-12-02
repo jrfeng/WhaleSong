@@ -71,7 +71,7 @@
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
 ### 28. 主窗口队列的收起按钮在左缘
-- `QueueView` 头部不再放关闭（xmark），收起按钮放进面板内部：`QueueView` 内容区 `.overlay(alignment: .leading)` 放 18×52 的玻璃 chevron 胶囊，列表行加 `.padding(.leading, 22)` 右移让出位置。
+- `QueueView` 头部不再放关闭（xmark），收起按钮放进面板内部：`QueueView` 内容区 `.overlay(alignment: .leading)` 放 18×52 的玻璃 chevron 胶囊（无阴影），列表用 `.listStyle(.plain)` + `.listRowInsets(leading: 10)`，让行内容与按钮右侧留出和按钮左侧相同的 4pt 间距。
 - 收起按钮用 `GlassPanelSurface(cornerRadius: 9, interactive: true)`（液态玻璃胶囊），带 `.shadow(color: .black.opacity(0.18), radius: 5, y: 2)`；它随面板一起滑入滑出，不再需要单独的位移动画。
 
 ### 27. 两个播放列表的「定位」按钮
