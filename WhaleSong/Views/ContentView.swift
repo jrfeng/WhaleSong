@@ -90,7 +90,6 @@ struct ContentView: View {
             HStack(spacing: 0) {
                 detailContent
                 if showQueue {
-                    Divider()
                     QueueView(isPresented: $showQueue)
                         .frame(width: 300)
                         .transition(.move(edge: .trailing))
@@ -99,6 +98,17 @@ struct ContentView: View {
             .animation(.snappy(duration: 0.28), value: showQueue)
         }
         .environment(\.playbackOverlayVisible, showNowPlaying)
+        .overlay(alignment: .topTrailing) {
+            if showQueue {
+                Rectangle()
+                    .fill(Color(nsColor: .separatorColor))
+                    .frame(width: 1)
+                    .frame(maxHeight: .infinity)
+                    .padding(.trailing, 300)
+                    .ignoresSafeArea(.container, edges: .top)
+                    .allowsHitTesting(false)
+            }
+        }
         .overlay(alignment: .bottom) {
             VStack(spacing: 8) {
                 ImportProgressOverlay()
