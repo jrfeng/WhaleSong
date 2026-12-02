@@ -555,7 +555,7 @@ struct NowPlayingView: View {
                     .modifier(GlassCircleButton())
             }
             .buttonStyle(.plain)
-            .help(String(localized: showQueue ? "隐藏播放列表" : "显示播放列表"))
+            .help(showQueue ? "隐藏播放列表" : "显示播放列表")
             .accessibilityLabel("播放列表")
         }
     }

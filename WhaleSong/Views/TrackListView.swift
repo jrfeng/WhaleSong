@@ -24,6 +24,7 @@ struct TrackListView: View {
     @State private var selectedIDs: Set<UUID> = []
     @State private var showDeleteConfirm = false
     @State private var showNewPlaylistFromSelection = false
+    @State private var fileInfoTrack: Track?
 
     init(selection: SidebarSelection, onOpenPlaylist: @escaping (UUID) -> Void = { _ in }) {
         self.selection = selection
@@ -130,6 +131,9 @@ struct TrackListView: View {
                 onCreate: createPlaylistWithSelection
             )
         }
+        .sheet(item: $fileInfoTrack) { track in
+            FileInfoSheet(track: track)
+        }
     }
 
     // MARK: - 操作
@@ -186,7 +190,7 @@ struct TrackListView: View {
                             NSWorkspace.shared.selectFile(track.filePath, inFileViewerRootedAtPath: "")
                         }
                         Button("显示文件信息") {
-                            NSWorkspace.shared.activateFileViewerSelecting([track.fileURL])
+                            fileInfoTrack = track
                         }
                         if currentPlaylist != nil {
                             Button("从当前歌单移除") {

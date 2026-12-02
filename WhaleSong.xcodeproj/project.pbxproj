@@ -45,6 +45,7 @@
 		C74A017FE3452F9A228B2C7F /* SpectrumStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD65D2BBF9CC113AF10EFAB5 /* SpectrumStyle.swift */; };
 		6061C56D8C35C86B15F59344 /* SpectrumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 221A80B307C42E04D8652C8C /* SpectrumView.swift */; };
 		DB4B4CF0117EAC86FC07D2BF /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDF2E7E8A89C678944CCF172 /* ContentView.swift */; };
+		00DFD9BF1F1D50B79806D2E9 /* FileInfoSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAFD3FE616AD39CE47B8CD26 /* FileInfoSheet.swift */; };
 		49C0586D49D738B21561E4D8 /* MiniEqualizerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C50A61B465C097FF40A3C30F /* MiniEqualizerView.swift */; };
 		61D770117A7E5A0990D210B1 /* MusicCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = A017D0E6192F67F0E1DED659 /* MusicCommands.swift */; };
 		552CD55BB2B610A393907175 /* NowPlayingQueueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E611EAF8C6F9817BD4CF8C0 /* NowPlayingQueueView.swift */; };
@@ -113,6 +114,7 @@
 		BD65D2BBF9CC113AF10EFAB5 /* SpectrumStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpectrumStyle.swift; sourceTree = "<group>"; };
 		221A80B307C42E04D8652C8C /* SpectrumView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpectrumView.swift; sourceTree = "<group>"; };
 		DDF2E7E8A89C678944CCF172 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		BAFD3FE616AD39CE47B8CD26 /* FileInfoSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileInfoSheet.swift; sourceTree = "<group>"; };
 		C50A61B465C097FF40A3C30F /* MiniEqualizerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniEqualizerView.swift; sourceTree = "<group>"; };
 		A017D0E6192F67F0E1DED659 /* MusicCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicCommands.swift; sourceTree = "<group>"; };
 		9E611EAF8C6F9817BD4CF8C0 /* NowPlayingQueueView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingQueueView.swift; sourceTree = "<group>"; };
@@ -249,6 +251,7 @@
 				9758C1617A7DE3298388E055 /* ArtistBrowserView.swift */,
 				6CEEC12C57C4B81B5F99A0F9 /* AudioSettingsView.swift */,
 				DDF2E7E8A89C678944CCF172 /* ContentView.swift */,
+				BAFD3FE616AD39CE47B8CD26 /* FileInfoSheet.swift */,
 				C50A61B465C097FF40A3C30F /* MiniEqualizerView.swift */,
 				A017D0E6192F67F0E1DED659 /* MusicCommands.swift */,
 				9E611EAF8C6F9817BD4CF8C0 /* NowPlayingQueueView.swift */,
@@ -428,6 +431,7 @@
 				C74A017FE3452F9A228B2C7F /* SpectrumStyle.swift in Sources */,
 				6061C56D8C35C86B15F59344 /* SpectrumView.swift in Sources */,
 				DB4B4CF0117EAC86FC07D2BF /* ContentView.swift in Sources */,
+				00DFD9BF1F1D50B79806D2E9 /* FileInfoSheet.swift in Sources */,
 				49C0586D49D738B21561E4D8 /* MiniEqualizerView.swift in Sources */,
 				61D770117A7E5A0990D210B1 /* MusicCommands.swift in Sources */,
 				552CD55BB2B610A393907175 /* NowPlayingQueueView.swift in Sources */,
