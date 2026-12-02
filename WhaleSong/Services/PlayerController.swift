@@ -248,8 +248,9 @@ final class PlayerController {
 
         queue = newQueue
         queueIndex = newIndex
-        // 拖拽只在顺序播放时可用，播放顺序就是新的队列顺序；
-        // 当前曲目在新队列里的位置就是“播到哪了”，下一首也随之更新
+        // 当前曲目按条目身份跟到新下标（等价于 SnowPlayer 的 updatePlayPosition）：
+        // 拖到它前面的条目会让它后移，拖到它后面的条目会让它前移，拖它本身则直接落到目标位置。
+        // 拖拽只在顺序播放时可用，所以播放顺序就是新的队列顺序。
         playOrder = Array(0..<queue.count)
         orderPosition = newIndex
         persistQueue()

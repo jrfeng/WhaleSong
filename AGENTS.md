@@ -47,7 +47,7 @@ cd ~/Documents/WhaleSong
 ./build.sh
 open build/WhaleSong.app
 
-# 测试（当前 85 个用例）
+# 测试（当前 88 个用例）
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
   xcodebuild -project WhaleSong.xcodeproj -scheme WhaleSong \
   -configuration Debug -derivedDataPath build/DiagDerived test
@@ -63,7 +63,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 ## 5. 完成前自检
 
 - [ ] `./build.sh` 成功，`build/WhaleSong.app` 能启动
-- [ ] `xcodebuild test` 全绿（当前 85 个）
+- [ ] `xcodebuild test` 全绿（当前 88 个）
 - [ ] 新增/删除源文件后跑过 `generate_project.py`
 - [ ] 没有引入全局 `.animation` / 根视图固定尺寸（会复现侧栏抖动）
 - [ ] 用户可见文案走 `String(localized:)`，并更新 `Localizable.xcstrings`
@@ -81,7 +81,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 | `WhaleSong/Views/` | 主窗口、播放界面、频谱、队列、设置、专辑/艺术家浏览 |
 | `WhaleSong/Utilities/` | 格式化、存储位置、窗口重建、播放条高度、打开文件协调、语言 |
 | `WhaleSong/Resources/` | `Info.plist`、`AppIcon.icns`、String Catalogs |
-| `WhaleSongTests/` | 11 个测试文件、85 个用例 |
+| `WhaleSongTests/` | 11 个测试文件、88 个用例 |
 | `Tools/` | 工程生成、图标绘制、音频 tap 探针 |
 | `docs/agent/` | 这套代理文档 |
 

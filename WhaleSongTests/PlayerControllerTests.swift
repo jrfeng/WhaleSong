@@ -138,6 +138,66 @@ final class PlayerControllerTests: XCTestCase {
         XCTAssertEqual(player.currentTrack?.uid, d.uid, "下一首应按拖拽后的新顺序")
     }
 
+    func testMoveQueueItemsBeforeCurrentShiftsIndexDown() throws {
+        let a = try makeTrack(name: "a.wav", seconds: 1)
+        let b = try makeTrack(name: "b.wav", seconds: 1)
+        let c = try makeTrack(name: "c.wav", seconds: 1)
+        let d = try makeTrack(name: "d.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.play(list: [a, b, c, d], startAt: 2)
+        XCTAssertEqual(player.currentTrack?.uid, c.uid)
+
+        // 把当前曲目之前的 a 拖到队尾：c 应前移到下标 1
+        player.moveQueueItems(from: IndexSet(integer: 0), to: 4)
+
+        XCTAssertEqual(player.queue.map(\.uid), [b.uid, c.uid, d.uid, a.uid])
+        XCTAssertEqual(player.currentTrack?.uid, c.uid)
+        XCTAssertEqual(player.queueIndex, 1)
+
+        player.playNext()
+        XCTAssertEqual(player.currentTrack?.uid, d.uid)
+    }
+
+    func testMoveQueueItemsAfterCurrentShiftsIndexUp() throws {
+        let a = try makeTrack(name: "a.wav", seconds: 1)
+        let b = try makeTrack(name: "b.wav", seconds: 1)
+        let c = try makeTrack(name: "c.wav", seconds: 1)
+        let d = try makeTrack(name: "d.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.play(list: [a, b, c, d], startAt: 1)
+        XCTAssertEqual(player.currentTrack?.uid, b.uid)
+
+        // 把当前曲目之后的 d 拖到最前：b 应后移到下标 2
+        player.moveQueueItems(from: IndexSet(integer: 3), to: 0)
+
+        XCTAssertEqual(player.queue.map(\.uid), [d.uid, a.uid, b.uid, c.uid])
+        XCTAssertEqual(player.currentTrack?.uid, b.uid)
+        XCTAssertEqual(player.queueIndex, 2)
+
+        player.playNext()
+        XCTAssertEqual(player.currentTrack?.uid, c.uid)
+    }
+
+    func testMoveQueueItemsDragsCurrentItself() throws {
+        let a = try makeTrack(name: "a.wav", seconds: 1)
+        let b = try makeTrack(name: "b.wav", seconds: 1)
+        let c = try makeTrack(name: "c.wav", seconds: 1)
+        let d = try makeTrack(name: "d.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.setRepeat(.all)
+        player.play(list: [a, b, c, d], startAt: 1)
+
+        // 把当前曲目 b 拖到队尾
+        player.moveQueueItems(from: IndexSet(integer: 1), to: 4)
+
+        XCTAssertEqual(player.queue.map(\.uid), [a.uid, c.uid, d.uid, b.uid])
+        XCTAssertEqual(player.currentTrack?.uid, b.uid)
+        XCTAssertEqual(player.queueIndex, 3)
+
+        player.playNext()
+        XCTAssertEqual(player.currentTrack?.uid, a.uid, "列表循环下应回到第一首")
+    }
+
     func testMoveQueueItemsIsIgnoredWhileShuffled() throws {
         let t1 = try makeTrack(name: "a.wav", seconds: 1)
         let t2 = try makeTrack(name: "b.wav", seconds: 1)
