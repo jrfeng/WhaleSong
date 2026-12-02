@@ -117,7 +117,7 @@ struct ContentView: View {
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(.secondary)
                     .frame(width: 18, height: 52)
-                    .background(.thinMaterial, in: Capsule())
+                    .modifier(GlassPanelSurface(cornerRadius: 9, interactive: true))
                     .shadow(color: .black.opacity(0.18), radius: 5, x: 0, y: 2)
             }
             .buttonStyle(.plain)

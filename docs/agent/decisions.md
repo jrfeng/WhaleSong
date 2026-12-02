@@ -72,7 +72,7 @@
 
 ### 28. 主窗口队列的收起按钮在左缘
 - `QueueView` 头部不再放关闭（xmark），改成和播放页一致的收起方式：ContentView 在 `.overlay(alignment: .trailing)` 里画一个 18×52 的 chevron 胶囊。
-- 收起按钮用 `padding(.trailing, showQueue ? 306 : 7)` + `opacity` + `.snappy(0.28)` 跟随面板展开/收起，胶囊带 `.shadow(color: .black.opacity(0.18), radius: 5, y: 2)`。
+- 收起按钮用 `padding(.trailing, showQueue ? 306 : 7)` + `opacity` + `.snappy(0.28)` 跟随面板展开/收起，外观用 `GlassPanelSurface(cornerRadius: 9, interactive: true)`（液态玻璃胶囊），并带 `.shadow(color: .black.opacity(0.18), radius: 5, y: 2)`。
 
 ### 27. 两个播放列表的「定位」按钮
 - 主窗口 `QueueView` 和播放页 `NowPlayingQueueView` 的头部都有「定位」：外层包 `ScrollViewReader`，行上加 `.id(track.uid)`，点击时 `proxy.scrollTo(currentTrack.uid, anchor: .center)`，让当前播放曲目进入可视区。
