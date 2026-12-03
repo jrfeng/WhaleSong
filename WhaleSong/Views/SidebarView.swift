@@ -360,6 +360,12 @@ struct SidebarView: View {
         } message: {
             Text(repairMessage ?? "")
         }
+        .onReceive(NotificationCenter.default.publisher(for: .newPlaylistRequested)) { _ in
+            showNewPlaylist = true
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .importPlaylistRequested)) { _ in
+            importPlaylist()
+        }
         .alert("新建歌单", isPresented: $showNewPlaylist) {
             TextField("歌单名称", text: $newPlaylistName)
             Button("创建") { createPlaylistFromAlert() }
