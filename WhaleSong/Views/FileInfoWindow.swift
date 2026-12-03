@@ -127,6 +127,7 @@ struct FileInfoView: View {
     @State private var repairMessage: String?
     @State private var metadataTitleState: MetadataTitleState = .loading
     @State private var metadataTitleTimer: Timer?
+    @State private var metadataTitleTask: Task<Void, Never>?
     @State private var createdAt: Date?
     @State private var modifiedAt: Date?
     @State private var diskSize: Int64?
@@ -178,6 +179,8 @@ struct FileInfoView: View {
         }
         .onExitCommand(perform: onClose)
         .onDisappear {
+            metadataTitleTask?.cancel()
+            metadataTitleTask = nil
             metadataTitleTimer?.invalidate()
             metadataTitleTimer = nil
         }
@@ -305,6 +308,8 @@ struct FileInfoView: View {
     }
 
     private func loadMetadataTitle() {
+        metadataTitleTask?.cancel()
+        metadataTitleTask = nil
         metadataTitleTimer?.invalidate()
         metadataTitleTimer = nil
 
@@ -315,8 +320,11 @@ struct FileInfoView: View {
         }
         metadataTitleState = .loading
         let resultBox = MetadataTitleResultBox()
-        Task.detached(priority: .userInitiated) {
-            switch await AudioMetadataReader.readTitleResult(url: url) {
+        metadataTitleTask = Task.detached(priority: .userInitiated) {
+            guard !Task.isCancelled else { return }
+            let result = await AudioMetadataReader.readTitleResult(url: url)
+            guard !Task.isCancelled else { return }
+            switch result {
             case .title(let raw):
                 let repaired = MetadataTextRepair.repair(raw.trimmingCharacters(in: .whitespacesAndNewlines))
                 resultBox.resolve(repaired.isEmpty ? .empty : .title(repaired))
@@ -340,6 +348,7 @@ struct FileInfoView: View {
         guard let result = box.current() else { return }
         timer.invalidate()
         if metadataTitleTimer === timer { metadataTitleTimer = nil }
+        metadataTitleTask = nil
         switch result {
         case .title(let title):
             metadataTitleState = .loaded(title)
