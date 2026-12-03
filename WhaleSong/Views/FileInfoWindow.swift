@@ -314,7 +314,8 @@ struct FileInfoView: View {
         Task.detached(priority: .userInitiated) {
             let raw = await AudioMetadataReader.readTitle(url: url)
             let title = raw?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-            resultBox.resolve(title.isEmpty ? .failed : .title(title))
+            let repaired = MetadataTextRepair.repair(title)
+            resultBox.resolve(repaired.isEmpty ? .failed : .title(repaired))
         }
 
         // NSApp.runModal 使用 NSModalPanelRunLoopMode，主队列/并发回调不会执行；
