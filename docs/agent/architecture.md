@@ -167,4 +167,3 @@ var sortAscending: Bool = true      // 方向
 - 歌单/文件夹：偏好随模型存 SwiftData，可动态增删
 - 固定选项卡（全部曲目、收藏、最近添加、最常播放）：按 selection 存 `UserDefaults`
 - 专辑/艺术家：所有专辑共用一套 key，所有艺术家共用另一套 key
-- 歌单 JSON 导出会带上这三个字段；旧文件缺字段时保持默认

@@ -79,7 +79,6 @@
   - `Playlist.usesDefaultOrder`、`sortKeyRaw`、`sortAscending`
   - `LibraryFolder.sortKeyRaw`、`sortAscending`
 - 歌单/文件夹分支不读写 UserDefaults，避免旧 key 与数据库两套状态并存；删除歌单或文件夹时偏好随模型一起删除。
-- 歌单 JSON 导出包含 `usesDefaultOrder` / `sortKeyRaw` / `sortAscending`；导入时缺字段的旧文件保持默认，不破坏向后兼容。
 
 ### 31. 断开耳机时暂停
 - 开关 `断开耳机时暂停播放` 默认开启；关闭后不再查询 data source/IOBluetooth，并移除 data source 监听。
