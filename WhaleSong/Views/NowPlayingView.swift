@@ -6,6 +6,11 @@ struct NowPlayingView: View {
     @Environment(PlayerController.self) private var player
     @Binding var isPresented: Bool
     @State private var showQueue = false
+    
+    @State private var displayTitle = ""
+    @State private var displayArtist = ""
+    @State private var displayAlbume = ""
+    @State private var displayFileFormatInfo = ""
 
     @State private var auroraPalette = ArtworkPalette.fallback
     @State private var backdropImage: NSImage?
@@ -380,32 +385,64 @@ struct NowPlayingView: View {
 
     private var titles: some View {
         VStack(spacing: 4) {
-            Text(player.currentTrack?.displayTitle ?? "")
+            Text(displayTitle)
                 .font(.title2)
                 .fontWeight(.semibold)
                 .lineLimit(1)
-            Text(player.currentTrack?.displayArtist ?? "")
+            Text(displayArtist)
                 .font(.title3)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
-            if let album = player.currentTrack?.album, !album.isEmpty {
-                Text(album)
+            if !displayAlbume.isEmpty {
+                Text(displayAlbume)
                     .font(.subheadline)
                     .foregroundStyle(.tertiary)
                     .lineLimit(1)
+                    .transition(.opacity)
+                    .animation(nil, value: displayAlbume)
             }
-            if let track = player.currentTrack, !track.fileFormat.isEmpty {
-                Text("\(track.fileFormat.uppercased()) · \(NumberFormatting.sampleRate(track.sampleRate))")
+            if !displayFileFormatInfo.isEmpty {
+                Text(displayFileFormatInfo)
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 9)
                     .padding(.vertical, 4)
                     .background(.quaternary, in: Capsule())
                     .padding(.top, 4)
+                    .transition(.opacity)
+                    .animation(nil, value: displayFileFormatInfo)
             }
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: 520)
+        .onAppear {
+            updateDisplayText()
+        }
+        .onChange(of: player.currentTrack) {
+            updateDisplayText(enableAnim: true)
+        }
+    }
+    
+    private func updateDisplayText(enableAnim: Bool = false) {
+        displayTitle = player.currentTrack?.displayTitle ?? ""
+        displayArtist = player.currentTrack?.displayArtist ?? ""
+        
+        let album = player.currentTrack?.album ?? ""
+        let fileFormatInfo = if let track = player.currentTrack {
+            "\(track.fileFormat.uppercased()) · \(NumberFormatting.sampleRate(track.sampleRate))"
+        } else {
+            ""
+        }
+        
+        if enableAnim {
+            withAnimation {
+                displayAlbume = album
+                displayFileFormatInfo = fileFormatInfo
+            }
+        } else {
+            displayAlbume = album
+            displayFileFormatInfo = fileFormatInfo
+        }
     }
 
     private var progressBar: some View {
