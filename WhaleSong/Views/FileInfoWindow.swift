@@ -28,7 +28,7 @@ struct FileInfoWindow: View {
                 }
             }
         }
-        .frame(width: 560, height: 620)
+        .frame(width: 560, height: 640)
         .onAppear {
             loadTrack()
             presentAsModal()
@@ -95,6 +95,8 @@ struct FileInfoView: View {
     @Environment(\.modelContext) private var context
     @State private var repairMessage: String?
     @State private var titleMessage: String?
+    @State private var metadataTitle: String?
+    @State private var isLoadingMetadataTitle = true
     @State private var createdAt: Date?
     @State private var modifiedAt: Date?
     @State private var diskSize: Int64?
@@ -139,7 +141,10 @@ struct FileInfoView: View {
             footer
         }
         .background(Color(nsColor: .windowBackgroundColor))
-        .onAppear(perform: loadFileAttributes)
+        .onAppear {
+            loadFileAttributes()
+            loadMetadataTitle()
+        }
         .onExitCommand(perform: onClose)
         .alert("修复歌曲元数据", isPresented: Binding(
             get: { repairMessage != nil },
@@ -199,41 +204,70 @@ struct FileInfoView: View {
     }
 
     private var titleActions: some View {
-        HStack(spacing: 10) {
-            Text("歌曲标题")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-            Button("元数据中的标题") {
-                restoreMetadataTitle()
+        VStack(spacing: 8) {
+            titleCandidateRow(
+                label: "元数据中的标题",
+                value: isLoadingMetadataTitle
+                    ? String(localized: "读取中…")
+                    : (metadataTitle?.isEmpty == false ? metadataTitle! : "—"),
+                enabled: !isLoadingMetadataTitle && metadataTitle?.isEmpty == false
+            ) {
+                useMetadataTitle()
             }
-            .controlSize(.small)
-            Button("文件名作为标题") {
-                applyFileNameTitle()
+            titleCandidateRow(
+                label: "文件名标题",
+                value: fileNameTitle,
+                enabled: !fileNameTitle.isEmpty
+            ) {
+                useFileNameTitle()
             }
-            .controlSize(.small)
-            Spacer(minLength: 0)
         }
         .padding(.horizontal, 22)
         .padding(.bottom, 16)
     }
 
-    private func applyFileNameTitle() {
-        track.title = fileNameTitle
-        try? context.save()
+    private func titleCandidateRow(
+        label: LocalizedStringKey,
+        value: String,
+        enabled: Bool,
+        action: @escaping () -> Void
+    ) -> some View {
+        HStack(spacing: 12) {
+            Text(label)
+                .foregroundStyle(.secondary)
+                .frame(width: 108, alignment: .leading)
+            Text(value)
+                .textSelection(.enabled)
+                .lineLimit(1)
+                .truncationMode(.middle)
+            Spacer(minLength: 8)
+            Button("使用", action: action)
+                .controlSize(.small)
+                .disabled(!enabled)
+        }
     }
 
-    private func restoreMetadataTitle() {
+    private func loadMetadataTitle() {
         let url = track.fileURL
         Task { @MainActor in
             let metadata = await AudioMetadataReader.read(url: url)
-            let title = (metadata?.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !title.isEmpty else {
-                titleMessage = String(localized: "没有从元数据中读到标题。")
-                return
-            }
-            track.title = title
-            try? context.save()
+            metadataTitle = (metadata?.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            isLoadingMetadataTitle = false
         }
+    }
+
+    private func useMetadataTitle() {
+        guard let metadataTitle, !metadataTitle.isEmpty else {
+            titleMessage = String(localized: "没有从元数据中读到标题。")
+            return
+        }
+        track.title = metadataTitle
+        try? context.save()
+    }
+
+    private func useFileNameTitle() {
+        track.title = fileNameTitle
+        try? context.save()
     }
 
     private var footer: some View {
