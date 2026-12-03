@@ -71,7 +71,10 @@
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
 ### 32. 排序偏好的存储位置
-- 固定选项卡（全部曲目、收藏、最近添加、最常播放、专辑、艺术家）的排序字段和方向存 `UserDefaults`，key 为 `trackSort.<selection.id>.key` / `.ascending`。
+- 固定选项卡的排序字段和方向存 `UserDefaults`：
+  - 全部曲目、收藏、最近添加、最常播放：`trackSort.<selection.id>.key` / `.ascending`
+  - 专辑：所有专辑共用 `trackSort.album.key` / `.ascending`
+  - 艺术家：所有艺术家共用 `trackSort.artist.key` / `.ascending`
 - 歌单和音乐文件夹可以动态增删，排序偏好存在 SwiftData 模型上：
   - `Playlist.usesDefaultOrder`、`sortKeyRaw`、`sortAscending`
   - `LibraryFolder.sortKeyRaw`、`sortAscending`

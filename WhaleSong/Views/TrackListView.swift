@@ -433,13 +433,25 @@ struct TrackListView: View {
     // - 歌单 / 音乐文件夹：可动态增删，偏好跟随模型写入 SwiftData
     //   （Playlist.usesDefaultOrder / sortKeyRaw / sortAscending，
     //    LibraryFolder.sortKeyRaw / sortAscending）；
-    // - 固定选项卡（全部曲目、收藏、最近添加、最常播放、专辑、艺术家）：
-    //   写入 UserDefaults，key 由这里的 fixedSort... 生成。
+    // - 固定选项卡（全部曲目、收藏、最近添加、最常播放）：按 selection 写入 UserDefaults；
+    // - 专辑 / 艺术家：所有专辑共用一套 key，所有艺术家共用另一套 key。
     //
     // 歌单 / 文件夹分支不读写 UserDefaults，避免数据库与旧 key 两套状态并存。
 
     private var fixedSortKeyDefaultsKey: String { "trackSort.\(selection.id).key" }
     private var fixedSortAscendingDefaultsKey: String { "trackSort.\(selection.id).ascending" }
+
+    private func loadSharedSortPreference(keyPrefix: String) {
+        let defaults = UserDefaults.standard
+        sortKey = TrackSortKey(rawValue: defaults.string(forKey: "trackSort.\(keyPrefix).key") ?? "") ?? .title
+        ascending = defaults.object(forKey: "trackSort.\(keyPrefix).ascending") as? Bool ?? true
+    }
+
+    private func saveSharedSortPreference(keyPrefix: String) {
+        let defaults = UserDefaults.standard
+        defaults.set(effectiveSortKey.rawValue, forKey: "trackSort.\(keyPrefix).key")
+        defaults.set(ascending, forKey: "trackSort.\(keyPrefix).ascending")
+    }
 
     private func loadSortPreference() {
         switch selection {
@@ -473,11 +485,12 @@ struct TrackListView: View {
                 sortKey = TrackSortKey(rawValue: defaults.string(forKey: fixedSortKeyDefaultsKey) ?? "") ?? .title
                 ascending = defaults.object(forKey: fixedSortAscendingDefaultsKey) as? Bool ?? true
             }
-        case .album, .artist:
+        case .album:
             usesPlaylistOrder = false
-            let defaults = UserDefaults.standard
-            sortKey = TrackSortKey(rawValue: defaults.string(forKey: fixedSortKeyDefaultsKey) ?? "") ?? .title
-            ascending = defaults.object(forKey: fixedSortAscendingDefaultsKey) as? Bool ?? true
+            loadSharedSortPreference(keyPrefix: "album")
+        case .artist:
+            usesPlaylistOrder = false
+            loadSharedSortPreference(keyPrefix: "artist")
         }
     }
 
@@ -500,10 +513,14 @@ struct TrackListView: View {
             folder.sortKeyRaw = sortKey.rawValue
             folder.sortAscending = ascending
             try? context.save()
-        case .library, .album, .artist:
+        case .library:
             let defaults = UserDefaults.standard
             defaults.set(effectiveSortKey.rawValue, forKey: fixedSortKeyDefaultsKey)
             defaults.set(ascending, forKey: fixedSortAscendingDefaultsKey)
+        case .album:
+            saveSharedSortPreference(keyPrefix: "album")
+        case .artist:
+            saveSharedSortPreference(keyPrefix: "artist")
         }
     }
 
