@@ -454,4 +454,19 @@ final class PlayerControllerTests: XCTestCase {
         let relaunched = PlayerController(context: context, defaults: defaults)
         XCTAssertEqual(relaunched.volume, 0.35, accuracy: 0.0001, "音量应在重启后保留")
     }
+
+    func testPlayingMissingTrackMarksItMissingImmediately() throws {
+        let track = Track(
+            title: "gone",
+            filePath: "/tmp/whale-song-missing-\(UUID().uuidString).wav"
+        )
+        context.insert(track)
+        let player = PlayerController(context: context, defaults: defaults)
+
+        player.play(list: [track], startAt: 0)
+
+        XCTAssertTrue(track.isMissing, "播放前发现文件不存在时应立即标记丢失")
+        XCTAssertNil(player.currentTrack)
+    }
+
 }

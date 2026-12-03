@@ -66,6 +66,7 @@ final class PlayerController {
 
     /// 播放给定列表，从 index 开始
     func play(list: [Track], startAt index: Int) {
+        markMissing(in: list)
         let playable = list.filter { $0.exists }
         guard !playable.isEmpty else { return }
         let safeIndex = min(max(index, 0), playable.count - 1)
@@ -92,7 +93,11 @@ final class PlayerController {
             playCurrent()
             return
         }
-        guard track.exists else { playNext(); return }
+        guard track.exists else {
+            markMissing(in: [track])
+            playNext()
+            return
+        }
         if isPlaying {
             player.pause()
             isPlaying = false
@@ -141,7 +146,10 @@ final class PlayerController {
 
     /// 「下一首播放」：把曲目插到当前曲目后面，并保证下一次切歌先播它
     func playNext(_ track: Track) {
-        guard track.exists else { return }
+        guard track.exists else {
+            markMissing(in: [track])
+            return
+        }
 
         guard !queue.isEmpty, currentTrack != nil else {
             play(list: [track], startAt: 0)
@@ -400,6 +408,7 @@ final class PlayerController {
 
     func setQueue(_ tracks: [Track]) {
         queuedNextTrackID = nil
+        markMissing(in: tracks)
         queue = tracks.filter { $0.exists }
         queueIndex = 0
         notifyPlaybackObserver()
@@ -469,8 +478,18 @@ final class PlayerController {
         notifyPlaybackObserver()
     }
 
+    /// 播放前发现文件不在时立刻落库，列表里的“丢失”状态无需再等手动刷新。
+    private func markMissing(in tracks: [Track]) {
+        let missing = tracks.filter { !$0.exists && !$0.isMissing }
+        guard !missing.isEmpty else { return }
+        for track in missing { track.isMissing = true }
+        try? context.save()
+    }
+
     private func playCurrent() {
-        guard let track = currentTrack, track.exists else {
+        guard let track = currentTrack else { return }
+        guard track.exists else {
+            markMissing(in: [track])
             playNext()
             return
         }
@@ -538,6 +557,7 @@ final class PlayerController {
         restored.sort { a, b in
             (ids.firstIndex(of: a.uid) ?? Int.max) < (ids.firstIndex(of: b.uid) ?? Int.max)
         }
+        markMissing(in: restored)
         queue = restored.filter { $0.exists }
         queueIndex = 0
         guard !queue.isEmpty else { return }
