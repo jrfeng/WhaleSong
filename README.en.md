@@ -68,7 +68,7 @@ Requires macOS 14 or later.
 **Playlists**
 
 - Create, rename, delete, and add songs; playlist names must be unique, playlists in the sidebar can be reordered by dragging, and songs inside a playlist can be reordered too
-- Export and import playlists as JSON, so they travel between machines
+- Export and import playlists as JSON, so they travel between machines; sort preferences are included too
 
 **System integration**
 

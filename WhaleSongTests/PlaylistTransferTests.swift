@@ -49,6 +49,56 @@ final class PlaylistTransferTests: XCTestCase {
         XCTAssertEqual(entries.first?["filePath"] as? String, "/tmp/qingtian.mp3")
     }
 
+    func testExportIncludesSortPreference() throws {
+        let track = insertTrack("晴天", path: "/tmp/qingtian.mp3")
+        let playlist = try! LibraryActions.createPlaylist(name: "偏好", trackIDs: [track.uid], context: context)
+        playlist.usesDefaultOrder = false
+        playlist.sortKeyRaw = TrackSortKey.artist.rawValue
+        playlist.sortAscending = false
+        try context.save()
+
+        let data = try PlaylistTransfer.exportData(playlist: playlist, tracks: [track])
+        let json = try XCTUnwrap(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        XCTAssertEqual(json["usesDefaultOrder"] as? Bool, false)
+        XCTAssertEqual(json["sortKeyRaw"] as? String, "artist")
+        XCTAssertEqual(json["sortAscending"] as? Bool, false)
+    }
+
+    func testImportRestoresSortPreference() throws {
+        let track = insertTrack("晴天", path: "/tmp/qingtian.mp3")
+        let archive = PlaylistTransfer.Archive(
+            format: PlaylistTransfer.formatIdentifier,
+            version: 2,
+            name: "带偏好",
+            exportedAt: .now,
+            tracks: [
+                .init(title: "晴天", artist: "周杰伦", album: "叶惠美", fileName: "qingtian.mp3", filePath: "/tmp/qingtian.mp3")
+            ],
+            usesDefaultOrder: false,
+            sortKeyRaw: TrackSortKey.duration.rawValue,
+            sortAscending: false
+        )
+
+        let result = try PlaylistTransfer.importPlaylist(data: try encode(archive), context: context)
+        XCTAssertEqual(result.playlist.usesDefaultOrder, false)
+        XCTAssertEqual(result.playlist.sortKeyRaw, "duration")
+        XCTAssertEqual(result.playlist.sortAscending, false)
+    }
+
+    func testImportOldArchiveKeepsDefaultOrder() throws {
+        let archive = PlaylistTransfer.Archive(
+            format: PlaylistTransfer.formatIdentifier,
+            version: 1,
+            name: "旧版",
+            exportedAt: .now,
+            tracks: []
+        )
+
+        let result = try PlaylistTransfer.importPlaylist(data: try encode(archive), context: context)
+        XCTAssertTrue(result.playlist.usesDefaultOrder)
+        XCTAssertNil(result.playlist.sortKeyRaw)
+    }
+
     func testImportMatchesByPathAndCountsUnmatched() throws {
         let track = insertTrack("晴天", path: "/tmp/qingtian.mp3")
         let archive = PlaylistTransfer.Archive(

@@ -5,7 +5,7 @@ import SwiftData
 /// 导入时按「文件路径 → 文件名 → 标题/艺术家/专辑」的顺序在资料库里匹配曲目。
 enum PlaylistTransfer {
     static let formatIdentifier = "WhaleSongPlaylist"
-    static let currentVersion = 1
+    static let currentVersion = 2
 
     struct Archive: Codable {
         var format: String
@@ -13,6 +13,10 @@ enum PlaylistTransfer {
         var name: String
         var exportedAt: Date
         var tracks: [Entry]
+        // 排序偏好；旧版 JSON 没有这些字段时保持默认
+        var usesDefaultOrder: Bool? = nil
+        var sortKeyRaw: String? = nil
+        var sortAscending: Bool? = nil
     }
 
     struct Entry: Codable {
@@ -55,7 +59,10 @@ enum PlaylistTransfer {
                     fileName: track.fileName,
                     filePath: track.filePath
                 )
-            }
+            },
+            usesDefaultOrder: playlist.usesDefaultOrder,
+            sortKeyRaw: playlist.sortKeyRaw,
+            sortAscending: playlist.sortAscending
         )
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
@@ -99,6 +106,16 @@ enum PlaylistTransfer {
             trackIDs: matchedIDs,
             context: context
         )
+        if let usesDefaultOrder = archive.usesDefaultOrder {
+            playlist.usesDefaultOrder = usesDefaultOrder
+        }
+        if let raw = archive.sortKeyRaw, TrackSortKey(rawValue: raw) != nil {
+            playlist.sortKeyRaw = raw
+        }
+        if let sortAscending = archive.sortAscending {
+            playlist.sortAscending = sortAscending
+        }
+        try? context.save()
         return ImportResult(
             playlist: playlist,
             matched: matchedIDs.count,
