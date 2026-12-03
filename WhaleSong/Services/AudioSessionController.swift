@@ -106,9 +106,9 @@ final class AudioSessionController {
         )
         let detectHeadphones = pauseOnHeadphoneDisconnect
         let queue = halQueue
-        queue.async {
+        queue.async { [weak self] in
             let snapshot = Self.readSnapshot(candidatePIDs: candidates, detectHeadphones: detectHeadphones)
-            Task { @MainActor [weak self] in
+            Task { @MainActor in
                 self?.apply(snapshot)
             }
         }
@@ -519,11 +519,11 @@ final class AudioSessionController {
         }
         listeners.append(Listener(id: id, objectID: objectID, address: address, block: block))
 
-        queue.async {
+        queue.async { [weak self] in
             var address = address
             let status = AudioObjectAddPropertyListenerBlock(objectID, &address, queue, block)
             if status != noErr {
-                Task { @MainActor [weak self] in
+                Task { @MainActor in
                     self?.listeners.removeAll { $0.id == id }
                 }
             }
