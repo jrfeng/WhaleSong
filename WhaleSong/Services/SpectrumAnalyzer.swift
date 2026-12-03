@@ -3,7 +3,7 @@ import Foundation
 import os
 
 /// 纯 FFT 分析器：接收 PCM、输出频段能量。
-/// 音频 tap 的挂载由 `AudioVisualizer` 负责，这里不直接接触 AVPlayer。
+/// 音频 tap 的挂载由 `AudioSpectrumTap` 负责，这里不直接接触 AVPlayer。
 final class SpectrumAnalyzer: @unchecked Sendable {
     static let defaultBandCount = 24
 
@@ -62,7 +62,7 @@ final class SpectrumAnalyzer: @unchecked Sendable {
 
     // MARK: - 生命周期
 
-    /// 开始消费实时缓冲；由 AudioVisualizer 在挂上 tap 后调用。
+    /// 开始消费实时缓冲；由 AudioSpectrumTap 在挂上 tap 后调用。
     func start() {
         startTimer()
     }

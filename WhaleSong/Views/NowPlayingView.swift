@@ -130,7 +130,7 @@ struct NowPlayingView: View {
         .onAppear {
             updateAuroraPalette()
             backdropImage = player.currentTrack?.artworkData.flatMap(NSImage.init(data:))
-            player.startVisualizer()
+            player.startSpectrumTap()
 
             let mainWindow = NSApp.windows.first { $0.identifier?.rawValue.hasPrefix("main") == true }
             mainWindow?.acceptsMouseMovedEvents = true
@@ -171,7 +171,7 @@ struct NowPlayingView: View {
             revealControls()
         }
         .onDisappear {
-            player.stopVisualizer()
+            player.stopSpectrumTap()
             escapeMonitor.map { NSEvent.removeMonitor($0) }
             escapeMonitor = nil
             clickMonitor.map { NSEvent.removeMonitor($0) }
@@ -324,7 +324,7 @@ struct NowPlayingView: View {
                     )
                     .background {
                         ZStack {
-                            if currentStyle == .radial, let analyzer = player.visualizer?.analyzer {
+                            if currentStyle == .radial, let analyzer = player.spectrumTap?.analyzer {
                                 RadialSpectrumView(
                                     analyzer: analyzer,
                                     palette: auroraPalette,
@@ -340,7 +340,7 @@ struct NowPlayingView: View {
                     .padding(.bottom, currentStyle == .radial ? 22 : 0)
                 if currentStyle != .radial {
                     Group {
-                        if let analyzer = player.visualizer?.analyzer {
+                        if let analyzer = player.spectrumTap?.analyzer {
                             SpectrumView(
                                 analyzer: analyzer,
                                 palette: auroraPalette,

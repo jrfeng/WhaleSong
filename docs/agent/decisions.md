@@ -71,10 +71,10 @@
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
 ### 33. 频谱 tap 只在播放界面打开期间存在
-- `AudioVisualizer` 封装一次播放界面会话：`attach` 时挂 `MTAudioProcessingTap`，`detach` 后直接丢弃，不复用实例。
-- `PlayerController.startVisualizer()` / `stopVisualizer()` 由 `NowPlayingView` 的 onAppear / onDisappear 调用；关闭播放界面后不再读取 PCM，也不跑 FFT。
+- `AudioSpectrumTap` 封装一次播放界面会话：`attach` 时挂 `MTAudioProcessingTap`，`detach` 后直接丢弃，不复用实例。
+- `PlayerController.startSpectrumTap()` / `stopSpectrumTap()` 由 `NowPlayingView` 的 onAppear / onDisappear 调用；关闭播放界面后不再读取 PCM，也不跑 FFT。
 - tap 必须在 item 成为 `currentItem` 且 `readyToPlay` 之后挂载；在 `replaceCurrentItem` 之前设置 `audioMix` 不会被采用。
-- 切歌时先 detach 旧 visualizer，再对新 item 的 ready 状态挂新的；界面通过 `player.visualizer?.analyzer` 读取，未挂载时显示占位。
+- 切歌时先 detach 旧 spectrumTap，再对新 item 的 ready 状态挂新的；界面通过 `player.spectrumTap?.analyzer` 读取，未挂载时显示占位。
 
 ### 32. 排序偏好的存储位置
 - 固定选项卡的排序字段和方向存 `UserDefaults`：

@@ -6,7 +6,7 @@ import Foundation
 /// 打开播放界面时创建并 `attach`，关闭时 `detach` 后直接丢弃；
 /// 不复用实例，避免处理二次挂载。音频 tap 的实时回调在这里，
 /// FFT 与电平计算仍由 `SpectrumAnalyzer` 完成。
-final class AudioVisualizer: @unchecked Sendable {
+final class AudioSpectrumTap: @unchecked Sendable {
     let analyzer = SpectrumAnalyzer()
 
     private weak var item: AVPlayerItem?
@@ -26,11 +26,11 @@ final class AudioVisualizer: @unchecked Sendable {
         var callbacks = MTAudioProcessingTapCallbacks(
             version: kMTAudioProcessingTapCallbacksVersion_0,
             clientInfo: clientInfo.toOpaque(),
-            init: visualizerTapInit,
-            finalize: visualizerTapFinalize,
-            prepare: visualizerTapPrepare,
-            unprepare: visualizerTapUnprepare,
-            process: visualizerTapProcess
+            init: spectrumTapInit,
+            finalize: spectrumTapFinalize,
+            prepare: spectrumTapPrepare,
+            unprepare: spectrumTapUnprepare,
+            process: spectrumTapProcess
         )
         var tapRef: MTAudioProcessingTap?
         let status = MTAudioProcessingTapCreate(
@@ -74,33 +74,33 @@ final class AudioVisualizer: @unchecked Sendable {
 
 // MARK: - Tap 回调
 
-private let visualizerTapInit: MTAudioProcessingTapInitCallback = { _, clientInfo, storageOut in
+private let spectrumTapInit: MTAudioProcessingTapInitCallback = { _, clientInfo, storageOut in
     storageOut.pointee = clientInfo
 }
 
-private let visualizerTapFinalize: MTAudioProcessingTapFinalizeCallback = { tap in
-    Unmanaged<AudioVisualizer>.fromOpaque(MTAudioProcessingTapGetStorage(tap)).release()
+private let spectrumTapFinalize: MTAudioProcessingTapFinalizeCallback = { tap in
+    Unmanaged<AudioSpectrumTap>.fromOpaque(MTAudioProcessingTapGetStorage(tap)).release()
 }
 
-private let visualizerTapPrepare: MTAudioProcessingTapPrepareCallback = { tap, _, format in
-    let visualizer = Unmanaged<AudioVisualizer>.fromOpaque(MTAudioProcessingTapGetStorage(tap)).takeUnretainedValue()
+private let spectrumTapPrepare: MTAudioProcessingTapPrepareCallback = { tap, _, format in
+    let spectrumTap = Unmanaged<AudioSpectrumTap>.fromOpaque(MTAudioProcessingTapGetStorage(tap)).takeUnretainedValue()
     let asbd = format.pointee
     if asbd.mFormatFlags & kAudioFormatFlagIsFloat != 0 {
-        visualizer.analyzer.configure(sampleRate: asbd.mSampleRate)
+        spectrumTap.analyzer.configure(sampleRate: asbd.mSampleRate)
     }
 }
 
-private let visualizerTapUnprepare: MTAudioProcessingTapUnprepareCallback = { _ in }
+private let spectrumTapUnprepare: MTAudioProcessingTapUnprepareCallback = { _ in }
 
-private let visualizerTapProcess: MTAudioProcessingTapProcessCallback = { tap, numberFrames, _, bufferList, framesOut, flagsOut in
+private let spectrumTapProcess: MTAudioProcessingTapProcessCallback = { tap, numberFrames, _, bufferList, framesOut, flagsOut in
     var timeRange = CMTimeRange()
     let status = MTAudioProcessingTapGetSourceAudio(tap, numberFrames, bufferList, flagsOut, &timeRange, framesOut)
     guard status == noErr else { return }
 
-    let visualizer = Unmanaged<AudioVisualizer>.fromOpaque(MTAudioProcessingTapGetStorage(tap)).takeUnretainedValue()
+    let spectrumTap = Unmanaged<AudioSpectrumTap>.fromOpaque(MTAudioProcessingTapGetStorage(tap)).takeUnretainedValue()
     let buffers = UnsafeMutableAudioBufferListPointer(bufferList)
     guard let buffer = buffers.first, let raw = buffer.mData else { return }
     let count = Int(buffer.mDataByteSize) / MemoryLayout<Float>.size
     guard count > 0 else { return }
-    visualizer.analyzer.ingestRealtime(raw.assumingMemoryBound(to: Float.self), count: count)
+    spectrumTap.analyzer.ingestRealtime(raw.assumingMemoryBound(to: Float.self), count: count)
 }

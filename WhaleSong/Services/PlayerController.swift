@@ -24,8 +24,8 @@ final class PlayerController {
 
     private let player = AVPlayer()
     /// 播放界面打开期间才存在的频谱采集器；关闭时 detach 并丢弃。
-    private(set) var visualizer: AudioVisualizer?
-    private var wantsVisualizer = false
+    private(set) var spectrumTap: AudioSpectrumTap?
+    private var wantsSpectrumTap = false
     private var itemStatusObservation: NSKeyValueObservation?
     private var timeObserverToken: Any?
     private var isSeeking = false
@@ -315,53 +315,53 @@ final class PlayerController {
 
     // MARK: - 频谱
 
-    /// 播放界面打开：为当前条目新建一个 AudioVisualizer；没有条目时等下次播放。
-    func startVisualizer() {
-        wantsVisualizer = true
-        guard visualizer == nil else { return }
+    /// 播放界面打开：为当前条目新建一个 AudioSpectrumTap；没有条目时等下次播放。
+    func startSpectrumTap() {
+        wantsSpectrumTap = true
+        guard spectrumTap == nil else { return }
         guard let item = player.currentItem else { return }
-        observeVisualizerItem(item)
+        observeSpectrumTapItem(item)
     }
 
-    /// 播放界面关闭：摘掉 tap 并丢弃当前 AudioVisualizer。
-    func stopVisualizer() {
-        wantsVisualizer = false
+    /// 播放界面关闭：摘掉 tap 并丢弃当前 AudioSpectrumTap。
+    func stopSpectrumTap() {
+        wantsSpectrumTap = false
         itemStatusObservation?.invalidate()
         itemStatusObservation = nil
-        visualizer?.detach()
-        visualizer = nil
+        spectrumTap?.detach()
+        spectrumTap = nil
     }
 
-    private func discardVisualizer() {
+    private func discardSpectrumTap() {
         itemStatusObservation?.invalidate()
         itemStatusObservation = nil
-        visualizer?.detach()
-        visualizer = nil
+        spectrumTap?.detach()
+        spectrumTap = nil
     }
 
     /// tap 只能在 item 成为 currentItem 且 ready 之后挂载；
     /// 在创建/替换 item 之前设置 audioMix 不会被播放器采用。
-    private func observeVisualizerItem(_ item: AVPlayerItem) {
+    private func observeSpectrumTapItem(_ item: AVPlayerItem) {
         itemStatusObservation?.invalidate()
         itemStatusObservation = item.observe(\.status, options: [.initial, .new]) { [weak self] item, _ in
             guard item.status == .readyToPlay else { return }
             Task { @MainActor [weak self] in
-                self?.installVisualizer(on: item)
+                self?.installSpectrumTap(on: item)
             }
         }
         if item.status == .readyToPlay {
-            installVisualizer(on: item)
+            installSpectrumTap(on: item)
         }
     }
 
-    private func installVisualizer(on item: AVPlayerItem) {
-        guard wantsVisualizer, visualizer == nil, player.currentItem === item else { return }
-        let next = AudioVisualizer()
+    private func installSpectrumTap(on item: AVPlayerItem) {
+        guard wantsSpectrumTap, spectrumTap == nil, player.currentItem === item else { return }
+        let next = AudioSpectrumTap()
         guard next.attach(to: item) else { return }
-        visualizer = next
+        spectrumTap = next
     }
 
-    /// 创建播放条目；tap 由 startVisualizer / ready 观察器在替换后挂载。
+    /// 创建播放条目；tap 由 startSpectrumTap / ready 观察器在替换后挂载。
     private func makeItem(for url: URL) -> AVPlayerItem {
         let asset = AVURLAsset(url: url)
         return AVPlayerItem(asset: asset)
@@ -374,7 +374,7 @@ final class PlayerController {
         currentTrack = nil
         isPreparingTrack = false
         player.replaceCurrentItem(with: nil)
-        discardVisualizer()
+        discardSpectrumTap()
         player.pause()
         isPlaying = false
         currentTime = 0
@@ -396,7 +396,7 @@ final class PlayerController {
             currentTrack = nil
             isPreparingTrack = false
             player.replaceCurrentItem(with: nil)
-            discardVisualizer()
+            discardSpectrumTap()
             player.pause()
             isPlaying = false
             currentTime = 0
@@ -475,12 +475,12 @@ final class PlayerController {
 
     private func startPlayback(url: URL) {
         let item = makeItem(for: url)
-        if wantsVisualizer {
-            discardVisualizer()
+        if wantsSpectrumTap {
+            discardSpectrumTap()
         }
         player.replaceCurrentItem(with: item)
-        if wantsVisualizer {
-            observeVisualizerItem(item)
+        if wantsSpectrumTap {
+            observeSpectrumTapItem(item)
         }
         player.volume = Float(volume)
         player.isMuted = isMuted
