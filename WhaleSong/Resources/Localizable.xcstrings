@@ -1,6 +1,17 @@
 {
   "sourceLanguage" : "zh-Hans",
   "strings" : {
+    "修复当前曲目的乱码元数据" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repair garbled metadata for the current track"
+          }
+        }
+      }
+    },
     "修复歌曲元数据" : {
       "extractionState" : "manual",
       "localizations" : {
