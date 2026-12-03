@@ -14,18 +14,6 @@ struct ContentView: View {
     @Environment(NowPlayingController.self) private var nowPlaying
     @Environment(AudioSessionController.self) private var audioSession
     @Environment(\.modelContext) private var modelContext
-    @Environment(\.openWindow) private var openWindow
-
-
-    /// 处理访达双击 / Open With 送进来的音频文件：导入后直接播放
-    private func handleOpenedFiles(_ urls: [URL]) {
-        guard !urls.isEmpty else { return }
-        Task { @MainActor in
-            let tracks = await importer.importFiles(urls)
-            guard !tracks.isEmpty else { return }
-            player.play(list: tracks, startAt: 0)
-        }
-    }
 
     /// 进入播放界面时隐藏顶部工具栏、窗口标题和副标题，退出时恢复
     private func setPlaybackChromeHidden(_ hidden: Bool) {
@@ -144,20 +132,11 @@ struct ContentView: View {
                     .allowsHitTesting(false)
             }
         }
-        .onAppear {
-            // 供 AppDelegate 在「关闭所有窗口后点 Dock 图标」时重建主窗口
-            WindowOpener.shared.openMainWindow = { openWindow(id: "main") }
-            // 启动前缓存的「用本 App 打开」文件
-            handleOpenedFiles(OpenFileCoordinator.shared.take())
-        }
         .onReceive(NotificationCenter.default.publisher(for: .toggleQueueSidebar)) { _ in
             showQueue.toggle()
         }
         .onReceive(NotificationCenter.default.publisher(for: .showAllTracks)) { _ in
             selection = .library(.all)
-        }
-        .onReceive(NotificationCenter.default.publisher(for: .openAudioFiles)) { _ in
-            handleOpenedFiles(OpenFileCoordinator.shared.take())
         }
         .overlay {
             ZStack {

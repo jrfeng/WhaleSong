@@ -116,6 +116,5 @@ ditto -c -k --keepParent build/WhaleSong.app build/WhaleSong-X.Y.zip
 | 测试宿主进程残留 | `pkill -f "DerivedData.*WhaleSong.app"` |
 | 资料库看起来空了 | 检查 `~/Library/Application Support/WhaleSong/`；`StoreLocation` 会迁移旧目录 |
 | 曲目数比预期少 / 文件夹对不上 | 可能同时跑了两个不同构建的实例（例如 Xcode DerivedData 里的旧 build 和 `build/` 里的新 build）写同一个 store，模型 schema 不一致会互相打架。只保留一个实例；必要时从 `~/Library/Application Support/WhaleSong` 的备份恢复 |
-| 访达双击不播放 | `Info.plist` 的 `CFBundleDocumentTypes`、`AppDelegate.application(_:open:)`、`OpenFileCoordinator` 三处都要在 |
 | 控制中心显示 ±10 秒按钮 | `NowPlayingController` 里 `skipForward/skipBackward` 必须显式 `isEnabled = false` |
 | 播放界面顶部出现「隐藏侧栏」按钮 | 不要在播放界面用导航栏 toolbar item；见 decisions.md |

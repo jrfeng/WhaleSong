@@ -40,8 +40,6 @@ Utilities/        无状态工具与轻量协调器
   ├─ ArtworkPalette       封面主色提取
   ├─ Formatting           时间/字节/采样率格式化
   ├─ PlayerBarMetrics     播放条高度环境值、ListBottomSpacer、通知名
-  ├─ WindowOpener         AppDelegate 重开主窗口的回调
-  ├─ OpenFileCoordinator  访达打开文件的暂存与通知
   └─ AppLanguage          语言选择（重启生效）
 ```
 
@@ -109,8 +107,7 @@ Utilities/        无状态工具与轻量协调器
 | 文件 | 职责 |
 |---|---|
 | `WhaleSong/WhaleSongApp.swift` | `@main`、`ModelContainer`、依赖装配、场景/命令 |
-| `WhaleSong/AppDelegate.swift` | Dock 重开、`application(_:open:)` |
-| `WhaleSong/Views/ContentView.swift` | 主窗口骨架、chrome 隐藏、打开文件处理 |
+| `WhaleSong/Views/ContentView.swift` | 主窗口骨架、chrome 隐藏 |
 | `WhaleSong/Views/NowPlayingView.swift` | 播放界面、关闭按钮、Esc、队列面板、极光 |
 | `WhaleSong/Views/AudioVisualizer/` | 频谱视图与 7 种样式渲染器（每样式一个类型）、环形频谱、`SpectrumLevelsModel` |
 | `WhaleSong/Services/PlayerController.swift` | 播放核心（最复杂的文件） |

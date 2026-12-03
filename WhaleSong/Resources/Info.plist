@@ -6,28 +6,6 @@
 	<string>zh-Hans</string>
 	<key>CFBundleDisplayName</key>
 	<string>Whale Song</string>
-	<key>CFBundleDocumentTypes</key>
-	<array>
-		<dict>
-			<key>CFBundleTypeName</key>
-			<string>Audio File</string>
-			<key>CFBundleTypeRole</key>
-			<string>Viewer</string>
-			<key>LSHandlerRank</key>
-			<string>Alternate</string>
-			<key>LSItemContentTypes</key>
-			<array>
-				<string>public.audio</string>
-				<string>public.mp3</string>
-				<string>public.mpeg-4-audio</string>
-				<string>com.apple.m4a-audio</string>
-				<string>org.xiph.flac</string>
-				<string>public.aiff-audio</string>
-				<string>com.microsoft.waveform-audio</string>
-				<string>com.apple.coreaudio-format</string>
-			</array>
-		</dict>
-	</array>
 	<key>CFBundleExecutable</key>
 	<string>WhaleSong</string>
 	<key>CFBundleIconFile</key>

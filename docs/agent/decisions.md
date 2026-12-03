@@ -4,15 +4,15 @@
 
 ## 一、已定决策
 
-### 1. 主窗口用 `WindowGroup`
-- 曾经改成 `Window` 做单实例（去掉 ⌘N），后来用户要求改回 `WindowGroup`。
-- 现状：`WhaleSongApp` 中 `WindowGroup("Whale Song", id: "main")`；可以开多个窗口。
-- 不要擅自改回 `Window`。
+### 1. 主窗口用单实例 `Window`
+- 现状：`WhaleSongApp` 中 `Window("Whale Song", id: "main")`；单窗口，不再支持 ⌘N 新建窗口。
+- 关闭窗口后点 Dock 图标由 SwiftUI 恢复主窗口（用户实测）。
+- 不要改回 `WindowGroup`，除非重新确认多窗口需求。
 
 ### 2. 播放界面是主窗口内 overlay，不是独立窗口
 - 曾实现过独立 `Window` + `runModal` + 隐藏主窗口，用户要求回到主窗口内。
 - 现状：`ContentView` 的 `.overlay`；打开时隐藏窗口工具栏/标题/副标题（0.3s 守护任务保持），关闭时恢复。
-- 相关：窗口查找用 identifier 前缀 `main`（`WindowGroup` 下实际是 `main-AppWindow-1`），不要精确匹配 `"main"`。
+- 相关：窗口查找不要写死具体 identifier；优先用标题或 `main` 前缀匹配。
 
 ### 3. 播放界面的关闭按钮
 - 顶部居中、液态玻璃圆形（44×44，`glassEffect(.regular.interactive(), in: .circle)`，旧系统回退材质）。
@@ -176,10 +176,6 @@
 - 选择记在 `LibraryFolder.includesSubfolders`（默认 true），重新扫描沿用同一选择。
 - 用 `NSAlert` + accessory view 直接在 `LibraryImporter` 里询问，因为导入入口有工具栏、菜单、拖拽三处。
 
-### 12. 访达打开文件
-- `Info.plist` 注册 `CFBundleDocumentTypes`；`AppDelegate.application(_:open:)` 交给 `OpenFileCoordinator`；`ContentView` 消费后 `LibraryImporter.importFiles` 再播放。
-- 启动前收到的事件会暂存，等主界面 `onAppear` 再处理。
-
 ## 二、被否决 / 已撤销的方向（不要再提）
 
 | 方向 | 原因 |
@@ -187,6 +183,7 @@
 | 主窗口跟随封面取色 | 影响面大，用户要求撤销 |
 | 自绘列表/侧栏选中态 | 丢系统交互（方向键、⌘A、Shift 选择） |
 | 独立播放窗口（含模态 `runModal`） | 用户要求回到主窗口内 overlay |
+| 访达打开外部音频文件 | 已移除；避免无效的 `CFBundleDocumentTypes` 注册和无窗口事件处理 |
 | 鲸鱼图标（尾鳍版、侧视鲸版） | 用户觉得丑 |
 | 星尘粒子频谱 | 效果不好，已删除 |
 | 导航栏返回按钮（`ToolbarItemPlacement.navigation`） | 会带出系统「隐藏侧栏」按钮 |

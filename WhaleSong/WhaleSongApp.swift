@@ -4,7 +4,6 @@ import SwiftUI
 
 @main
 struct WhaleSongApp: App {
-    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     private let container: ModelContainer
     @State private var player: PlayerController
     @State private var importer: LibraryImporter
@@ -42,7 +41,7 @@ struct WhaleSongApp: App {
     }
 
     var body: some Scene {
-        WindowGroup("Whale Song", id: "main") {
+        Window("Whale Song", id: "main") {
             ContentView()
                 .modelContainer(container)
                 .environment(player)

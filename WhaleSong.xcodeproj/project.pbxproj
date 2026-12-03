@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		6E09DB653374E695E27008F6 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B5020D79C81706C9BF1E0A1 /* AppDelegate.swift */; };
 		207A652A43770042AE718E9F /* Enums.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3EFAD07E7BADA192E25AE55 /* Enums.swift */; };
 		8A5DEEBE5749C411C14120BF /* LibraryFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB3027563EE51770B89439CE /* LibraryFolder.swift */; };
 		0645757A8B81B63EB17BAE6C /* Playlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE9A3A25E3E51B27198D416A /* Playlist.swift */; };
@@ -28,11 +27,9 @@
 		4E0295618474347B25B11F21 /* ArtworkPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BD7DA761B9381F639500CC2 /* ArtworkPalette.swift */; };
 		6D94CCA65E81A520E5973B5D /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A139748580F151165344FAA /* Formatting.swift */; };
 		B581E7C1CB2C0BD830B50545 /* MetadataTextRepair.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEC93CE23166F5C216885FA3 /* MetadataTextRepair.swift */; };
-		13E786B74E00A6191D982224 /* OpenFileCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCDC6A6FF2F4B368E79732F2 /* OpenFileCoordinator.swift */; };
 		C17929D6F4CB4518FD8FCAF8 /* PlayerBarMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC65E957CEEDED2541BFF2BD /* PlayerBarMetrics.swift */; };
 		9E708CEE161B6E66F163C8DF /* StoreLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 480AD6668119421775A5761D /* StoreLocation.swift */; };
 		2EE0627DB8B0B7A65A8CEEBC /* VolumeLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F9EA87DB1DF201C649BB004 /* VolumeLocator.swift */; };
-		18C921F4A22A21BBAA47CAA3 /* WindowOpener.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6BCF6EE9FA38EA45C003F4E /* WindowOpener.swift */; };
 		CAC9C48B86B058FC3622CB56 /* AlbumBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05790D972B7C7495E3F465E0 /* AlbumBrowserView.swift */; };
 		7C43CA6487454A9118B5EDFD /* ArtistBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9758C1617A7DE3298388E055 /* ArtistBrowserView.swift */; };
 		81DA580B749BC32D7EC577BD /* AudioSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CEEC12C57C4B81B5F99A0F9 /* AudioSettingsView.swift */; };
@@ -80,7 +77,6 @@
 /* Begin PBXFileReference section */
 		84337AD8D27FCD69AF2C4FC2 /* WhaleSong.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WhaleSong.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B5A2BEBE86215B3F6D160426 /* WhaleSongTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WhaleSongTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		5B5020D79C81706C9BF1E0A1 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		F3EFAD07E7BADA192E25AE55 /* Enums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Enums.swift; sourceTree = "<group>"; };
 		CB3027563EE51770B89439CE /* LibraryFolder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryFolder.swift; sourceTree = "<group>"; };
 		FE9A3A25E3E51B27198D416A /* Playlist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Playlist.swift; sourceTree = "<group>"; };
@@ -101,11 +97,9 @@
 		3BD7DA761B9381F639500CC2 /* ArtworkPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkPalette.swift; sourceTree = "<group>"; };
 		5A139748580F151165344FAA /* Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatting.swift; sourceTree = "<group>"; };
 		BEC93CE23166F5C216885FA3 /* MetadataTextRepair.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetadataTextRepair.swift; sourceTree = "<group>"; };
-		FCDC6A6FF2F4B368E79732F2 /* OpenFileCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenFileCoordinator.swift; sourceTree = "<group>"; };
 		BC65E957CEEDED2541BFF2BD /* PlayerBarMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerBarMetrics.swift; sourceTree = "<group>"; };
 		480AD6668119421775A5761D /* StoreLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreLocation.swift; sourceTree = "<group>"; };
 		3F9EA87DB1DF201C649BB004 /* VolumeLocator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolumeLocator.swift; sourceTree = "<group>"; };
-		E6BCF6EE9FA38EA45C003F4E /* WindowOpener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowOpener.swift; sourceTree = "<group>"; };
 		05790D972B7C7495E3F465E0 /* AlbumBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumBrowserView.swift; sourceTree = "<group>"; };
 		9758C1617A7DE3298388E055 /* ArtistBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtistBrowserView.swift; sourceTree = "<group>"; };
 		6CEEC12C57C4B81B5F99A0F9 /* AudioSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSettingsView.swift; sourceTree = "<group>"; };
@@ -184,7 +178,6 @@
 				329BAEBF2C29C4260D14731F /* Services */,
 				B980B8213EBE67D8A3ED25B5 /* Utilities */,
 				706B706DB7DE51703ABA72A9 /* Views */,
-				5B5020D79C81706C9BF1E0A1 /* AppDelegate.swift */,
 				7D339D13BD66E3E91AD9BD46 /* WhaleSongApp.swift */,
 			);
 			path = WhaleSong;
@@ -245,11 +238,9 @@
 				3BD7DA761B9381F639500CC2 /* ArtworkPalette.swift */,
 				5A139748580F151165344FAA /* Formatting.swift */,
 				BEC93CE23166F5C216885FA3 /* MetadataTextRepair.swift */,
-				FCDC6A6FF2F4B368E79732F2 /* OpenFileCoordinator.swift */,
 				BC65E957CEEDED2541BFF2BD /* PlayerBarMetrics.swift */,
 				480AD6668119421775A5761D /* StoreLocation.swift */,
 				3F9EA87DB1DF201C649BB004 /* VolumeLocator.swift */,
-				E6BCF6EE9FA38EA45C003F4E /* WindowOpener.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -405,7 +396,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				6E09DB653374E695E27008F6 /* AppDelegate.swift in Sources */,
 				207A652A43770042AE718E9F /* Enums.swift in Sources */,
 				8A5DEEBE5749C411C14120BF /* LibraryFolder.swift in Sources */,
 				0645757A8B81B63EB17BAE6C /* Playlist.swift in Sources */,
@@ -426,11 +416,9 @@
 				4E0295618474347B25B11F21 /* ArtworkPalette.swift in Sources */,
 				6D94CCA65E81A520E5973B5D /* Formatting.swift in Sources */,
 				B581E7C1CB2C0BD830B50545 /* MetadataTextRepair.swift in Sources */,
-				13E786B74E00A6191D982224 /* OpenFileCoordinator.swift in Sources */,
 				C17929D6F4CB4518FD8FCAF8 /* PlayerBarMetrics.swift in Sources */,
 				9E708CEE161B6E66F163C8DF /* StoreLocation.swift in Sources */,
 				2EE0627DB8B0B7A65A8CEEBC /* VolumeLocator.swift in Sources */,
-				18C921F4A22A21BBAA47CAA3 /* WindowOpener.swift in Sources */,
 				CAC9C48B86B058FC3622CB56 /* AlbumBrowserView.swift in Sources */,
 				7C43CA6487454A9118B5EDFD /* ArtistBrowserView.swift in Sources */,
 				81DA580B749BC32D7EC577BD /* AudioSettingsView.swift in Sources */,

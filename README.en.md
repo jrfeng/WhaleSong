@@ -44,7 +44,7 @@ Requires macOS 14 or later.
 
 **Library**
 
-- Drag a folder onto the window, use *Import Music Folder* from the toolbar, or double-click an audio file in Finder; if the folder has subfolders, Whale Song asks whether to include them first, with a *Merge folders* option to either merge them into the current folder or create one folder entry per subfolder
+- Drag a folder onto the window or use *Import Music Folder* from the toolbar; if the folder has subfolders, Whale Song asks whether to include them first, with a *Merge folders* option to either merge them into the current folder or create one folder entry per subfolder
 - Recursive folder scanning with path-based deduplication; rescan and mark missing files, delete records without touching the files
 - Reads title, artist, album, genre, composer, year, track number, duration, sample rate, channels, bitrate, and embedded artwork
 - iCloud Drive support: cloud-only files get a badge and are downloaded before playback, turning into a green checkmark once local; music folders stored in iCloud show a cloud-drive badge in the sidebar

@@ -452,64 +452,6 @@ final class LibraryImporter {
         }
     }
 
-    /// 导入指定的音频文件（访达双击打开时用），返回对应曲目（按传入顺序）
-    @discardableResult
-    func importFiles(_ urls: [URL]) async -> [Track] {
-        guard !urls.isEmpty, !isImporting else { return [] }
-        isImporting = true
-        defer { isImporting = false }
-
-        var existing = (try? context.fetch(FetchDescriptor<Track>())) ?? []
-        var pathIndex: [String: Track] = [:]
-        for track in existing {
-            pathIndex[canonicalPath(track.filePath)] = track
-        }
-
-        var result: [Track] = []
-        for url in urls {
-            if cancelRequested { break }
-            let path = canonicalPath(url.path)
-            var isDir: ObjCBool = false
-            guard FileManager.default.fileExists(atPath: path, isDirectory: &isDir), !isDir.boolValue else { continue }
-
-            if let existingTrack = pathIndex[path] {
-                result.append(existingTrack)
-                continue
-            }
-
-            guard let meta = await AudioMetadataReader.read(url: URL(fileURLWithPath: path)) else { continue }
-            let parent = URL(fileURLWithPath: path).deletingLastPathComponent()
-            let folder = findOrCreateFolder(path: canonicalPath(parent.path), name: parent.lastPathComponent)
-            let track = Track(
-                title: meta.title,
-                artist: meta.artist,
-                album: meta.album,
-                genre: meta.genre,
-                composer: meta.composer,
-                year: meta.year,
-                trackNumber: meta.trackNumber,
-                discNumber: meta.discNumber,
-                duration: meta.duration,
-                fileSize: meta.fileSize,
-                fileFormat: meta.fileFormat,
-                sampleRate: meta.sampleRate,
-                channels: meta.channels,
-                bitrate: meta.bitrate,
-                filePath: path,
-                artworkData: meta.artworkData
-            )
-            track.folder = folder
-            folder.tracks.append(track)
-            context.insert(track)
-            pathIndex[path] = track
-            existing.append(track)
-            result.append(track)
-        }
-
-        try? context.save()
-        return result
-    }
-
     /// 拖拽文件夹到窗口时导入
     func importURLs(_ urls: [URL]) {
         let directories = urls.filter { url in

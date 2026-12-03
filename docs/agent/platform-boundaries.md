@@ -37,14 +37,13 @@ python3 Tools/check_platform_boundaries.py
 
 | 能力 | 文件 | 移动端替代 |
 |---|---|---|
-| App 入口 / 场景 / 命令 | `WhaleSongApp.swift`、`AppDelegate.swift` | SwiftUI iOS App 入口 |
+| App 入口 / 场景 / 命令 | `WhaleSongApp.swift` | SwiftUI iOS App 入口 |
 | 主窗口 / 侧栏 / 播放界面 / 设置 | `Views/` | 独立的移动端 UI |
 | 文件选择、目录扫描、导入 | `LibraryImporter.swift` | Files document picker + security-scoped bookmark |
 | 元数据 / 封面 | `AudioMetadataReader.swift`、`FileIconArtwork.swift`、`ArtworkProcessor` | AVFoundation + UIImage / ImageIO |
 | 音频设备 / 音量 / 打断 | `AudioSessionController.swift` | `AVAudioSession` |
 | 系统“正在播放” | `NowPlayingController.swift` | `MPNowPlayingInfoCenter` + 远程命令（可复用 MediaPlayer 部分） |
 | 网络卷 | `VolumeLocator.swift` | 基本不适用，改用 Files / iCloud |
-| 窗口与文件打开 | `WindowOpener.swift`、`OpenFileCoordinator.swift` | iOS scene / `.fileImporter` |
 | 语言切换 | `AppLanguage.swift` | iOS 跟随系统，通常不需要 |
 | 封面主色 | `ArtworkPalette.swift` | CoreGraphics / UIImage 版本 |
 
