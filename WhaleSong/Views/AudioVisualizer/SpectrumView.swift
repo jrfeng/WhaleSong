@@ -35,6 +35,7 @@ struct SpectrumView: View {
         .frame(maxWidth: .infinity)
         .frame(height: 40)
         .onAppear { model.attach(analyzer) }
+        .onChange(of: ObjectIdentifier(analyzer)) { _, _ in model.attach(analyzer) }
         .onDisappear { model.detach() }
     }
 }

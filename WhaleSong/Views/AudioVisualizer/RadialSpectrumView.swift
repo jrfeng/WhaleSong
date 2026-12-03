@@ -40,6 +40,7 @@ struct RadialSpectrumView: View {
         .frame(width: side * 2, height: side * 2)
         .allowsHitTesting(false)
         .onAppear { model.attach(analyzer) }
+        .onChange(of: ObjectIdentifier(analyzer)) { _, _ in model.attach(analyzer) }
         .onDisappear { model.detach() }
     }
 

@@ -70,11 +70,11 @@
 - 原来用 App 级 `NSEvent.addLocalMonitorForEvents(.mouseMoved)`，指针在 App 的任意窗口/区域移动都会唤出关闭按钮和控制区。
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
-### 33. 频谱 tap 只在播放界面打开期间存在
-- `AudioSpectrumTap` 封装一次播放界面会话：`attach` 时挂 `MTAudioProcessingTap`，`detach` 后直接丢弃，不复用实例。
-- `PlayerController.startSpectrumTap()` / `stopSpectrumTap()` 由 `NowPlayingView` 的 onAppear / onDisappear 调用；关闭播放界面后不再读取 PCM，也不跑 FFT。
-- tap 必须在 item 成为 `currentItem` 且 `readyToPlay` 之后挂载；在 `replaceCurrentItem` 之前设置 `audioMix` 不会被采用。
-- 切歌时先 detach 旧 spectrumTap，再对新 item 的 ready 状态挂新的；界面通过 `player.spectrumTap?.analyzer` 读取，未挂载时显示占位。
+### 33. 频谱 tap 常驻 item，只在播放界面可见时分析
+- 每个 `AVPlayerItem` 创建时由 `AudioSpectrumTap` 挂好 `MTAudioProcessingTap`，避免播放中改 `audioMix` 导致进入/退出播放界面时卡顿。
+- `NowPlayingView` 的 onAppear / onDisappear 只调用 `startSpectrumTap()` / `stopSpectrumTap()` 切换分析开关；关闭后 tap 仍在，但不拷贝 PCM、不跑 FFT。
+- 切歌时新 item 创建时挂新 tap，旧 tap 只停用、不摘 `audioMix`，随旧 item 释放；`SpectrumView` 在 analyzer 变化时重新 attach 电平模型。
+- 在 `replaceCurrentItem` 之前设置 `audioMix` 需要 item 已经进入播放管线；当前做法是创建 item 时设置，避免运行中重配。
 
 ### 32. 排序偏好的存储位置
 - 固定选项卡的排序字段和方向存 `UserDefaults`：

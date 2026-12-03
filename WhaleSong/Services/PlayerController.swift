@@ -23,10 +23,9 @@ final class PlayerController {
     // 播放顺序（随机模式下是索引重排）
 
     private let player = AVPlayer()
-    /// 播放界面打开期间才存在的频谱采集器；关闭时 detach 并丢弃。
+    /// 当前 item 的频谱采集器；tap 常驻 item，播放界面关闭时只停用分析。
     private(set) var spectrumTap: AudioSpectrumTap?
-    private var wantsSpectrumTap = false
-    private var itemStatusObservation: NSKeyValueObservation?
+    private var wantsSpectrumAnalysis = false
     private var timeObserverToken: Any?
     private var isSeeking = false
     /// 「下一首播放」指定的一次性曲目
@@ -315,56 +314,35 @@ final class PlayerController {
 
     // MARK: - 频谱
 
-    /// 播放界面打开：为当前条目新建一个 AudioSpectrumTap；没有条目时等下次播放。
+    /// 播放界面打开：开始分析当前 item 的 PCM。
     func startSpectrumTap() {
-        wantsSpectrumTap = true
-        guard spectrumTap == nil else { return }
-        guard let item = player.currentItem else { return }
-        observeSpectrumTapItem(item)
+        wantsSpectrumAnalysis = true
+        spectrumTap?.setActive(true)
     }
 
-    /// 播放界面关闭：摘掉 tap 并丢弃当前 AudioSpectrumTap。
+    /// 播放界面关闭：停止分析，但保留 tap，避免修改 audioMix 造成卡顿。
     func stopSpectrumTap() {
-        wantsSpectrumTap = false
-        itemStatusObservation?.invalidate()
-        itemStatusObservation = nil
-        spectrumTap?.detach()
-        spectrumTap = nil
+        wantsSpectrumAnalysis = false
+        spectrumTap?.setActive(false)
     }
 
     private func discardSpectrumTap() {
-        itemStatusObservation?.invalidate()
-        itemStatusObservation = nil
         spectrumTap?.detach()
         spectrumTap = nil
     }
 
-    /// tap 只能在 item 成为 currentItem 且 ready 之后挂载；
-    /// 在创建/替换 item 之前设置 audioMix 不会被播放器采用。
-    private func observeSpectrumTapItem(_ item: AVPlayerItem) {
-        itemStatusObservation?.invalidate()
-        itemStatusObservation = item.observe(\.status, options: [.initial, .new]) { [weak self] item, _ in
-            guard item.status == .readyToPlay else { return }
-            Task { @MainActor [weak self] in
-                self?.installSpectrumTap(on: item)
-            }
-        }
-        if item.status == .readyToPlay {
-            installSpectrumTap(on: item)
-        }
-    }
-
-    private func installSpectrumTap(on item: AVPlayerItem) {
-        guard wantsSpectrumTap, spectrumTap == nil, player.currentItem === item else { return }
-        let next = AudioSpectrumTap()
-        guard next.attach(to: item) else { return }
-        spectrumTap = next
-    }
-
-    /// 创建播放条目；tap 由 startSpectrumTap / ready 观察器在替换后挂载。
+    /// 创建播放条目时顺手挂 tap；不修改正在播放的 item.audioMix。
     private func makeItem(for url: URL) -> AVPlayerItem {
         let asset = AVURLAsset(url: url)
-        return AVPlayerItem(asset: asset)
+        let item = AVPlayerItem(asset: asset)
+        let next = AudioSpectrumTap()
+        if next.attach(to: item, asset: asset) {
+            // 旧 tap 只停用、不摘 audioMix，避免播放器重配；它会随旧 item 一起释放
+            spectrumTap?.setActive(false)
+            spectrumTap = next
+            next.setActive(wantsSpectrumAnalysis)
+        }
+        return item
     }
 
     func clearQueue() {
@@ -475,13 +453,7 @@ final class PlayerController {
 
     private func startPlayback(url: URL) {
         let item = makeItem(for: url)
-        if wantsSpectrumTap {
-            discardSpectrumTap()
-        }
         player.replaceCurrentItem(with: item)
-        if wantsSpectrumTap {
-            observeSpectrumTapItem(item)
-        }
         player.volume = Float(volume)
         player.isMuted = isMuted
 

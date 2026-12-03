@@ -1,10 +1,10 @@
 import AVFoundation
 import Foundation
 
-/// 一次播放界面会话的频谱采集器。
+/// 每个播放条目一个频谱采集器。
 ///
-/// 打开播放界面时创建并 `attach`，关闭时 `detach` 后直接丢弃；
-/// 不复用实例，避免处理二次挂载。音频 tap 的实时回调在这里，
+/// tap 在 item 创建时挂好，避免播放中改 `audioMix` 造成卡顿；
+/// 播放界面关闭时只停用分析，不摘 tap。切歌或清空队列时 detach 并丢弃。
 /// FFT 与电平计算仍由 `SpectrumAnalyzer` 完成。
 final class AudioSpectrumTap: @unchecked Sendable {
     let analyzer = SpectrumAnalyzer()
@@ -13,12 +13,26 @@ final class AudioSpectrumTap: @unchecked Sendable {
     private var tap: MTAudioProcessingTap?
     private var didAttach = false
     private var didDetach = false
+    /// 由播放界面可见性控制：关闭时保留 tap（避免改 audioMix 造成卡顿），但不再拷贝 PCM。
+    private var isActive = false
+    private let realtimeLock = UnsafeMutablePointer<os_unfair_lock>.allocate(capacity: 1)
+
+    init() {
+        realtimeLock.initialize(to: os_unfair_lock())
+    }
+
+    deinit {
+        item?.audioMix = nil
+        analyzer.stop()
+        realtimeLock.deinitialize(count: 1)
+        realtimeLock.deallocate()
+    }
 
     /// 把 tap 挂到当前播放条目上；只允许成功调用一次。
     @discardableResult
-    func attach(to item: AVPlayerItem) -> Bool {
+    func attach(to item: AVPlayerItem, asset: AVURLAsset? = nil) -> Bool {
         guard !didAttach, !didDetach, tap == nil else { return false }
-        guard let asset = item.asset as? AVURLAsset,
+        guard let asset = asset ?? item.asset as? AVURLAsset,
               let track = asset.tracks(withMediaType: .audio).first else { return false }
         didAttach = true
 
@@ -52,24 +66,45 @@ final class AudioSpectrumTap: @unchecked Sendable {
 
         self.item = item
         self.tap = tap
-        analyzer.start()
+        setActive(false)
         return true
+    }
+
+    func isAttached(to item: AVPlayerItem) -> Bool {
+        self.item === item
+    }
+
+    /// 播放界面打开/关闭时切换分析，不修改 item.audioMix，避免音频管线重配。
+    func setActive(_ active: Bool) {
+        os_unfair_lock_lock(realtimeLock)
+        isActive = active
+        os_unfair_lock_unlock(realtimeLock)
+        if active {
+            analyzer.start()
+        } else {
+            analyzer.stop()
+        }
+    }
+
+    /// 实时回调进来后先看播放界面是否可见；不可见就完全不拷贝 PCM。
+    func ingestRealtime(_ samples: UnsafePointer<Float>, count: Int) {
+        guard count > 0, os_unfair_lock_trylock(realtimeLock) else { return }
+        let active = isActive
+        os_unfair_lock_unlock(realtimeLock)
+        guard active else { return }
+        analyzer.ingestRealtime(samples, count: count)
     }
 
     /// 摘掉 tap 并停止分析；调用后此实例不再复用。
     func detach() {
         guard !didDetach else { return }
         didDetach = true
+        setActive(false)
         item?.audioMix = nil
         item = nil
         tap = nil
-        analyzer.stop()
     }
 
-    deinit {
-        item?.audioMix = nil
-        analyzer.stop()
-    }
 }
 
 // MARK: - Tap 回调
@@ -102,5 +137,5 @@ private let spectrumTapProcess: MTAudioProcessingTapProcessCallback = { tap, num
     guard let buffer = buffers.first, let raw = buffer.mData else { return }
     let count = Int(buffer.mDataByteSize) / MemoryLayout<Float>.size
     guard count > 0 else { return }
-    spectrumTap.analyzer.ingestRealtime(raw.assumingMemoryBound(to: Float.self), count: count)
+    spectrumTap.ingestRealtime(raw.assumingMemoryBound(to: Float.self), count: count)
 }
