@@ -78,7 +78,7 @@ Utilities/        无状态工具与轻量协调器
 ## 5. 窗口结构
 
 - 主窗口：`WindowGroup("Whale Song", id: "main")`，单内容 `ContentView`
-- 设置：`Settings` 场景，`SettingsView` 五个标签页（通用/播放/资料库/音频/关于）
+- 设置：`Settings` 场景，`SettingsView` 四个标签页（通用/资料库/音频/关于）
 - 播放界面：**不是独立窗口**，是 `ContentView` 里的 `.overlay`；打开时临时隐藏窗口工具栏/标题/副标题
 - 播放条：`ContentView` 底部 `.overlay(alignment: .bottom)`，macOS 26+ 用 `glassEffect`
 
@@ -92,6 +92,8 @@ Utilities/        无状态工具与轻量协调器
 | 频谱样式 | `player.spectrumStyle` |
 | 界面语言 | `app.language` + Foundation 的 `AppleLanguages`（重启生效） |
 | 音频设置 | `AudioSessionController` 内的 keys（打断自动暂停/恢复等） |
+| 歌单/文件夹排序偏好 | `Playlist.usesDefaultOrder/sortKeyRaw/sortAscending`、`LibraryFolder.sortKeyRaw/sortAscending`（SwiftData） |
+| 固定选项卡排序偏好 | `UserDefaults`：`trackSort.<selection.id>.key` / `.ascending` |
 
 旧版本（NutMusic / MusicPlayer）的资料库由 `StoreLocation.migrateLegacyStoreIfNeeded` 一次性搬入新目录。
 
@@ -115,3 +117,54 @@ Utilities/        无状态工具与轻量协调器
 | `WhaleSong/Services/LibraryImporter.swift` | 导入/重扫/去重/丢失标记 |
 | `WhaleSong/Utilities/StoreLocation.swift` | 路径与迁移 |
 | `Tools/generate_project.py` | 工程生成（新增文件必须重跑） |
+
+
+## 9. 歌单内歌曲顺序与排序偏好
+
+**歌单里歌曲的顺序没有单独的排序字段，唯一来源是：**
+
+```swift
+// WhaleSong/Models/Playlist.swift
+var trackIDs: [UUID]
+```
+
+- SwiftData 的 to-many 关系顺序不稳定，所以不要依赖 `playlist.tracks` 的顺序
+- `trackIDs` 同时是播放和显示的唯一次序来源
+- `Playlist.append` / `remove` / `move(fromOffsets:toOffset:)` 都直接修改这个数组
+- 列表拖拽排序最终调用 `move`，把新顺序写回 `trackIDs`
+
+### 容易混淆的 `sortOrder`
+
+```swift
+/// 侧栏「歌单」里的排序，越小越靠前
+var sortOrder: Int = 0
+```
+
+`Playlist.sortOrder` 控制的是**侧栏中多个歌单之间的顺序**，与歌单内部歌曲顺序无关。
+
+### 显示逻辑
+
+`TrackListView.baseTracks` 对 `.playlist` 分支按 `trackIDs` 取出曲目：
+
+```swift
+playlist.trackIDs.compactMap { byID[$0] }
+```
+
+随后 `visibleTracks` 根据 `usesPlaylistOrder` 决定：
+
+- `true`：保持 `trackIDs` 的手动顺序
+- `false`：按 `sortKey` + `ascending` 重新排序
+
+### 排序偏好字段
+
+```swift
+// Playlist
+var usesDefaultOrder: Bool = true   // 是否使用 trackIDs 的手动顺序
+var sortKeyRaw: String?             // 其他排序字段
+var sortAscending: Bool = true      // 方向
+```
+
+- 歌单/文件夹：偏好随模型存 SwiftData，可动态增删
+- 固定选项卡（全部曲目、收藏、最近添加、最常播放）：按 selection 存 `UserDefaults`
+- 专辑/艺术家：所有专辑共用一套 key，所有艺术家共用另一套 key
+- 歌单 JSON 导出会带上这三个字段；旧文件缺字段时保持默认

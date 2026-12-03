@@ -12,7 +12,7 @@ final class Playlist {
     var modifiedAt: Date
     var trackIDs: [UUID]
     var accentIndex: Int   // 用于封面的配色索引
-    /// 侧栏「歌单」里的排序，越小越靠前
+    /// 侧栏「歌单」之间的排序，越小越靠前；不是歌单内歌曲顺序
     var sortOrder: Int = 0
     /// 歌单内列表的排序偏好（默认按歌单手动顺序）
     var usesDefaultOrder: Bool = true
