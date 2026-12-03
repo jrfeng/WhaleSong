@@ -6,31 +6,25 @@ import UniformTypeIdentifiers
 /// 侧边栏歌单行
 struct SidebarPlaylistRow: View {
     let playlist: Playlist
-    var iconColor: Color = .accentColor
 
     var body: some View {
-        Text(Image(nsImage: SymbolImage.raster("music.note.list"))).foregroundColor(iconColor).baselineOffset(SymbolImage.baselineOffset(for: "music.note.list"))
-            + Text(verbatim: "  ")
-            + Text(playlist.name)
+        Label(playlist.name, systemImage: "music.note.list")
     }
 }
 
 /// 侧边栏文件夹行
 struct SidebarFolderRow: View {
     let folder: LibraryFolder
-    var iconColor: Color = .accentColor
 
     /// 图标只在路径变化时算一次：`body` 里不能做磁盘 I/O，也不能读写 @Observable 缓存，
     /// 否则 Mission Control / 窗口快照这类高频重绘场景会反复触发 AttributeGraph 失效，表现成图标闪烁
     @State private var symbol = "folder"
 
     var body: some View {
-        (Text(Image(nsImage: SymbolImage.raster(symbol))).foregroundColor(iconColor).baselineOffset(SymbolImage.baselineOffset(for: symbol))
-            + Text(verbatim: "  ")
-            + Text(folder.name))
-        .task(id: "\(folder.path)|\(folder.isVolumeMounted)") {
-            symbol = Self.symbol(for: folder)
-        }
+        Label(folder.name, systemImage: symbol)
+            .task(id: "\(folder.path)|\(folder.isVolumeMounted)") {
+                symbol = Self.symbol(for: folder)
+            }
     }
 
     /// iCloud 里的文件夹用云盘图标，替代普通文件夹图标
@@ -78,13 +72,12 @@ struct SidebarFolderMenu: View {
 /// 歌单行 + 选中标签 + 右键菜单
 struct SidebarPlaylistItem: View {
     let playlist: Playlist
-    var iconColor: Color = .accentColor
     var onRename: (Playlist) -> Void
     var onExport: (Playlist) -> Void
     var onDelete: (Playlist) -> Void
 
     var body: some View {
-        SidebarPlaylistRow(playlist: playlist, iconColor: iconColor)
+        SidebarPlaylistRow(playlist: playlist)
             .tag(SidebarSelection.playlist(playlist.uid))
             .contextMenu {
                 SidebarPlaylistMenu(playlist: playlist, onRename: onRename, onExport: onExport, onDelete: onDelete)
@@ -95,13 +88,12 @@ struct SidebarPlaylistItem: View {
 /// 文件夹行 + 选中标签 + 右键菜单
 struct SidebarFolderItem: View {
     let folder: LibraryFolder
-    var iconColor: Color = .accentColor
     var onRescan: (LibraryFolder) -> Void
     var onOpenInFinder: (LibraryFolder) -> Void
     var onRemove: (LibraryFolder) -> Void
 
     var body: some View {
-        SidebarFolderRow(folder: folder, iconColor: iconColor)
+        SidebarFolderRow(folder: folder)
             .tag(SidebarSelection.folder(folder.uid))
             .contextMenu {
                 SidebarFolderMenu(
@@ -120,7 +112,6 @@ struct SidebarView: View {
     @Query private var playlists: [Playlist]
     @Query private var folders: [LibraryFolder]
     @Environment(\.modelContext) private var context
-    @Environment(\.controlActiveState) private var controlActiveState
     @Environment(LibraryImporter.self) private var importer
     @Environment(PlayerController.self) private var player
 
@@ -142,11 +133,6 @@ struct SidebarView: View {
         NSWorkspace.shared.open(folder.url)
     }
 
-    /// 选中行在窗口活跃时用白图标，其余情况用强调色（与系统 `Label` 的表现一致）
-    private func iconColor(isSelected: Bool) -> Color {
-        isSelected && controlActiveState == .key ? .white : .accentColor
-    }
-
     /// 「我的音乐」的展示顺序：专辑 / 艺术家紧跟在「我的收藏」下面
     private static let libraryOrder: [LibraryFilter] = [
         .all, .favorites, .albums, .artists, .recent, .mostPlayed
@@ -155,9 +141,7 @@ struct SidebarView: View {
     private var librarySection: some View {
         Section("我的音乐") {
             ForEach(Self.libraryOrder) { filter in
-                (Text(Image(nsImage: SymbolImage.raster(filter.symbol))).foregroundColor(iconColor(isSelected: selection == SidebarSelection.library(filter))).baselineOffset(SymbolImage.baselineOffset(for: filter.symbol))
-                    + Text(verbatim: "  ")
-                    + Text(filter.label))
+                Label(filter.label, systemImage: filter.symbol)
                     .tag(SidebarSelection.library(filter))
             }
         }
@@ -181,7 +165,6 @@ struct SidebarView: View {
             ForEach(sortedPlaylists) { playlist in
                 SidebarPlaylistItem(
                     playlist: playlist,
-                    iconColor: iconColor(isSelected: selection == SidebarSelection.playlist(playlist.uid)),
                     onRename: beginRename,
                     onExport: exportPlaylist,
                     onDelete: { playlistToDelete = $0 }
@@ -235,7 +218,6 @@ struct SidebarView: View {
             ForEach(sortedFolders) { folder in
                 SidebarFolderItem(
                     folder: folder,
-                    iconColor: iconColor(isSelected: selection == SidebarSelection.folder(folder.uid)),
                     onRescan: rescan,
                     onOpenInFinder: openInFinder,
                     onRemove: { folderToDelete = $0 }
