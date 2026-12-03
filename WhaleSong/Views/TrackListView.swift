@@ -428,13 +428,23 @@ struct TrackListView: View {
     }
 
     // MARK: - 排序偏好
+    //
+    // 存储策略：
+    // - 歌单 / 音乐文件夹：可动态增删，偏好跟随模型写入 SwiftData
+    //   （Playlist.usesDefaultOrder / sortKeyRaw / sortAscending，
+    //    LibraryFolder.sortKeyRaw / sortAscending）；
+    // - 固定选项卡（全部曲目、收藏、最近添加、最常播放、专辑、艺术家）：
+    //   写入 UserDefaults，key 由这里的 fixedSort... 生成。
+    //
+    // 歌单 / 文件夹分支不读写 UserDefaults，避免数据库与旧 key 两套状态并存。
 
-    private var sortDefaultsKey: String { "trackSort.\(selection.id).key" }
-    private var sortAscendingDefaultsKey: String { "trackSort.\(selection.id).ascending" }
+    private var fixedSortKeyDefaultsKey: String { "trackSort.\(selection.id).key" }
+    private var fixedSortAscendingDefaultsKey: String { "trackSort.\(selection.id).ascending" }
 
     private func loadSortPreference() {
         switch selection {
         case .playlist(let id):
+            // 只从 SwiftData 读取；旧版本没有为歌单写过 UserDefaults
             guard let playlist = playlists.first(where: { $0.uid == id }) else {
                 usesPlaylistOrder = true
                 return
@@ -445,6 +455,7 @@ struct TrackListView: View {
                 ascending = playlist.sortAscending
             }
         case .folder(let id):
+            // 只从 SwiftData 读取；旧版本没有为文件夹写过 UserDefaults
             guard let folder = folders.first(where: { $0.uid == id }) else { return }
             usesPlaylistOrder = false
             sortKey = TrackSortKey(rawValue: folder.sortKeyRaw ?? "") ?? .title
@@ -454,25 +465,28 @@ struct TrackListView: View {
             let defaults = UserDefaults.standard
             if filter == .mostPlayed {
                 sortKey = .playCount
-                ascending = defaults.object(forKey: sortAscendingDefaultsKey) as? Bool ?? false
+                ascending = defaults.object(forKey: fixedSortAscendingDefaultsKey) as? Bool ?? false
             } else if filter == .recent {
                 sortKey = .addedAt
-                ascending = defaults.object(forKey: sortAscendingDefaultsKey) as? Bool ?? false
+                ascending = defaults.object(forKey: fixedSortAscendingDefaultsKey) as? Bool ?? false
             } else {
-                sortKey = TrackSortKey(rawValue: defaults.string(forKey: sortDefaultsKey) ?? "") ?? .title
-                ascending = defaults.object(forKey: sortAscendingDefaultsKey) as? Bool ?? true
+                sortKey = TrackSortKey(rawValue: defaults.string(forKey: fixedSortKeyDefaultsKey) ?? "") ?? .title
+                ascending = defaults.object(forKey: fixedSortAscendingDefaultsKey) as? Bool ?? true
             }
         case .album, .artist:
             usesPlaylistOrder = false
             let defaults = UserDefaults.standard
-            sortKey = TrackSortKey(rawValue: defaults.string(forKey: sortDefaultsKey) ?? "") ?? .title
-            ascending = defaults.object(forKey: sortAscendingDefaultsKey) as? Bool ?? true
+            sortKey = TrackSortKey(rawValue: defaults.string(forKey: fixedSortKeyDefaultsKey) ?? "") ?? .title
+            ascending = defaults.object(forKey: fixedSortAscendingDefaultsKey) as? Bool ?? true
         }
     }
+
+    // MARK: - 保存排序偏好
 
     private func saveSortPreference() {
         switch selection {
         case .playlist(let id):
+            // 写数据库，不再写 UserDefaults
             guard let playlist = playlists.first(where: { $0.uid == id }) else { return }
             playlist.usesDefaultOrder = usesPlaylistOrder
             if !usesPlaylistOrder {
@@ -481,14 +495,15 @@ struct TrackListView: View {
             }
             try? context.save()
         case .folder(let id):
+            // 写数据库，不再写 UserDefaults
             guard let folder = folders.first(where: { $0.uid == id }) else { return }
             folder.sortKeyRaw = sortKey.rawValue
             folder.sortAscending = ascending
             try? context.save()
         case .library, .album, .artist:
             let defaults = UserDefaults.standard
-            defaults.set(effectiveSortKey.rawValue, forKey: sortDefaultsKey)
-            defaults.set(ascending, forKey: sortAscendingDefaultsKey)
+            defaults.set(effectiveSortKey.rawValue, forKey: fixedSortKeyDefaultsKey)
+            defaults.set(ascending, forKey: fixedSortAscendingDefaultsKey)
         }
     }
 

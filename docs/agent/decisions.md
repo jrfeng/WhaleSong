@@ -70,6 +70,13 @@
 - 原来用 App 级 `NSEvent.addLocalMonitorForEvents(.mouseMoved)`，指针在 App 的任意窗口/区域移动都会唤出关闭按钮和控制区。
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
+### 32. 排序偏好的存储位置
+- 固定选项卡（全部曲目、收藏、最近添加、最常播放、专辑、艺术家）的排序字段和方向存 `UserDefaults`，key 为 `trackSort.<selection.id>.key` / `.ascending`。
+- 歌单和音乐文件夹可以动态增删，排序偏好存在 SwiftData 模型上：
+  - `Playlist.usesDefaultOrder`、`sortKeyRaw`、`sortAscending`
+  - `LibraryFolder.sortKeyRaw`、`sortAscending`
+- 歌单/文件夹分支不读写 UserDefaults，避免旧 key 与数据库两套状态并存；删除歌单或文件夹时偏好随模型一起删除。
+
 ### 31. 断开耳机时暂停
 - 开关 `断开耳机时暂停播放` 默认开启；关闭后不再查询 data source/IOBluetooth，并移除 data source 监听。
 - 3.5mm：监听内置输出设备的 `kAudioDevicePropertyDataSource`，从 `hdpn` 变成 `ispk` 视为拔出。
