@@ -117,6 +117,7 @@ Utilities/        无状态工具与轻量协调器
 | `WhaleSong/Services/LibraryImporter.swift` | 导入/重扫/去重/丢失标记 |
 | `WhaleSong/Utilities/StoreLocation.swift` | 路径与迁移 |
 | `Tools/generate_project.py` | 工程生成（新增文件必须重跑） |
+| `Tools/check_platform_boundaries.py` | 检查共享核心是否引入 macOS 专属模块 |
 
 
 ## 9. 歌单内歌曲顺序与排序偏好

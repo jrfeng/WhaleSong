@@ -60,4 +60,4 @@
 
 - 优先使用 SwiftUI、SwiftData、AVFoundation、Foundation 等跨平台 API；核心逻辑（模型、播放、元数据、歌单处理）不要绑定 AppKit。
 - macOS 专属能力（AppKit、Core Audio HAL、NSWorkspace、IOBluetooth 等）用 `#if os(macOS)` 隔离，或放到平台专属文件里；移动端提供等价实现或明确降级。
-- 平台差异不要隐藏：如果本次改动只能支持 macOS、需要新增平台专属文件/依赖，或会让移动端无法编译，必须在交付说明里明确提醒人类开发者。
+- 平台差异不要隐藏：如果本次改动只能支持 macOS、需要新增平台专属文件/依赖，或会让移动端无法编译，必须在交付说明里明确提醒人类开发者。共享核心的边界与检查命令见 [platform-boundaries.md](platform-boundaries.md)。
