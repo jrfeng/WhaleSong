@@ -54,3 +54,10 @@
 - 提交信息用英文短句（现有历史风格），一次提交只做一件事
 - 不提交 `build/`、`temp/`、`DerivedData`、用户本地的 `.xcstrings` 自动改动（除非就是本次改动）
 - 分支：`dev` 开发，`main` 发版合并（需用户同意）
+
+
+## 6. 跨平台
+
+- 优先使用 SwiftUI、SwiftData、AVFoundation、Foundation 等跨平台 API；核心逻辑（模型、播放、元数据、歌单处理）不要绑定 AppKit。
+- macOS 专属能力（AppKit、Core Audio HAL、NSWorkspace、IOBluetooth 等）用 `#if os(macOS)` 隔离，或放到平台专属文件里；移动端提供等价实现或明确降级。
+- 平台差异不要隐藏：如果本次改动只能支持 macOS、需要新增平台专属文件/依赖，或会让移动端无法编译，必须在交付说明里明确提醒人类开发者。

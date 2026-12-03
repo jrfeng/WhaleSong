@@ -38,6 +38,8 @@ Whale Song（鲸歌）：macOS 本地音乐播放器，SwiftUI + SwiftData + AVF
 4. **AI 提交身份**：提交时用 `git -c user.name="AI-Assistant" -c user.email="$(git config user.email)" commit -m "…"`。`user.name` 固定为 `"AI-Assistant"`，`user.email` 保持仓库已有邮箱；不要改全局/仓库配置，也不要把邮箱写死。
 5. **UI 用原生 SwiftUI**：`NavigationSplitView`、`List(selection:)`、`Form`、工具栏、SF Symbols。不要自绘图标、不要彩色渐变占位图（用户明确要求过）。
 6. **不要动已验证的窗口行为**：见 [decisions.md](docs/agent/decisions.md)，尤其是「播放界面是主窗口内 overlay」「主窗口是 `WindowGroup`」「不要给根视图加 `.frame(minWidth:)` / 全局 `.animation`」。
+7. **优先保证跨平台**：新增/修改代码尽量使用 SwiftUI、SwiftData、AVFoundation、Foundation 等跨平台 API。必须使用 AppKit、Core Audio HAL、NSWorkspace、IOBluetooth 等 macOS 专属能力时，用 `#if os(macOS)` 隔离，或为移动端提供等价实现。
+   **如果本次改动暂时只能支持 macOS、会降低跨平台能力，或需要新增平台专属文件/依赖，必须在汇报中明确提醒人类开发者，不要静默引入。**
 
 ## 4. 常用命令
 
@@ -66,6 +68,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 - [ ] `./build.sh` 成功，`build/WhaleSong.app` 能启动
 - [ ] `xcodebuild test` 全绿（当前 97 个）
 - [ ] 新增/删除源文件后跑过 `generate_project.py`
+- [ ] 新增代码是否跨平台；macOS 专属 API 是否已隔离，或已在汇报中说明平台限制
 - [ ] 没有引入全局 `.animation` / 根视图固定尺寸（会复现侧栏抖动）
 - [ ] 用户可见文案走 `String(localized:)`，并更新 `Localizable.xcstrings`
 - [ ] 只提交本次改动，不夹带无关文件（例如别人正在改的 `InfoPlist.xcstrings`）
