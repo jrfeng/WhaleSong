@@ -130,6 +130,7 @@ struct NowPlayingView: View {
         .onAppear {
             updateAuroraPalette()
             backdropImage = player.currentTrack?.artworkData.flatMap(NSImage.init(data:))
+            player.startVisualizer()
 
             let mainWindow = NSApp.windows.first { $0.identifier?.rawValue.hasPrefix("main") == true }
             mainWindow?.acceptsMouseMovedEvents = true
@@ -170,6 +171,7 @@ struct NowPlayingView: View {
             revealControls()
         }
         .onDisappear {
+            player.stopVisualizer()
             escapeMonitor.map { NSEvent.removeMonitor($0) }
             escapeMonitor = nil
             clickMonitor.map { NSEvent.removeMonitor($0) }
@@ -322,9 +324,9 @@ struct NowPlayingView: View {
                     )
                     .background {
                         ZStack {
-                            if currentStyle == .radial {
+                            if currentStyle == .radial, let analyzer = player.visualizer?.analyzer {
                                 RadialSpectrumView(
-                                    analyzer: player.spectrum,
+                                    analyzer: analyzer,
                                     palette: auroraPalette,
                                     side: artSide
                                 )
@@ -337,12 +339,19 @@ struct NowPlayingView: View {
                     .padding(.top, currentStyle == .radial ? 44 : 0)
                     .padding(.bottom, currentStyle == .radial ? 22 : 0)
                 if currentStyle != .radial {
-                    SpectrumView(
-                        analyzer: player.spectrum,
-                        palette: auroraPalette,
-                        style: currentStyle
-                    )
+                    Group {
+                        if let analyzer = player.visualizer?.analyzer {
+                            SpectrumView(
+                                analyzer: analyzer,
+                                palette: auroraPalette,
+                                style: currentStyle
+                            )
+                        } else {
+                            Color.clear
+                        }
+                    }
                     .frame(maxWidth: 520)
+                    .frame(height: 40)
                     .padding(.top, 4)
                 }
                 if controlsVisible {

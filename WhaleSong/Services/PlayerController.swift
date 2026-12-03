@@ -23,8 +23,10 @@ final class PlayerController {
     // 播放顺序（随机模式下是索引重排）
 
     private let player = AVPlayer()
-    /// 频谱分析器：播放界面的方块频谱数据来源
-    let spectrum = SpectrumAnalyzer()
+    /// 播放界面打开期间才存在的频谱采集器；关闭时 detach 并丢弃。
+    private(set) var visualizer: AudioVisualizer?
+    private var wantsVisualizer = false
+    private var itemStatusObservation: NSKeyValueObservation?
     private var timeObserverToken: Any?
     private var isSeeking = false
     /// 「下一首播放」指定的一次性曲目
@@ -311,12 +313,58 @@ final class PlayerController {
         notifyPlaybackObserver()
     }
 
-    /// 创建播放条目并挂上频谱 tap
+    // MARK: - 频谱
+
+    /// 播放界面打开：为当前条目新建一个 AudioVisualizer；没有条目时等下次播放。
+    func startVisualizer() {
+        wantsVisualizer = true
+        guard visualizer == nil else { return }
+        guard let item = player.currentItem else { return }
+        observeVisualizerItem(item)
+    }
+
+    /// 播放界面关闭：摘掉 tap 并丢弃当前 AudioVisualizer。
+    func stopVisualizer() {
+        wantsVisualizer = false
+        itemStatusObservation?.invalidate()
+        itemStatusObservation = nil
+        visualizer?.detach()
+        visualizer = nil
+    }
+
+    private func discardVisualizer() {
+        itemStatusObservation?.invalidate()
+        itemStatusObservation = nil
+        visualizer?.detach()
+        visualizer = nil
+    }
+
+    /// tap 只能在 item 成为 currentItem 且 ready 之后挂载；
+    /// 在创建/替换 item 之前设置 audioMix 不会被播放器采用。
+    private func observeVisualizerItem(_ item: AVPlayerItem) {
+        itemStatusObservation?.invalidate()
+        itemStatusObservation = item.observe(\.status, options: [.initial, .new]) { [weak self] item, _ in
+            guard item.status == .readyToPlay else { return }
+            Task { @MainActor [weak self] in
+                self?.installVisualizer(on: item)
+            }
+        }
+        if item.status == .readyToPlay {
+            installVisualizer(on: item)
+        }
+    }
+
+    private func installVisualizer(on item: AVPlayerItem) {
+        guard wantsVisualizer, visualizer == nil, player.currentItem === item else { return }
+        let next = AudioVisualizer()
+        guard next.attach(to: item) else { return }
+        visualizer = next
+    }
+
+    /// 创建播放条目；tap 由 startVisualizer / ready 观察器在替换后挂载。
     private func makeItem(for url: URL) -> AVPlayerItem {
         let asset = AVURLAsset(url: url)
-        let item = AVPlayerItem(asset: asset)
-        spectrum.attach(to: item, asset: asset)
-        return item
+        return AVPlayerItem(asset: asset)
     }
 
     func clearQueue() {
@@ -325,8 +373,8 @@ final class PlayerController {
         queueIndex = 0
         currentTrack = nil
         isPreparingTrack = false
-        spectrum.detach()
         player.replaceCurrentItem(with: nil)
+        discardVisualizer()
         player.pause()
         isPlaying = false
         currentTime = 0
@@ -347,8 +395,8 @@ final class PlayerController {
             queueIndex = 0
             currentTrack = nil
             isPreparingTrack = false
-            spectrum.detach()
             player.replaceCurrentItem(with: nil)
+            discardVisualizer()
             player.pause()
             isPlaying = false
             currentTime = 0
@@ -427,7 +475,13 @@ final class PlayerController {
 
     private func startPlayback(url: URL) {
         let item = makeItem(for: url)
+        if wantsVisualizer {
+            discardVisualizer()
+        }
         player.replaceCurrentItem(with: item)
+        if wantsVisualizer {
+            observeVisualizerItem(item)
+        }
         player.volume = Float(volume)
         player.isMuted = isMuted
 

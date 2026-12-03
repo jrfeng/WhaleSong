@@ -1,10 +1,9 @@
-import AVFoundation
 import Accelerate
 import Foundation
 import os
 
-/// 从 AVPlayer 的音频管线（MTAudioProcessingTap）取 PCM，做 FFT 得到频段能量，
-/// 供「播放」窗口画方块频谱。实时线程只做拷贝，FFT 在后台串行队列完成。
+/// 纯 FFT 分析器：接收 PCM、输出频段能量。
+/// 音频 tap 的挂载由 `AudioVisualizer` 负责，这里不直接接触 AVPlayer。
 final class SpectrumAnalyzer: @unchecked Sendable {
     static let defaultBandCount = 24
 
@@ -30,7 +29,6 @@ final class SpectrumAnalyzer: @unchecked Sendable {
 
     private var sampleRate: Double = 44100
     private var bandRanges: [(Int, Int)] = []
-    private var tap: MTAudioProcessingTap?
 
     init(bandCount: Int = SpectrumAnalyzer.defaultBandCount, fftSize: Int = 2048) {
         self.bandCount = bandCount
@@ -62,42 +60,17 @@ final class SpectrumAnalyzer: @unchecked Sendable {
         split.imagp.deallocate()
     }
 
-    // MARK: - 取 PCM
+    // MARK: - 生命周期
 
-    /// 给 AVPlayerItem 挂上音频 tap（post-effects）
-    func attach(to item: AVPlayerItem, asset: AVURLAsset) {
-        guard let track = asset.tracks(withMediaType: .audio).first else { return }
-        var callbacks = MTAudioProcessingTapCallbacks(
-            version: kMTAudioProcessingTapCallbacksVersion_0,
-            clientInfo: Unmanaged.passRetained(self).toOpaque(),
-            init: spectrumTapInit,
-            finalize: spectrumTapFinalize,
-            prepare: spectrumTapPrepare,
-            unprepare: spectrumTapUnprepare,
-            process: spectrumTapProcess
-        )
-        var tapRef: MTAudioProcessingTap?
-        let status = MTAudioProcessingTapCreate(
-            kCFAllocatorDefault,
-            &callbacks,
-            kMTAudioProcessingTapCreationFlag_PostEffects,
-            &tapRef
-        )
-        guard status == noErr, let tap = tapRef else { return }
-        self.tap = tap
-
-        let params = AVMutableAudioMixInputParameters(track: track)
-        params.audioTapProcessor = tap
-        let mix = AVMutableAudioMix()
-        mix.inputParameters = [params]
-        item.audioMix = mix
+    /// 开始消费实时缓冲；由 AudioVisualizer 在挂上 tap 后调用。
+    func start() {
         startTimer()
     }
 
-    func detach() {
+    /// 停止消费并清空电平；detach 后不再复用这个分析器。
+    func stop() {
         timer?.cancel()
         timer = nil
-        tap = nil
         os_unfair_lock_lock(realtimeLock)
         realtimeCount = 0
         os_unfair_lock_unlock(realtimeLock)
@@ -234,35 +207,3 @@ final class SpectrumAnalyzer: @unchecked Sendable {
     }
 }
 
-// MARK: - Tap 回调
-
-private let spectrumTapInit: MTAudioProcessingTapInitCallback = { _, clientInfo, storageOut in
-    storageOut.pointee = clientInfo
-}
-
-private let spectrumTapFinalize: MTAudioProcessingTapFinalizeCallback = { tap in
-    Unmanaged<SpectrumAnalyzer>.fromOpaque(MTAudioProcessingTapGetStorage(tap)).release()
-}
-
-private let spectrumTapPrepare: MTAudioProcessingTapPrepareCallback = { tap, _, format in
-    let analyzer = Unmanaged<SpectrumAnalyzer>.fromOpaque(MTAudioProcessingTapGetStorage(tap)).takeUnretainedValue()
-    let asbd = format.pointee
-    if asbd.mFormatFlags & kAudioFormatFlagIsFloat != 0 {
-        analyzer.configure(sampleRate: asbd.mSampleRate)
-    }
-}
-
-private let spectrumTapUnprepare: MTAudioProcessingTapUnprepareCallback = { _ in }
-
-private let spectrumTapProcess: MTAudioProcessingTapProcessCallback = { tap, numberFrames, _, bufferList, framesOut, flagsOut in
-    var timeRange = CMTimeRange()
-    let status = MTAudioProcessingTapGetSourceAudio(tap, numberFrames, bufferList, flagsOut, &timeRange, framesOut)
-    guard status == noErr else { return }
-    let analyzer = Unmanaged<SpectrumAnalyzer>.fromOpaque(MTAudioProcessingTapGetStorage(tap)).takeUnretainedValue()
-    let abl = UnsafeMutableAudioBufferListPointer(bufferList)
-    guard let buffer = abl.first, let raw = buffer.mData else { return }
-    let count = Int(buffer.mDataByteSize) / MemoryLayout<Float>.size
-    guard count > 0 else { return }
-    let pointer = raw.assumingMemoryBound(to: Float.self)
-    analyzer.ingestRealtime(pointer, count: count)
-}
