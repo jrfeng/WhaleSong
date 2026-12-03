@@ -64,6 +64,8 @@ struct NowPlayingQueueView: View {
 
 private struct NowPlayingQueueRow: View {
     @Environment(PlayerController.self) private var player
+    @Environment(FileInfoSelection.self) private var fileInfoSelection
+    @Environment(\.openWindow) private var openWindow
     let index: Int
     let track: Track
 
@@ -109,6 +111,11 @@ private struct NowPlayingQueueRow: View {
         .contextMenu {
             Button("播放") { player.play(list: player.queue, startAt: index) }
             Button("下一首播放") { player.playNext(track) }
+            Divider()
+            Button("显示文件信息") {
+                fileInfoSelection.trackID = track.uid
+                openWindow(id: "fileInfo")
+            }
             Button("从播放列表移除") { player.removeFromQueue(at: index) }
         }
     }
