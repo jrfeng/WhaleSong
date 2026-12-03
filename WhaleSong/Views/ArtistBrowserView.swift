@@ -8,6 +8,7 @@ struct ArtistBrowserView: View {
     let onOpenArtist: (String) -> Void
 
     @State private var search = ""
+    @AppStorage("browser.artists.ascending") private var ascending = true
 
     private struct ArtistItem: Identifiable {
         let name: String
@@ -18,7 +19,10 @@ struct ArtistBrowserView: View {
     private var allArtists: [ArtistItem] {
         Dictionary(grouping: tracks.filter { !$0.artist.isEmpty }, by: \.artist)
             .map { ArtistItem(name: $0.key, trackCount: $0.value.count) }
-            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+            .sorted {
+                let order = $0.name.localizedStandardCompare($1.name)
+                return ascending ? order == .orderedAscending : order == .orderedDescending
+            }
     }
 
     private var artists: [ArtistItem] {
@@ -52,6 +56,23 @@ struct ArtistBrowserView: View {
         .listStyle(.inset)
         .navigationTitle(playbackOverlayVisible ? Text(verbatim: "") : Text(verbatim: String(localized: "sidebar.artists")))
         .searchable(text: $search, placement: .toolbar, prompt: "搜索艺术家")
+        .toolbar {
+            ToolbarItem(placement: .automatic) {
+                Menu {
+                    Toggle("升序排列", isOn: Binding(
+                        get: { ascending },
+                        set: { if $0 { ascending = true } }
+                    ))
+                    Toggle("降序排列", isOn: Binding(
+                        get: { !ascending },
+                        set: { if $0 { ascending = false } }
+                    ))
+                } label: {
+                    Label("排序", systemImage: "arrow.up.arrow.down")
+                }
+                .help("排序：\(ascending ? String(localized: "升序排列") : String(localized: "降序排列"))")
+            }
+        }
         .overlay {
             if artists.isEmpty {
                 if allArtists.isEmpty {

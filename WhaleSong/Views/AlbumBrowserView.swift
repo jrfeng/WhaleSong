@@ -8,6 +8,7 @@ struct AlbumBrowserView: View {
     let onOpenAlbum: (String) -> Void
 
     @State private var search = ""
+    @AppStorage("browser.albums.ascending") private var ascending = true
 
     private struct AlbumItem: Identifiable {
         let name: String
@@ -27,7 +28,10 @@ struct AlbumBrowserView: View {
                     artworkData: tracks.first(where: { $0.artworkData != nil })?.artworkData
                 )
             }
-            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+            .sorted {
+                let order = $0.name.localizedStandardCompare($1.name)
+                return ascending ? order == .orderedAscending : order == .orderedDescending
+            }
     }
 
     private var albums: [AlbumItem] {
@@ -66,6 +70,23 @@ struct AlbumBrowserView: View {
         }
         .navigationTitle(playbackOverlayVisible ? Text(verbatim: "") : Text(verbatim: String(localized: "sidebar.albums")))
         .searchable(text: $search, placement: .toolbar, prompt: "搜索专辑")
+        .toolbar {
+            ToolbarItem(placement: .automatic) {
+                Menu {
+                    Toggle("升序排列", isOn: Binding(
+                        get: { ascending },
+                        set: { if $0 { ascending = true } }
+                    ))
+                    Toggle("降序排列", isOn: Binding(
+                        get: { !ascending },
+                        set: { if $0 { ascending = false } }
+                    ))
+                } label: {
+                    Label("排序", systemImage: "arrow.up.arrow.down")
+                }
+                .help("排序：\(ascending ? String(localized: "升序排列") : String(localized: "降序排列"))")
+            }
+        }
         .overlay {
             if albums.isEmpty {
                 if allAlbums.isEmpty {
