@@ -190,6 +190,12 @@ struct TrackListView: View {
         }
         .onAppear { loadSortPreference() }
         .onChange(of: selection) { _, _ in loadSortPreference() }
+        .onChange(of: visibleTracks.map(\.uid)) { _, ids in
+            // 扫描/重扫后列表会增删行；清掉已经不在当前列表里的幽灵选中项。
+            let visible = Set(ids)
+            let kept = selectedIDs.intersection(visible)
+            if kept != selectedIDs { selectedIDs = kept }
+        }
         .alert("新建歌单", isPresented: $showNewPlaylistFromSelection) {
             TextField("歌单名称", text: $newPlaylistName)
             Button("创建") { createPlaylistFromAlertWithSelection() }
@@ -237,16 +243,18 @@ struct TrackListView: View {
 
     private var trackList: some View {
         List(selection: $selectedIDs) {
-            ForEach(
-                Array(visibleTracks.enumerated()),
-                id: \.element.uid
-            ) { index, track in
+            ForEach(visibleTracks, id: \.uid) { track in
                 TrackRowView(track: track, showsPlayCount: showsPlayCount)
+                    .tag(track.uid)
                     .onTapGesture(count: 2) {
+                        guard let index = visibleTracks.firstIndex(where: { $0.uid == track.uid }) else { return }
                         player.play(list: visibleTracks, startAt: index)
                     }
                     .contextMenu {
-                        Button("播放") { player.play(list: visibleTracks, startAt: index) }
+                        Button("播放") {
+                            guard let index = visibleTracks.firstIndex(where: { $0.uid == track.uid }) else { return }
+                            player.play(list: visibleTracks, startAt: index)
+                        }
                         Button("下一首播放") { player.playNext(track) }
                         Menu("加入歌单") {
                             ForEach(playlists) { playlist in
