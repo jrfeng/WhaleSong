@@ -1,6 +1,28 @@
 {
   "sourceLanguage" : "zh-Hans",
   "strings" : {
+    "读取失败" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to read"
+          }
+        }
+      }
+    },
+    "重新读取元数据标题" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reload metadata title"
+          }
+        }
+      }
+    },
     "文件名标题" : {
       "extractionState" : "manual",
       "localizations" : {

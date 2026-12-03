@@ -87,16 +87,43 @@ struct FileInfoWindow: View {
     }
 }
 
+private enum MetadataTitleResult {
+    case title(String)
+    case failed
+}
+
+private final class MetadataTitleResultBox: @unchecked Sendable {
+    private let lock = NSLock()
+    private var result: MetadataTitleResult?
+
+    func resolve(_ result: MetadataTitleResult) {
+        lock.lock()
+        self.result = result
+        lock.unlock()
+    }
+
+    func current() -> MetadataTitleResult? {
+        lock.lock()
+        defer { lock.unlock() }
+        return result
+    }
+}
+
 /// 文件信息内容
 struct FileInfoView: View {
+    private enum MetadataTitleState: Equatable {
+        case loading
+        case loaded(String)
+        case failed
+    }
+
     let track: Track
     let onClose: () -> Void
 
     @Environment(\.modelContext) private var context
     @State private var repairMessage: String?
-    @State private var titleMessage: String?
-    @State private var metadataTitle: String?
-    @State private var isLoadingMetadataTitle = true
+    @State private var metadataTitleState: MetadataTitleState = .loading
+    @State private var metadataTitleTimer: Timer?
     @State private var createdAt: Date?
     @State private var modifiedAt: Date?
     @State private var diskSize: Int64?
@@ -146,6 +173,10 @@ struct FileInfoView: View {
             loadMetadataTitle()
         }
         .onExitCommand(perform: onClose)
+        .onDisappear {
+            metadataTitleTimer?.invalidate()
+            metadataTitleTimer = nil
+        }
         .alert("修复歌曲元数据", isPresented: Binding(
             get: { repairMessage != nil },
             set: { if !$0 { repairMessage = nil } }
@@ -153,14 +184,6 @@ struct FileInfoView: View {
             Button("好") { repairMessage = nil }
         } message: {
             Text(repairMessage ?? "")
-        }
-        .alert("歌曲标题", isPresented: Binding(
-            get: { titleMessage != nil },
-            set: { if !$0 { titleMessage = nil } }
-        )) {
-            Button("好") { titleMessage = nil }
-        } message: {
-            Text(titleMessage ?? "")
         }
     }
 
@@ -204,64 +227,108 @@ struct FileInfoView: View {
     }
 
     private var titleActions: some View {
-        VStack(spacing: 8) {
-            titleCandidateRow(
-                label: "元数据中的标题",
-                value: isLoadingMetadataTitle
-                    ? String(localized: "读取中…")
-                    : (metadataTitle?.isEmpty == false ? metadataTitle! : "—"),
-                enabled: !isLoadingMetadataTitle && metadataTitle?.isEmpty == false
-            ) {
-                useMetadataTitle()
+        VStack(spacing: 10) {
+            HStack(spacing: 12) {
+                Text("元数据中的标题")
+                    .foregroundStyle(.secondary)
+                    .frame(width: 108, alignment: .leading)
+                Text(metadataTitleText)
+                    .textSelection(.enabled)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                    .foregroundStyle(metadataTitleIsPlaceholder ? .secondary : .primary)
+                Spacer(minLength: 8)
+                metadataTitleControl
             }
-            titleCandidateRow(
-                label: "文件名标题",
-                value: fileNameTitle,
-                enabled: !fileNameTitle.isEmpty
-            ) {
-                useFileNameTitle()
+            HStack(spacing: 12) {
+                Text("文件名标题")
+                    .foregroundStyle(.secondary)
+                    .frame(width: 108, alignment: .leading)
+                Text(fileNameTitle)
+                    .textSelection(.enabled)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                Spacer(minLength: 8)
+                Button("使用") { useFileNameTitle() }
+                    .controlSize(.small)
+                    .disabled(fileNameTitle.isEmpty)
             }
         }
         .padding(.horizontal, 22)
         .padding(.bottom, 16)
     }
 
-    private func titleCandidateRow(
-        label: LocalizedStringKey,
-        value: String,
-        enabled: Bool,
-        action: @escaping () -> Void
-    ) -> some View {
-        HStack(spacing: 12) {
-            Text(label)
-                .foregroundStyle(.secondary)
-                .frame(width: 108, alignment: .leading)
-            Text(value)
-                .textSelection(.enabled)
-                .lineLimit(1)
-                .truncationMode(.middle)
-            Spacer(minLength: 8)
-            Button("使用", action: action)
+    private var metadataTitleText: String {
+        switch metadataTitleState {
+        case .loading: String(localized: "读取中…")
+        case .loaded(let title): title
+        case .failed: String(localized: "读取失败")
+        }
+    }
+
+    private var metadataTitleIsPlaceholder: Bool {
+        if case .loaded = metadataTitleState { return false }
+        return true
+    }
+
+    @ViewBuilder
+    private var metadataTitleControl: some View {
+        switch metadataTitleState {
+        case .loading:
+            ProgressView()
                 .controlSize(.small)
-                .disabled(!enabled)
+                .frame(width: 52)
+        case .loaded(let title):
+            Button("使用") { useMetadataTitle(title) }
+                .controlSize(.small)
+        case .failed:
+            Button {
+                loadMetadataTitle()
+            } label: {
+                Image(systemName: "arrow.trianglehead.clockwise.rotate.90")
+            }
+            .buttonStyle(.borderless)
+            .help("重新读取元数据标题")
+            .accessibilityLabel("重新读取元数据标题")
         }
     }
 
     private func loadMetadataTitle() {
+        metadataTitleTimer?.invalidate()
+        metadataTitleTimer = nil
+        metadataTitleState = .loading
+
         let url = track.fileURL
-        Task { @MainActor in
-            let metadata = await AudioMetadataReader.read(url: url)
-            metadataTitle = (metadata?.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-            isLoadingMetadataTitle = false
+        let resultBox = MetadataTitleResultBox()
+        Task.detached(priority: .userInitiated) {
+            let raw = await AudioMetadataReader.readTitle(url: url)
+            let title = raw?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            resultBox.resolve(title.isEmpty ? .failed : .title(title))
+        }
+
+        // NSApp.runModal 使用 NSModalPanelRunLoopMode，主队列/并发回调不会执行；
+        // 用模态 run loop 里的 Timer 轮询后台结果。
+        let timer = Timer(timeInterval: 0.05, repeats: true) { timer in
+            pollMetadataTitle(resultBox, timer: timer)
+        }
+        RunLoop.main.add(timer, forMode: .modalPanel)
+        metadataTitleTimer = timer
+    }
+
+    private func pollMetadataTitle(_ box: MetadataTitleResultBox, timer: Timer) {
+        guard let result = box.current() else { return }
+        timer.invalidate()
+        if metadataTitleTimer === timer { metadataTitleTimer = nil }
+        switch result {
+        case .title(let title):
+            metadataTitleState = .loaded(title)
+        case .failed:
+            metadataTitleState = .failed
         }
     }
 
-    private func useMetadataTitle() {
-        guard let metadataTitle, !metadataTitle.isEmpty else {
-            titleMessage = String(localized: "没有从元数据中读到标题。")
-            return
-        }
-        track.title = metadataTitle
+    private func useMetadataTitle(_ title: String) {
+        track.title = title
         try? context.save()
     }
 
