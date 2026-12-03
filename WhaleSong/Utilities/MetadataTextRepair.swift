@@ -94,7 +94,12 @@ enum MetadataTextRepair {
         let scalars = Array(text.unicodeScalars)
         guard !scalars.isEmpty else { return false }
         let eastAsian = scalars.filter(isEastAsian).count
-        guard eastAsian >= 1, Double(eastAsian) / Double(scalars.count) >= 0.5 else { return false }
+        let ratio = Double(eastAsian) / Double(scalars.count)
+        // 纯中文要求一半以上；带 (silence)、(Live) 这类 ASCII 后缀时放宽，
+        // 但仍要求至少两个东亚字符，避免单个偶然字符触发误修。
+        guard (eastAsian >= 2 && ratio >= 0.25) || (eastAsian >= 1 && ratio >= 0.5) else {
+            return false
+        }
         if scalars.contains(where: { $0.value == 0xFFFD || isControl($0) || isPrivateUse($0) }) {
             return false
         }

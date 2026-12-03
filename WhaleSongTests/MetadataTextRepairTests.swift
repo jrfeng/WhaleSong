@@ -25,6 +25,14 @@ final class MetadataTextRepairTests: XCTestCase {
         XCTAssertEqual(MetadataTextRepair.repair("Ö£ÖÐ»ù"), "郑中基")
     }
 
+    func testRepairsMixedChineseAndASCIISuffix() {
+        XCTAssertEqual(
+            MetadataTextRepair.repair("²»·ÖÊÖµÄÁµ°®-ÍôËÕãñ(silence)"),
+            "不分手的恋爱-汪苏泷(silence)"
+        )
+        XCTAssertEqual(MetadataTextRepair.repair("ÍôËÕãñ(silence)"), "汪苏泷(silence)")
+    }
+
     func testRepairsUTF8Mojibake() {
         XCTAssertEqual(MetadataTextRepair.repair("æ˜¯"), "是")
         XCTAssertEqual(MetadataTextRepair.repair("Ã¤Â¸Â­"), "中")
