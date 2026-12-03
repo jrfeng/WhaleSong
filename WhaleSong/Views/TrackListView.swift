@@ -270,12 +270,12 @@ struct TrackListView: View {
                             )
                         }
                         Divider()
-                        Button("在访达中显示") {
-                            NSWorkspace.shared.selectFile(track.filePath, inFileViewerRootedAtPath: "")
-                        }
                         Button("显示文件信息") {
                             fileInfoSelection.trackID = track.uid
                             openWindow(id: "fileInfo")
+                        }
+                        Button("在访达中显示") {
+                            NSWorkspace.shared.selectFile(track.filePath, inFileViewerRootedAtPath: "")
                         }
                         if currentPlaylist != nil {
                             Button("从当前歌单移除") {
