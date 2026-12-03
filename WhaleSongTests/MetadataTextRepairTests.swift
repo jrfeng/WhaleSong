@@ -68,10 +68,29 @@ final class MetadataTextRepairTests: XCTestCase {
         }
     }
 
-    func testLeavesIrrecoverableTextAlone() {
-        for text in ["锟斤拷�", "�", "!!!", ""] {
+    func testClearsUnrecoverablePlaceholders() {
+        for text in ["?????", "？？？？？", "�", "锟斤拷"] {
+            XCTAssertEqual(MetadataTextRepair.repair(text), "")
+        }
+        for text in ["?", "??? Live", "锟斤拷 Live", "!!!", ""] {
             XCTAssertEqual(MetadataTextRepair.repair(text), text)
         }
+    }
+
+    @MainActor
+    func testClearsPlaceholderTrackAlbum() throws {
+        let schema = Schema([Track.self, Playlist.self, LibraryFolder.self])
+        let config = ModelConfiguration(isStoredInMemoryOnly: true, allowsSave: true)
+        let container = try ModelContainer(for: schema, configurations: [config])
+        let context = container.mainContext
+        let track = Track(title: "¸ë×Ó»ØÐýÎè", artist: "ÁÖº£", album: "?????", filePath: "/tmp/pigeon.mp3")
+        context.insert(track)
+
+        XCTAssertEqual(LibraryActions.repairMetadata([track], context: context), 1)
+        XCTAssertEqual(track.title, "鸽子回旋舞")
+        XCTAssertEqual(track.artist, "林海")
+        XCTAssertEqual(track.album, "")
+        XCTAssertEqual(track.displayAlbum, "未知专辑")
     }
 
     @MainActor

@@ -22,8 +22,12 @@ enum MetadataTextRepair {
     )
 
     /// 修复一个字符串；没有足够把握时原样返回。
+    ///
+    /// 只有占位符、没有任何可恢复内容的字段返回空字符串，
+    /// 让界面回退到「未知专辑 / 未知艺术家」而不是显示一排问号。
     static func repair(_ value: String) -> String {
         let text = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        if isIrrecoverablePlaceholder(text) { return "" }
         guard !text.isEmpty,
               !text.contains("\u{FFFD}"),
               !containsEastAsian(text),
@@ -43,6 +47,20 @@ enum MetadataTextRepair {
             }
         }
         return best ?? value
+    }
+
+    private static func isIrrecoverablePlaceholder(_ text: String) -> Bool {
+        guard !text.isEmpty else { return false }
+        let characters = Array(text)
+        let placeholderOnly = characters.allSatisfy {
+            $0 == "?" || $0 == "？" || $0 == "\u{FFFD}" || $0.isWhitespace
+        }
+        if placeholderOnly {
+            return characters.count >= 2 || text.contains("\u{FFFD}")
+        }
+        let withoutReplacement = text.replacingOccurrences(of: "锟斤拷", with: "")
+        return text.contains("锟斤拷")
+            && withoutReplacement.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     // MARK: - 候选解码
