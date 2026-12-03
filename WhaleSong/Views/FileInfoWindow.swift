@@ -28,7 +28,7 @@ struct FileInfoWindow: View {
                 }
             }
         }
-        .frame(width: 520, height: 600)
+        .frame(width: 560, height: 620)
         .onAppear {
             loadTrack()
             presentAsModal()
@@ -138,7 +138,8 @@ struct FileInfoView: View {
                         detailRow("添加到资料库", track.addedAt.formatted(date: .abbreviated, time: .shortened))
                     }
                 }
-                .padding(20)
+                .padding(.horizontal, 22)
+                .padding(.vertical, 18)
             }
             Divider()
             footer
@@ -168,13 +169,14 @@ struct FileInfoView: View {
     }
 
     private var header: some View {
-        HStack(spacing: 14) {
-            ArtworkImage(data: track.artworkData, size: 56, title: track.artworkPlaceholderSeed)
-            VStack(alignment: .leading, spacing: 3) {
+        HStack(alignment: .top, spacing: 16) {
+            ArtworkImage(data: track.artworkData, size: 72, title: track.artworkPlaceholderSeed)
+            VStack(alignment: .leading, spacing: 5) {
                 Text(track.displayTitle)
-                    .font(.title3.weight(.semibold))
-                    .lineLimit(1)
+                    .font(.title2.weight(.semibold))
+                    .lineLimit(2)
                 Text(track.displayArtist)
+                    .font(.body)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                 if !track.displayAlbum.isEmpty {
@@ -193,8 +195,11 @@ struct FileInfoView: View {
             }
             .controlSize(.small)
             .help("修复当前曲目的乱码元数据")
+            .padding(.top, 2)
         }
-        .padding(20)
+        .padding(.horizontal, 22)
+        .padding(.top, 20)
+        .padding(.bottom, 16)
     }
 
     private var fileNameTitle: String {
@@ -224,15 +229,19 @@ struct FileInfoView: View {
             Text("歌曲标题")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
-            Picker("歌曲标题", selection: titleSourceBinding) {
+            Picker(selection: titleSourceBinding) {
                 Text("元数据中的标题").tag(TitleSource.metadata)
                 Text("文件名作为标题").tag(TitleSource.fileName)
+            } label: {
+                EmptyView()
             }
             .labelsHidden()
             .pickerStyle(.segmented)
+            .fixedSize()
+            Spacer(minLength: 0)
         }
-        .padding(.horizontal, 20)
-        .padding(.bottom, 14)
+        .padding(.horizontal, 22)
+        .padding(.bottom, 16)
     }
 
     private func restoreMetadataTitle() {
@@ -259,8 +268,8 @@ struct FileInfoView: View {
             Button("关闭", action: onClose)
                 .keyboardShortcut(.cancelAction)
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 14)
+        .padding(.horizontal, 22)
+        .padding(.vertical, 16)
     }
 
     private func card<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
@@ -272,7 +281,7 @@ struct FileInfoView: View {
                 content()
             }
         }
-        .padding(14)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay {
@@ -285,7 +294,7 @@ struct FileInfoView: View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Text(label)
                 .foregroundStyle(.secondary)
-                .frame(width: 88, alignment: .leading)
+                .frame(width: 92, alignment: .leading)
             Text(value)
                 .textSelection(.enabled)
                 .lineLimit(1)
@@ -298,7 +307,7 @@ struct FileInfoView: View {
         HStack(alignment: .top, spacing: 12) {
             Text("路径")
                 .foregroundStyle(.secondary)
-                .frame(width: 88, alignment: .leading)
+                .frame(width: 92, alignment: .leading)
             Text(track.filePath)
                 .font(.body.monospaced())
                 .textSelection(.enabled)
