@@ -46,5 +46,11 @@ cp -R "$DERIVED/Build/Products/$CONFIG/WhaleSong.app" "$APP_OUT"
 cp LICENSE "$APP_OUT/Contents/Resources/LICENSE"
 codesign --force --deep --sign - "$APP_OUT"
 
+VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP_OUT/Contents/Info.plist")
+ZIP_OUT="$PWD/build/WhaleSong-${VERSION}.zip"
+rm -f "$ZIP_OUT"
+ditto -c -k --keepParent "$APP_OUT" "$ZIP_OUT"
+
 echo "✅ 完成：$APP_OUT"
 echo "   双击运行：open build/WhaleSong.app"
+echo "   安装包：$ZIP_OUT"
