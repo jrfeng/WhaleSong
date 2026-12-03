@@ -274,7 +274,7 @@ struct FileInfoView: View {
         switch metadataTitleState {
         case .loading: String(localized: "读取中…")
         case .loaded(let title): title
-        case .empty: String(localized: "无元数据标题")
+        case .empty: String(localized: "无")
         case .failed: String(localized: "读取失败")
         case .unavailable: String(localized: "文件不存在或无法读取")
         }
