@@ -433,4 +433,50 @@ final class LibraryImporterTests: XCTestCase {
     private func importerCanonical(_ url: URL) -> String {
         URL(fileURLWithPath: url.path).resolvingSymlinksInPath().path
     }
+
+    func testRescanClearsMissingStatusWhenFileReturns() async throws {
+        let dir = try TestAudioFiles.makeTempDir()
+        let file = dir.appendingPathComponent("returns.wav")
+        try TestAudioFiles.writeWAV(to: file, seconds: 1, sampleRate: 44100, channels: 1)
+        let container = try makeContainer()
+        let context = container.mainContext
+        let importer = LibraryImporter(context: context)
+        _ = await importer.importFolders([dir], includeSubfolders: true)
+        let folder = fetchFolders(context)[0]
+        let track = fetchTracks(context)[0]
+
+        let away = try TestAudioFiles.makeTempDir().appendingPathComponent("returns.wav")
+        try FileManager.default.moveItem(at: file, to: away)
+        importer.refreshMissingStatus()
+        XCTAssertTrue(track.isMissing)
+
+        try FileManager.default.moveItem(at: away, to: file)
+        _ = await importer.rescan(folder: folder)
+        XCTAssertFalse(track.isMissing, "文件回来后 rescan 应清除丢失状态")
+    }
+
+    func testDeletedMissingTrackIsRereadWhenFileReturns() async throws {
+        let dir = try TestAudioFiles.makeTempDir()
+        let file = dir.appendingPathComponent("again.wav")
+        try TestAudioFiles.writeWAV(to: file, seconds: 1, sampleRate: 44100, channels: 1)
+        let container = try makeContainer()
+        let context = container.mainContext
+        let importer = LibraryImporter(context: context)
+        _ = await importer.importFolders([dir], includeSubfolders: true)
+        let folder = fetchFolders(context)[0]
+        let track = fetchTracks(context)[0]
+
+        let away = try TestAudioFiles.makeTempDir().appendingPathComponent("again.wav")
+        try FileManager.default.moveItem(at: file, to: away)
+        importer.refreshMissingStatus()
+        LibraryActions.deleteTracks([track], context: context)
+        XCTAssertTrue(fetchTracks(context).isEmpty)
+
+        try FileManager.default.moveItem(at: away, to: file)
+        _ = await importer.rescan(folder: folder)
+        let reread = fetchTracks(context)
+        XCTAssertEqual(reread.count, 1)
+        XCTAssertFalse(reread[0].isMissing, "删除后重新扫描的新记录不应是丢失状态")
+    }
+
 }

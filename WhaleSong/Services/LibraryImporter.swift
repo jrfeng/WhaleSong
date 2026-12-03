@@ -311,7 +311,7 @@ final class LibraryImporter {
         progress.total = files.count
 
         var pathIndex: [String: Track] = [:]
-        for track in folder.tracks {
+        for track in folder.tracks where track.modelContext != nil {
             pathIndex[canonicalPath(track.filePath)] = track
         }
 
@@ -350,8 +350,15 @@ final class LibraryImporter {
             if progress.scanned % 40 == 0 { try? context.save() }
         }
 
-        for track in folder.tracks where !track.exists {
-            track.isMissing = true
+        // 文件回来后也要把丢失状态清掉；网络卷暂时离线不算丢失。
+        for track in folder.tracks {
+            if track.exists {
+                track.isMissing = false
+            } else if folder.isNetworkVolume && !folder.isVolumeMounted {
+                continue
+            } else {
+                track.isMissing = true
+            }
         }
 
         folder.lastScanAt = .now

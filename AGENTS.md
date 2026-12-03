@@ -51,7 +51,7 @@ cd ~/Documents/WhaleSong
 ./build.sh
 open build/WhaleSong.app
 
-# 测试（当前 116 个用例）
+# 测试（当前 118 个用例）
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
   xcodebuild -project WhaleSong.xcodeproj -scheme WhaleSong \
   -configuration Debug -derivedDataPath build/DiagDerived test
@@ -70,7 +70,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 ## 5. 完成前自检
 
 - [ ] `./build.sh` 成功，`build/WhaleSong.app` 能启动
-- [ ] `xcodebuild test` 全绿（当前 116 个）
+- [ ] `xcodebuild test` 全绿（当前 118 个）
 - [ ] 新增/删除源文件后跑过 `generate_project.py`
 - [ ] 新增代码是否跨平台；macOS 专属 API 是否已隔离，或已在汇报中说明平台限制
 - [ ] 共享核心改动后跑过 `python3 Tools/check_platform_boundaries.py`
@@ -89,7 +89,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 | `WhaleSong/Views/` | 主窗口、播放界面、频谱、队列、设置、专辑/艺术家浏览 |
 | `WhaleSong/Utilities/` | 格式化、存储位置、窗口重建、播放条高度、打开文件协调、语言 |
 | `WhaleSong/Resources/` | `Info.plist`、`AppIcon.icns`、String Catalogs |
-| `WhaleSongTests/` | 13 个测试文件、116 个用例 |
+| `WhaleSongTests/` | 13 个测试文件、118 个用例 |
 | `Tools/` | 工程生成、图标绘制、音频 tap 探针 |
 | `docs/agent/` | 这套代理文档 |
 

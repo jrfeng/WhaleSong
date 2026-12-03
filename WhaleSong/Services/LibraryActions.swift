@@ -48,6 +48,8 @@ enum LibraryActions {
             playlist.trackIDs.removeAll { ids.contains($0) }
         }
         for track in tracks {
+            // 显式断开关系，避免刚删除的曲目还留在 folder.tracks 里被重扫当成“已存在”
+            track.folder?.tracks.removeAll { $0.uid == track.uid }
             context.delete(track)
         }
         try? context.save()
