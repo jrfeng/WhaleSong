@@ -314,13 +314,14 @@ final class NowPlayingController {
     /// 这里合并成一次，并延迟到命令事务结束之后再写。
     private func schedulePublish(_ info: NowPlayingInfo, track: Track) {
         let artwork = artwork(for: track)
+        let delay = publishDelay
         publishTask?.cancel()
-        guard publishDelay > .zero else {
+        guard delay > .zero else {
             apply(info, artwork: artwork)
             return
         }
         publishTask = Task { @MainActor [weak self] in
-            try? await Task.sleep(for: publishDelay)
+            try? await Task.sleep(for: delay)
             guard !Task.isCancelled, let self else { return }
             self.apply(info, artwork: artwork)
         }
