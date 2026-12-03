@@ -58,12 +58,10 @@ struct ContentView: View {
                 AlbumBrowserView { album in
                     selection = .album(album)
                 }
-                .id(sel.id)
             case .library(.artists):
                 ArtistBrowserView { artist in
                     selection = .artist(artist)
                 }
-                .id(sel.id)
             default:
                 TrackListView(
                     selection: sel,

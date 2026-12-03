@@ -7,16 +7,24 @@ struct ArtistBrowserView: View {
     @Environment(\.playbackOverlayVisible) private var playbackOverlayVisible
     let onOpenArtist: (String) -> Void
 
+    @State private var search = ""
+
     private struct ArtistItem: Identifiable {
         let name: String
         let trackCount: Int
         var id: String { name }
     }
 
-    private var artists: [ArtistItem] {
+    private var allArtists: [ArtistItem] {
         Dictionary(grouping: tracks.filter { !$0.artist.isEmpty }, by: \.artist)
             .map { ArtistItem(name: $0.key, trackCount: $0.value.count) }
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
+    private var artists: [ArtistItem] {
+        let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return allArtists }
+        return allArtists.filter { $0.name.localizedCaseInsensitiveContains(query) }
     }
 
     var body: some View {
@@ -43,12 +51,17 @@ struct ArtistBrowserView: View {
         }
         .listStyle(.inset)
         .navigationTitle(playbackOverlayVisible ? Text(verbatim: "") : Text(verbatim: String(localized: "sidebar.artists")))
+        .searchable(text: $search, placement: .toolbar, prompt: "搜索艺术家")
         .overlay {
             if artists.isEmpty {
-                ContentUnavailableView {
-                    Label("还没有艺术家", systemImage: "person")
-                } description: {
-                    Text("导入带艺术家标签的音乐后，这里会按艺术家聚合显示。")
+                if allArtists.isEmpty {
+                    ContentUnavailableView {
+                        Label("还没有艺术家", systemImage: "person")
+                    } description: {
+                        Text("导入带艺术家标签的音乐后，这里会按艺术家聚合显示。")
+                    }
+                } else {
+                    ContentUnavailableView.search(text: search)
                 }
             }
         }

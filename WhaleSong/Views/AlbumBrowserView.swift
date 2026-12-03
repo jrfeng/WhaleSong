@@ -7,6 +7,8 @@ struct AlbumBrowserView: View {
     @Environment(\.playbackOverlayVisible) private var playbackOverlayVisible
     let onOpenAlbum: (String) -> Void
 
+    @State private var search = ""
+
     private struct AlbumItem: Identifiable {
         let name: String
         let artist: String
@@ -14,7 +16,7 @@ struct AlbumBrowserView: View {
         var id: String { name }
     }
 
-    private var albums: [AlbumItem] {
+    private var allAlbums: [AlbumItem] {
         let grouped = Dictionary(grouping: tracks.filter { !$0.album.isEmpty }, by: \.album)
         return grouped
             .map { name, tracks in
@@ -26,6 +28,15 @@ struct AlbumBrowserView: View {
                 )
             }
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
+    private var albums: [AlbumItem] {
+        let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return allAlbums }
+        return allAlbums.filter {
+            $0.name.localizedCaseInsensitiveContains(query)
+                || $0.artist.localizedCaseInsensitiveContains(query)
+        }
     }
 
     var body: some View {
@@ -54,12 +65,17 @@ struct AlbumBrowserView: View {
             .padding(24)
         }
         .navigationTitle(playbackOverlayVisible ? Text(verbatim: "") : Text(verbatim: String(localized: "sidebar.albums")))
+        .searchable(text: $search, placement: .toolbar, prompt: "搜索专辑")
         .overlay {
             if albums.isEmpty {
-                ContentUnavailableView {
-                    Label("还没有专辑", systemImage: "square.stack")
-                } description: {
-                    Text("导入带专辑标签的音乐后，这里会按专辑聚合显示。")
+                if allAlbums.isEmpty {
+                    ContentUnavailableView {
+                        Label("还没有专辑", systemImage: "square.stack")
+                    } description: {
+                        Text("导入带专辑标签的音乐后，这里会按专辑聚合显示。")
+                    }
+                } else {
+                    ContentUnavailableView.search(text: search)
                 }
             }
         }
