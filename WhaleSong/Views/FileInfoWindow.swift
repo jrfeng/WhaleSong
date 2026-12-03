@@ -231,7 +231,7 @@ struct FileInfoView: View {
     private var titleActions: some View {
         VStack(spacing: 10) {
             HStack(spacing: 12) {
-                Text("元数据中的标题")
+                Text("元数据标题")
                     .foregroundStyle(.secondary)
                     .frame(width: 108, alignment: .leading)
                 Text(metadataTitleText)
@@ -243,7 +243,7 @@ struct FileInfoView: View {
                 metadataTitleControl
             }
             HStack(spacing: 12) {
-                Text("文件名标题")
+                Text("文件名")
                     .foregroundStyle(.secondary)
                     .frame(width: 108, alignment: .leading)
                 Text(fileNameTitle)
