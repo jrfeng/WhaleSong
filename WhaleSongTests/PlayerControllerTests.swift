@@ -469,4 +469,17 @@ final class PlayerControllerTests: XCTestCase {
         XCTAssertNil(player.currentTrack)
     }
 
+
+    func testPlayingTrackClearsStaleMissingStatus() throws {
+        let track = try makeTrack(name: "not-missing.wav", seconds: 1)
+        track.isMissing = true
+        try context.save()
+        let player = PlayerController(context: context, defaults: defaults)
+
+        player.play(list: [track], startAt: 0)
+
+        XCTAssertFalse(track.isMissing, "文件实际存在时应立即清除误标的丢失状态")
+        XCTAssertEqual(player.currentTrack?.uid, track.uid)
+    }
+
 }
