@@ -89,18 +89,12 @@ struct FileInfoWindow: View {
 
 /// 文件信息内容
 struct FileInfoView: View {
-    private enum TitleSource: Hashable {
-        case metadata
-        case fileName
-    }
-
     let track: Track
     let onClose: () -> Void
 
     @Environment(\.modelContext) private var context
     @State private var repairMessage: String?
     @State private var titleMessage: String?
-    @State private var titleSource: TitleSource = .metadata
     @State private var createdAt: Date?
     @State private var modifiedAt: Date?
     @State private var diskSize: Int64?
@@ -109,7 +103,7 @@ struct FileInfoView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            titleSourcePicker
+            titleActions
             Divider()
             ScrollView {
                 VStack(spacing: 14) {
@@ -145,10 +139,7 @@ struct FileInfoView: View {
             footer
         }
         .background(Color(nsColor: .windowBackgroundColor))
-        .onAppear {
-            loadFileAttributes()
-            titleSource = track.title == fileNameTitle ? .fileName : .metadata
-        }
+        .onAppear(perform: loadFileAttributes)
         .onExitCommand(perform: onClose)
         .alert("修复歌曲元数据", isPresented: Binding(
             get: { repairMessage != nil },
@@ -207,41 +198,28 @@ struct FileInfoView: View {
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    private var titleSourceBinding: Binding<TitleSource> {
-        Binding(
-            get: { titleSource },
-            set: { newValue in
-                guard newValue != titleSource else { return }
-                titleSource = newValue
-                switch newValue {
-                case .fileName:
-                    track.title = fileNameTitle
-                    try? context.save()
-                case .metadata:
-                    restoreMetadataTitle()
-                }
-            }
-        )
-    }
-
-    private var titleSourcePicker: some View {
-        HStack(spacing: 12) {
+    private var titleActions: some View {
+        HStack(spacing: 10) {
             Text("歌曲标题")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
-            Picker(selection: titleSourceBinding) {
-                Text("元数据中的标题").tag(TitleSource.metadata)
-                Text("文件名作为标题").tag(TitleSource.fileName)
-            } label: {
-                EmptyView()
+            Button("元数据中的标题") {
+                restoreMetadataTitle()
             }
-            .labelsHidden()
-            .pickerStyle(.segmented)
-            .fixedSize()
+            .controlSize(.small)
+            Button("文件名作为标题") {
+                applyFileNameTitle()
+            }
+            .controlSize(.small)
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 22)
         .padding(.bottom, 16)
+    }
+
+    private func applyFileNameTitle() {
+        track.title = fileNameTitle
+        try? context.save()
     }
 
     private func restoreMetadataTitle() {
