@@ -16,6 +16,15 @@ enum MetadataTextRepair {
         )
     )
 
+    /// 混在中文里的合法标点；其它非 ASCII 符号（数学符号、注音符号等）
+    /// 通常意味着候选解码结果是假阳性，不能采用。
+    private static let allowedPunctuation: Set<Unicode.Scalar> = [
+        "，", "。", "！", "？", "、", "：", "；",
+        "（", "）", "《", "》", "「", "」", "『", "』",
+        "“", "”", "‘", "’", "—", "…", "·", "～", "・",
+        "／", "＼", "－", "＋", "＝", "＆", "％", "＃", "＠", "　"
+    ]
+
     /// 元数据里常见汉字，用来区分“解出来是中文”和“碰巧解出几个生僻字”。
     private static let commonHanzi: Set<Character> = Set(
         "的一是不了在人有我他她它这那为之大来以个中上们到说国和地也子时道出而要于就下得可你年生自会好家十用发天如然作方成者多日都三小军二无同么经法当起与看学进种将还分此心前面又定见只主没公从已工最关手间问很两最"
@@ -120,6 +129,10 @@ enum MetadataTextRepair {
         guard eastAsian >= 2 || (eastAsian == 1 && nonASCII.count == 1) else { return false }
         guard ratio >= 0.5 else { return false }
         if scalars.contains(where: { $0.value == 0xFFFD || isControl($0) || isPrivateUse($0) }) {
+            return false
+        }
+        // Big5/GBK 假阳性经常混入 ∫、ㄓ 这类非中文符号；合法中文标点除外。
+        if nonASCII.contains(where: { !isEastAsian($0) && !allowedPunctuation.contains($0) }) {
             return false
         }
         return scalars.contains { commonHanzi.contains(Character($0)) } || eastAsian >= 2

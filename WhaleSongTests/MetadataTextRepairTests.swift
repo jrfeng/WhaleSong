@@ -59,6 +59,13 @@ final class MetadataTextRepairTests: XCTestCase {
         XCTAssertEqual(MetadataTextRepair.repair(japanese), "こんにちは")
     }
 
+    func testRejectsBig5FalsePositiveFromCorruptTags() {
+        let title = "Colors of the Dusk - ¨¢-£¤¨²"
+        let album = "My Ocean - ¡ì¨²ao-¨¹-v"
+        XCTAssertEqual(MetadataTextRepair.repair(title), title)
+        XCTAssertEqual(MetadataTextRepair.repair(album), album)
+    }
+
     func testLeavesNormalTextAlone() {
         for text in [
             "Café", "Björk", "Mötley Crüe", "Beyoncé", "Dvořák", "Sigur Rós",
