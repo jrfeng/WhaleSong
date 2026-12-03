@@ -12,6 +12,7 @@
 		0645757A8B81B63EB17BAE6C /* Playlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE9A3A25E3E51B27198D416A /* Playlist.swift */; };
 		E808A0E0E69F31E1A5A4D673 /* Track.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADC4ADCE608E989D19AC4F2D /* Track.swift */; };
 		098215C9A6CBF856824B77C9 /* PreviewSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE9C0C5759F8C27ECB0A27D7 /* PreviewSupport.swift */; };
+		996BF6C91D894C21B991DC49 /* AudioFormatSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D29672E1CEF5BD1A4819A4A /* AudioFormatSupport.swift */; };
 		9249DD13470A444CAB2C7C4D /* AudioMetadataReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00FE6E46D4DB6C61B52E7C60 /* AudioMetadataReader.swift */; };
 		683ED288367E9DB2629AD6D3 /* AudioSessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3050E8CF7BE52DB0B6873F16 /* AudioSessionController.swift */; };
 		0C6A92B2345EABAD88AFAD8E /* AudioSpectrumTap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 798F85830540ED8CD548AC07 /* AudioSpectrumTap.swift */; };
@@ -59,6 +60,7 @@
 		3F440F28DB4A08FECB2BA58F /* WhaleSongApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D339D13BD66E3E91AD9BD46 /* WhaleSongApp.swift */; };
 		05A7B68CEB2565B34DE8A4BF /* AppLanguageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1301DB85151992BA8B1BB33 /* AppLanguageTests.swift */; };
 		BFD1AE81B1872CED4D7A94AB /* ArtworkPlaceholderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2960FDE14EA54DD832EEC212 /* ArtworkPlaceholderTests.swift */; };
+		9A62B4D783CA52D821A8E272 /* AudioFormatSupportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F4EF9CC093BBF9DC3321C37 /* AudioFormatSupportTests.swift */; };
 		FB2AE5553B0702B1A8E99CE6 /* CloudFileMonitorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F718801424AF61A80F8F551 /* CloudFileMonitorTests.swift */; };
 		3C18DA0AD155D9A5DE7A44D5 /* LibraryActionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 584E073A4FD79F5CCBF1F7C6 /* LibraryActionsTests.swift */; };
 		4DAB065FD4D1553F30F635FC /* LibraryImporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B228A40E32460404F519ED10 /* LibraryImporterTests.swift */; };
@@ -82,6 +84,7 @@
 		FE9A3A25E3E51B27198D416A /* Playlist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Playlist.swift; sourceTree = "<group>"; };
 		ADC4ADCE608E989D19AC4F2D /* Track.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Track.swift; sourceTree = "<group>"; };
 		EE9C0C5759F8C27ECB0A27D7 /* PreviewSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewSupport.swift; sourceTree = "<group>"; };
+		0D29672E1CEF5BD1A4819A4A /* AudioFormatSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioFormatSupport.swift; sourceTree = "<group>"; };
 		00FE6E46D4DB6C61B52E7C60 /* AudioMetadataReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioMetadataReader.swift; sourceTree = "<group>"; };
 		3050E8CF7BE52DB0B6873F16 /* AudioSessionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionController.swift; sourceTree = "<group>"; };
 		798F85830540ED8CD548AC07 /* AudioSpectrumTap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSpectrumTap.swift; sourceTree = "<group>"; };
@@ -129,6 +132,7 @@
 		7D339D13BD66E3E91AD9BD46 /* WhaleSongApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhaleSongApp.swift; sourceTree = "<group>"; };
 		D1301DB85151992BA8B1BB33 /* AppLanguageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguageTests.swift; sourceTree = "<group>"; };
 		2960FDE14EA54DD832EEC212 /* ArtworkPlaceholderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkPlaceholderTests.swift; sourceTree = "<group>"; };
+		7F4EF9CC093BBF9DC3321C37 /* AudioFormatSupportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioFormatSupportTests.swift; sourceTree = "<group>"; };
 		4F718801424AF61A80F8F551 /* CloudFileMonitorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudFileMonitorTests.swift; sourceTree = "<group>"; };
 		584E073A4FD79F5CCBF1F7C6 /* LibraryActionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryActionsTests.swift; sourceTree = "<group>"; };
 		B228A40E32460404F519ED10 /* LibraryImporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryImporterTests.swift; sourceTree = "<group>"; };
@@ -216,6 +220,7 @@
 		329BAEBF2C29C4260D14731F /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				0D29672E1CEF5BD1A4819A4A /* AudioFormatSupport.swift */,
 				00FE6E46D4DB6C61B52E7C60 /* AudioMetadataReader.swift */,
 				3050E8CF7BE52DB0B6873F16 /* AudioSessionController.swift */,
 				798F85830540ED8CD548AC07 /* AudioSpectrumTap.swift */,
@@ -291,6 +296,7 @@
 			children = (
 				D1301DB85151992BA8B1BB33 /* AppLanguageTests.swift */,
 				2960FDE14EA54DD832EEC212 /* ArtworkPlaceholderTests.swift */,
+				7F4EF9CC093BBF9DC3321C37 /* AudioFormatSupportTests.swift */,
 				4F718801424AF61A80F8F551 /* CloudFileMonitorTests.swift */,
 				584E073A4FD79F5CCBF1F7C6 /* LibraryActionsTests.swift */,
 				B228A40E32460404F519ED10 /* LibraryImporterTests.swift */,
@@ -401,6 +407,7 @@
 				0645757A8B81B63EB17BAE6C /* Playlist.swift in Sources */,
 				E808A0E0E69F31E1A5A4D673 /* Track.swift in Sources */,
 				098215C9A6CBF856824B77C9 /* PreviewSupport.swift in Sources */,
+				996BF6C91D894C21B991DC49 /* AudioFormatSupport.swift in Sources */,
 				9249DD13470A444CAB2C7C4D /* AudioMetadataReader.swift in Sources */,
 				683ED288367E9DB2629AD6D3 /* AudioSessionController.swift in Sources */,
 				0C6A92B2345EABAD88AFAD8E /* AudioSpectrumTap.swift in Sources */,
@@ -455,6 +462,7 @@
 			files = (
 				05A7B68CEB2565B34DE8A4BF /* AppLanguageTests.swift in Sources */,
 				BFD1AE81B1872CED4D7A94AB /* ArtworkPlaceholderTests.swift in Sources */,
+				9A62B4D783CA52D821A8E272 /* AudioFormatSupportTests.swift in Sources */,
 				FB2AE5553B0702B1A8E99CE6 /* CloudFileMonitorTests.swift in Sources */,
 				3C18DA0AD155D9A5DE7A44D5 /* LibraryActionsTests.swift in Sources */,
 				4DAB065FD4D1553F30F635FC /* LibraryImporterTests.swift in Sources */,

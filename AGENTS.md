@@ -38,7 +38,7 @@ Whale Song（鲸歌）：macOS 本地音乐播放器，SwiftUI + SwiftData + AVF
 3. **分支约定**：日常开发在 `dev`，**`dev` 的推送由代理自行决定**；`main` 只在发版时合并，**合并前必须得到用户明确同意**。
 4. **AI 提交身份**：提交时用 `git -c user.name="AI-Assistant" -c user.email="$(git config user.email)" commit -m "…"`。`user.name` 固定为 `"AI-Assistant"`，`user.email` 保持仓库已有邮箱；不要改全局/仓库配置，也不要把邮箱写死。
 5. **UI 用原生 SwiftUI**：`NavigationSplitView`、`List(selection:)`、`Form`、工具栏、SF Symbols。不要自绘图标、不要彩色渐变占位图（用户明确要求过）。
-6. **不要动已验证的窗口行为**：见 [decisions.md](docs/agent/decisions.md)，尤其是「播放界面是主窗口内 overlay」「主窗口是 `WindowGroup`」「不要给根视图加 `.frame(minWidth:)` / 全局 `.animation`」。
+6. **不要动已验证的窗口行为**：见 [decisions.md](docs/agent/decisions.md)，尤其是「播放界面是主窗口内 overlay」「主窗口是单实例 `Window`」「不要给根视图加 `.frame(minWidth:)` / 全局 `.animation`」。
 7. **优先保证跨平台**：新增/修改代码尽量使用 SwiftUI、SwiftData、AVFoundation、Foundation 等跨平台 API。必须使用 AppKit、Core Audio HAL、NSWorkspace、IOBluetooth 等 macOS 专属能力时，用 `#if os(macOS)` 隔离，或为移动端提供等价实现。
    **如果本次改动暂时只能支持 macOS、会降低跨平台能力，或需要新增平台专属文件/依赖，必须在汇报中明确提醒人类开发者，不要静默引入。**
 
@@ -51,7 +51,7 @@ cd ~/Documents/WhaleSong
 ./build.sh
 open build/WhaleSong.app
 
-# 测试（当前 113 个用例）
+# 测试（当前 116 个用例）
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
   xcodebuild -project WhaleSong.xcodeproj -scheme WhaleSong \
   -configuration Debug -derivedDataPath build/DiagDerived test
@@ -70,7 +70,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 ## 5. 完成前自检
 
 - [ ] `./build.sh` 成功，`build/WhaleSong.app` 能启动
-- [ ] `xcodebuild test` 全绿（当前 113 个）
+- [ ] `xcodebuild test` 全绿（当前 116 个）
 - [ ] 新增/删除源文件后跑过 `generate_project.py`
 - [ ] 新增代码是否跨平台；macOS 专属 API 是否已隔离，或已在汇报中说明平台限制
 - [ ] 共享核心改动后跑过 `python3 Tools/check_platform_boundaries.py`
@@ -84,13 +84,12 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 | 路径 | 内容 |
 |---|---|
 | `WhaleSong/WhaleSongApp.swift` | App 入口、ModelContainer、场景与命令 |
-| `WhaleSong/AppDelegate.swift` | Dock 重开、访达打开文件 |
 | `WhaleSong/Models/` | `Track` / `Playlist` / `LibraryFolder` / 枚举 |
 | `WhaleSong/Services/` | 播放、导入、系统媒体中心、音频会话、频谱、iCloud、歌单 JSON |
 | `WhaleSong/Views/` | 主窗口、播放界面、频谱、队列、设置、专辑/艺术家浏览 |
 | `WhaleSong/Utilities/` | 格式化、存储位置、窗口重建、播放条高度、打开文件协调、语言 |
 | `WhaleSong/Resources/` | `Info.plist`、`AppIcon.icns`、String Catalogs |
-| `WhaleSongTests/` | 12 个测试文件、113 个用例 |
+| `WhaleSongTests/` | 13 个测试文件、116 个用例 |
 | `Tools/` | 工程生成、图标绘制、音频 tap 探针 |
 | `docs/agent/` | 这套代理文档 |
 

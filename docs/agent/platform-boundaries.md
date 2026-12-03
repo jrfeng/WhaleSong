@@ -15,6 +15,7 @@
 | `WhaleSong/Models/Enums.swift` | 排序、筛选等枚举 |
 | `WhaleSong/Services/PlayerController.swift` | 播放、队列、进度 |
 | `WhaleSong/Services/CloudFileMonitor.swift` | iCloud 文件状态 |
+| `WhaleSong/Services/AudioFormatSupport.swift` | 系统支持的音频格式与缓存 |
 | `WhaleSong/Services/AudioSpectrumTap.swift` | 音频 tap 生命周期 |
 | `WhaleSong/Services/SpectrumAnalyzer.swift` | FFT 与频段能量 |
 | `WhaleSong/Services/LibraryActions.swift` | 资料库增删与歌单引用 |

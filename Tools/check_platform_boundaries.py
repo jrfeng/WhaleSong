@@ -16,6 +16,7 @@ SHARED_CORE = [
     "WhaleSong/Models/Enums.swift",
     "WhaleSong/Services/PlayerController.swift",
     "WhaleSong/Services/CloudFileMonitor.swift",
+    "WhaleSong/Services/AudioFormatSupport.swift",
     "WhaleSong/Services/AudioSpectrumTap.swift",
     "WhaleSong/Services/SpectrumAnalyzer.swift",
     "WhaleSong/Services/LibraryActions.swift",

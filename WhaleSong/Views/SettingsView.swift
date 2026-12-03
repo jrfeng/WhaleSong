@@ -19,6 +19,7 @@ struct SettingsView: View {
     @AppStorage(AppLanguage.defaultsKey) private var languageRaw = AppLanguage.system.rawValue
     @AppStorage("settings.selectedTab") private var selectedTab = SettingsTab.general.rawValue
     @State private var showRestartAlert = false
+    @State private var supportedFormats = AudioFormatSupport.supportedExtensions.sorted()
 
     var body: some View {
         TabView(selection: Binding(
@@ -149,6 +150,20 @@ struct SettingsView: View {
                 }
             } header: {
                 Text("扫描")
+            }
+
+            Section {
+                Text(supportedFormats.map { $0.uppercased() }.joined(separator: "  "))
+                    .font(.callout)
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Button("刷新") {
+                    supportedFormats = AudioFormatSupport.refresh().sorted()
+                }
+            } header: {
+                Text("支持的音频格式")
+            } footer: {
+                Text("列表来自系统 AVFoundation，系统升级后会自动更新。")
             }
 
             Section {

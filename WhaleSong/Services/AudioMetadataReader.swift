@@ -24,11 +24,10 @@ struct AudioMetadata: Sendable {
 
 /// 扫描目录里的音频文件
 enum AudioFileScanner {
-    /// AVFoundation（AVAudioFile / AVAsset）在 macOS 上可解码的常见扩展名
-    static let supportedExtensions: Set<String> = [
-        "mp3", "mp2", "m4a", "m4b", "aac", "wav", "wave", "aif", "aiff", "aifc",
-        "caf", "alac", "flac", "au", "snd", "mp4", "m4p", "act", "amr", "3gp", "sdd"
-    ]
+    /// 系统当前可解码的扩展名；由 AudioFormatSupport 按系统和版本缓存。
+    static var supportedExtensions: Set<String> {
+        AudioFormatSupport.supportedExtensions
+    }
 
     static func isSupported(_ url: URL) -> Bool {
         let name = url.lastPathComponent

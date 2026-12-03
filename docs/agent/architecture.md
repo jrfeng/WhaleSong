@@ -31,6 +31,7 @@ Services/         业务逻辑（@MainActor @Observable）
   ├─ NowPlayingController 系统「正在播放」与远程指令
   ├─ AudioSessionController Core Audio 设备/音量/打断
   ├─ SpectrumAnalyzer     tap + FFT，输出 24 段能量
+  ├─ AudioFormatSupport   系统支持格式 + 版本缓存
   ├─ CloudFileMonitor     iCloud 云端状态与按需下载
   └─ PlaylistTransfer     歌单 JSON 导入导出
 
