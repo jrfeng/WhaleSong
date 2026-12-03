@@ -20,6 +20,19 @@ def q(value: str) -> str:
 
 APP_SWIFT = [p for p in sorted(APP_DIR.rglob("*.swift")) if p.name != "Test.swift"]
 TEST_SWIFT = sorted(TEST_DIR.rglob("*.swift"))
+
+MOBILE_SWIFT = sorted((APP_DIR / "Mobile").rglob("*.swift"))
+SHARED_NAMES = {
+    "Enums.swift", "LibraryFolder.swift", "Playlist.swift", "Track.swift",
+    "AudioSpectrumTap.swift", "CloudFileMonitor.swift", "LibraryActions.swift",
+    "PlayerController.swift", "PlaylistTransfer.swift", "SpectrumAnalyzer.swift",
+    "Formatting.swift", "MetadataTextRepair.swift", "StoreLocation.swift",
+}
+IOS_ONLY_NAMES = {p.name for p in MOBILE_SWIFT}
+MAC_ONLY_NAMES = {
+    p.name for p in APP_SWIFT
+    if p.name not in SHARED_NAMES and p.name not in IOS_ONLY_NAMES
+}
 APP_ICON = APP_DIR / "Resources" / "AppIcon.icns"
 LOCALIZABLE = APP_DIR / "Resources" / "Localizable.xcstrings"
 INFOPLIST_STRINGS = APP_DIR / "Resources" / "InfoPlist.xcstrings"
@@ -319,7 +332,7 @@ def project_settings(debug: bool) -> list:
         ("GCC_C_LANGUAGE_STANDARD", "gnu17"),
         ("GCC_NO_COMMON_BLOCKS", "YES"),
         ("MACOSX_DEPLOYMENT_TARGET", "14.0"),
-        ("SDKROOT", "macosx"),
+        ("SDKROOT", "auto"),
         ("SWIFT_VERSION", "5.0"),
         ("SWIFT_STRICT_CONCURRENCY", "minimal"),
     ]
@@ -359,6 +372,14 @@ def app_settings(debug: bool) -> list:
         ("PRODUCT_BUNDLE_IDENTIFIER", "local.whalesong"),
         ("PRODUCT_NAME", "\"$(TARGET_NAME)\""),
         ("SWIFT_EMIT_LOC_STRINGS", "YES"),
+        ("SDKROOT", "auto"),
+        ("SUPPORTED_PLATFORMS", "\"macosx iphoneos iphonesimulator\""),
+        ("TARGETED_DEVICE_FAMILY", "\"1,2\""),
+        ("IPHONEOS_DEPLOYMENT_TARGET", "17.0"),
+        ("SUPPORTS_MACCATALYST", "NO"),
+        ("EXCLUDED_SOURCE_FILE_NAMES[sdk=iphoneos*]", q(" ".join(sorted(MAC_ONLY_NAMES)))),
+        ("EXCLUDED_SOURCE_FILE_NAMES[sdk=iphonesimulator*]", q(" ".join(sorted(MAC_ONLY_NAMES)))),
+        ("EXCLUDED_SOURCE_FILE_NAMES[sdk=macosx*]", q(" ".join(sorted(IOS_ONLY_NAMES)))),
     ]
     if debug:
         settings.append(("ENABLE_DEBUG_DYLIB", "YES"))
@@ -385,7 +406,7 @@ def config_block(key: str, name: str, settings: list, base: str = ""):
         w(f"\t\t\tbaseConfigurationReference = {base};")
     w("\t\t\tbuildSettings = {")
     for k, v in settings:
-        w(f"\t\t\t\t{k} = {v};")
+        w(f"\t\t\t\t{q(k)} = {v};")
     w("\t\t\t};")
     w(f"\t\t\tname = {name};")
     w("\t\t};")

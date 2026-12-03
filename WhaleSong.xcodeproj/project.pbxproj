@@ -8,6 +8,14 @@
 
 /* Begin PBXBuildFile section */
 		6E09DB653374E695E27008F6 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B5020D79C81706C9BF1E0A1 /* AppDelegate.swift */; };
+		40C57BFEBA590D430A3C62EC /* MobileApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69CE5EFD731753504C9A8328 /* MobileApp.swift */; };
+		1CB377B20C14C108972462C0 /* MobileArtworkImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E81CBFA0FBC19D2F450266F /* MobileArtworkImage.swift */; };
+		66C843BC5713607A5FCDC851 /* MobileLibraryImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AE2529E15BDBDFE5FFFC195 /* MobileLibraryImporter.swift */; };
+		69349031481CB7CB96F4BD43 /* MobileMetadataReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = F61081072F78F3EBECABDF35 /* MobileMetadataReader.swift */; };
+		1440F5B2689FA50A9A77F905 /* MobileNowPlayingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F8D00AF0768E4244955E78 /* MobileNowPlayingView.swift */; };
+		D82E96C3972576D9353D0870 /* MobilePlayerBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC9D9CFF01BCF4C532FE103 /* MobilePlayerBar.swift */; };
+		3C1F1755AE8749C88B441F3F /* MobileRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CB15ED2BB1EC97DFB424D07 /* MobileRootView.swift */; };
+		06A0FE24B082F75BFF4FEA90 /* MobileTrackRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 590B192EE0F3DE8290F80D7E /* MobileTrackRow.swift */; };
 		207A652A43770042AE718E9F /* Enums.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3EFAD07E7BADA192E25AE55 /* Enums.swift */; };
 		8A5DEEBE5749C411C14120BF /* LibraryFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB3027563EE51770B89439CE /* LibraryFolder.swift */; };
 		0645757A8B81B63EB17BAE6C /* Playlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE9A3A25E3E51B27198D416A /* Playlist.swift */; };
@@ -81,6 +89,14 @@
 		84337AD8D27FCD69AF2C4FC2 /* WhaleSong.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WhaleSong.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B5A2BEBE86215B3F6D160426 /* WhaleSongTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WhaleSongTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5B5020D79C81706C9BF1E0A1 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		69CE5EFD731753504C9A8328 /* MobileApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileApp.swift; sourceTree = "<group>"; };
+		4E81CBFA0FBC19D2F450266F /* MobileArtworkImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileArtworkImage.swift; sourceTree = "<group>"; };
+		7AE2529E15BDBDFE5FFFC195 /* MobileLibraryImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileLibraryImporter.swift; sourceTree = "<group>"; };
+		F61081072F78F3EBECABDF35 /* MobileMetadataReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileMetadataReader.swift; sourceTree = "<group>"; };
+		98F8D00AF0768E4244955E78 /* MobileNowPlayingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileNowPlayingView.swift; sourceTree = "<group>"; };
+		7CC9D9CFF01BCF4C532FE103 /* MobilePlayerBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobilePlayerBar.swift; sourceTree = "<group>"; };
+		9CB15ED2BB1EC97DFB424D07 /* MobileRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileRootView.swift; sourceTree = "<group>"; };
+		590B192EE0F3DE8290F80D7E /* MobileTrackRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileTrackRow.swift; sourceTree = "<group>"; };
 		F3EFAD07E7BADA192E25AE55 /* Enums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Enums.swift; sourceTree = "<group>"; };
 		CB3027563EE51770B89439CE /* LibraryFolder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryFolder.swift; sourceTree = "<group>"; };
 		FE9A3A25E3E51B27198D416A /* Playlist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Playlist.swift; sourceTree = "<group>"; };
@@ -178,6 +194,7 @@
 		B9E46FA43BA2D3CA57EF1770 /* WhaleSong */ = {
 			isa = PBXGroup;
 			children = (
+				5315C8280A873EDD11638F30 /* Mobile */,
 				41BC3ABA728444DE3E6A444E /* Models */,
 				8DB17239BBA55430D008A3DA /* Previews */,
 				0C5F94C6BEC531FC32E7E98B /* Resources */,
@@ -188,6 +205,21 @@
 				7D339D13BD66E3E91AD9BD46 /* WhaleSongApp.swift */,
 			);
 			path = WhaleSong;
+			sourceTree = "<group>";
+		};
+		5315C8280A873EDD11638F30 /* Mobile */ = {
+			isa = PBXGroup;
+			children = (
+				69CE5EFD731753504C9A8328 /* MobileApp.swift */,
+				4E81CBFA0FBC19D2F450266F /* MobileArtworkImage.swift */,
+				7AE2529E15BDBDFE5FFFC195 /* MobileLibraryImporter.swift */,
+				F61081072F78F3EBECABDF35 /* MobileMetadataReader.swift */,
+				98F8D00AF0768E4244955E78 /* MobileNowPlayingView.swift */,
+				7CC9D9CFF01BCF4C532FE103 /* MobilePlayerBar.swift */,
+				9CB15ED2BB1EC97DFB424D07 /* MobileRootView.swift */,
+				590B192EE0F3DE8290F80D7E /* MobileTrackRow.swift */,
+			);
+			path = Mobile;
 			sourceTree = "<group>";
 		};
 		41BC3ABA728444DE3E6A444E /* Models */ = {
@@ -406,6 +438,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				6E09DB653374E695E27008F6 /* AppDelegate.swift in Sources */,
+				40C57BFEBA590D430A3C62EC /* MobileApp.swift in Sources */,
+				1CB377B20C14C108972462C0 /* MobileArtworkImage.swift in Sources */,
+				66C843BC5713607A5FCDC851 /* MobileLibraryImporter.swift in Sources */,
+				69349031481CB7CB96F4BD43 /* MobileMetadataReader.swift in Sources */,
+				1440F5B2689FA50A9A77F905 /* MobileNowPlayingView.swift in Sources */,
+				D82E96C3972576D9353D0870 /* MobilePlayerBar.swift in Sources */,
+				3C1F1755AE8749C88B441F3F /* MobileRootView.swift in Sources */,
+				06A0FE24B082F75BFF4FEA90 /* MobileTrackRow.swift in Sources */,
 				207A652A43770042AE718E9F /* Enums.swift in Sources */,
 				8A5DEEBE5749C411C14120BF /* LibraryFolder.swift in Sources */,
 				0645757A8B81B63EB17BAE6C /* Playlist.swift in Sources */,
@@ -514,7 +554,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				SDKROOT = macosx;
+				SDKROOT = auto;
 				SWIFT_VERSION = 5.0;
 				SWIFT_STRICT_CONCURRENCY = minimal;
 				DEBUG_INFORMATION_FORMAT = dwarf;
@@ -541,7 +581,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				SDKROOT = macosx;
+				SDKROOT = auto;
 				SWIFT_VERSION = 5.0;
 				SWIFT_STRICT_CONCURRENCY = minimal;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
@@ -568,6 +608,14 @@
 				PRODUCT_BUNDLE_IDENTIFIER = local.whalesong;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SUPPORTS_MACCATALYST = NO;
+				"EXCLUDED_SOURCE_FILE_NAMES[sdk=iphoneos*]" = "AlbumBrowserView.swift AppDelegate.swift AppLanguage.swift ArtistBrowserView.swift ArtworkPalette.swift AudioMetadataReader.swift AudioSessionController.swift AudioSettingsView.swift BarsSpectrumRenderer.swift BlocksSpectrumRenderer.swift ContentView.swift DotsSpectrumRenderer.swift FileIconArtwork.swift FileInfoWindow.swift LibraryImporter.swift MiniEqualizerView.swift MirroredSpectrumRenderer.swift MusicCommands.swift NowPlayingController.swift NowPlayingQueueView.swift NowPlayingView.swift OpenFileCoordinator.swift PlayerBarMetrics.swift PlayerBarView.swift PreviewSupport.swift QueueView.swift RadialSpectrumView.swift RibbonSpectrumRenderer.swift RidgesSpectrumRenderer.swift SettingsView.swift SharedViews.swift SidebarView.swift SpectrumLevelsModel.swift SpectrumRenderer.swift SpectrumStyle.swift SpectrumView.swift TrackListView.swift VolumeLocator.swift WhaleSongApp.swift WindowOpener.swift";
+				"EXCLUDED_SOURCE_FILE_NAMES[sdk=iphonesimulator*]" = "AlbumBrowserView.swift AppDelegate.swift AppLanguage.swift ArtistBrowserView.swift ArtworkPalette.swift AudioMetadataReader.swift AudioSessionController.swift AudioSettingsView.swift BarsSpectrumRenderer.swift BlocksSpectrumRenderer.swift ContentView.swift DotsSpectrumRenderer.swift FileIconArtwork.swift FileInfoWindow.swift LibraryImporter.swift MiniEqualizerView.swift MirroredSpectrumRenderer.swift MusicCommands.swift NowPlayingController.swift NowPlayingQueueView.swift NowPlayingView.swift OpenFileCoordinator.swift PlayerBarMetrics.swift PlayerBarView.swift PreviewSupport.swift QueueView.swift RadialSpectrumView.swift RibbonSpectrumRenderer.swift RidgesSpectrumRenderer.swift SettingsView.swift SharedViews.swift SidebarView.swift SpectrumLevelsModel.swift SpectrumRenderer.swift SpectrumStyle.swift SpectrumView.swift TrackListView.swift VolumeLocator.swift WhaleSongApp.swift WindowOpener.swift";
+				"EXCLUDED_SOURCE_FILE_NAMES[sdk=macosx*]" = "MobileApp.swift MobileArtworkImage.swift MobileLibraryImporter.swift MobileMetadataReader.swift MobileNowPlayingView.swift MobilePlayerBar.swift MobileRootView.swift MobileTrackRow.swift";
 				ENABLE_DEBUG_DYLIB = YES;
 			};
 			name = Debug;
@@ -588,6 +636,14 @@
 				PRODUCT_BUNDLE_IDENTIFIER = local.whalesong;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SUPPORTS_MACCATALYST = NO;
+				"EXCLUDED_SOURCE_FILE_NAMES[sdk=iphoneos*]" = "AlbumBrowserView.swift AppDelegate.swift AppLanguage.swift ArtistBrowserView.swift ArtworkPalette.swift AudioMetadataReader.swift AudioSessionController.swift AudioSettingsView.swift BarsSpectrumRenderer.swift BlocksSpectrumRenderer.swift ContentView.swift DotsSpectrumRenderer.swift FileIconArtwork.swift FileInfoWindow.swift LibraryImporter.swift MiniEqualizerView.swift MirroredSpectrumRenderer.swift MusicCommands.swift NowPlayingController.swift NowPlayingQueueView.swift NowPlayingView.swift OpenFileCoordinator.swift PlayerBarMetrics.swift PlayerBarView.swift PreviewSupport.swift QueueView.swift RadialSpectrumView.swift RibbonSpectrumRenderer.swift RidgesSpectrumRenderer.swift SettingsView.swift SharedViews.swift SidebarView.swift SpectrumLevelsModel.swift SpectrumRenderer.swift SpectrumStyle.swift SpectrumView.swift TrackListView.swift VolumeLocator.swift WhaleSongApp.swift WindowOpener.swift";
+				"EXCLUDED_SOURCE_FILE_NAMES[sdk=iphonesimulator*]" = "AlbumBrowserView.swift AppDelegate.swift AppLanguage.swift ArtistBrowserView.swift ArtworkPalette.swift AudioMetadataReader.swift AudioSessionController.swift AudioSettingsView.swift BarsSpectrumRenderer.swift BlocksSpectrumRenderer.swift ContentView.swift DotsSpectrumRenderer.swift FileIconArtwork.swift FileInfoWindow.swift LibraryImporter.swift MiniEqualizerView.swift MirroredSpectrumRenderer.swift MusicCommands.swift NowPlayingController.swift NowPlayingQueueView.swift NowPlayingView.swift OpenFileCoordinator.swift PlayerBarMetrics.swift PlayerBarView.swift PreviewSupport.swift QueueView.swift RadialSpectrumView.swift RibbonSpectrumRenderer.swift RidgesSpectrumRenderer.swift SettingsView.swift SharedViews.swift SidebarView.swift SpectrumLevelsModel.swift SpectrumRenderer.swift SpectrumStyle.swift SpectrumView.swift TrackListView.swift VolumeLocator.swift WhaleSongApp.swift WindowOpener.swift";
+				"EXCLUDED_SOURCE_FILE_NAMES[sdk=macosx*]" = "MobileApp.swift MobileArtworkImage.swift MobileLibraryImporter.swift MobileMetadataReader.swift MobileNowPlayingView.swift MobilePlayerBar.swift MobileRootView.swift MobileTrackRow.swift";
 			};
 			name = Release;
 		};
