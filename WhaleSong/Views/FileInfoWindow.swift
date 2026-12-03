@@ -241,6 +241,7 @@ struct FileInfoView: View {
                     .foregroundStyle(metadataTitleIsPlaceholder ? .secondary : .primary)
                 Spacer(minLength: 8)
                 metadataTitleControl
+                    .frame(width: 56)
             }
             HStack(spacing: 12) {
                 Text("文件名")
@@ -254,6 +255,7 @@ struct FileInfoView: View {
                 if fileReadable {
                     Button("使用") { useFileNameTitle() }
                         .controlSize(.small)
+                        .frame(width: 56)
                         .disabled(fileNameTitle.isEmpty)
                 }
             }
@@ -282,7 +284,6 @@ struct FileInfoView: View {
         case .loading:
             ProgressView()
                 .controlSize(.small)
-                .frame(width: 52)
         case .loaded(let title):
             Button("使用") { useMetadataTitle(title) }
                 .controlSize(.small)
