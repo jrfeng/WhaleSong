@@ -1,6 +1,7 @@
 import AVFoundation
 import Accelerate
 import Foundation
+import os
 
 /// 从 AVPlayer 的音频管线（MTAudioProcessingTap）取 PCM，做 FFT 得到频段能量，
 /// 供「播放」窗口画方块频谱。实时线程只做拷贝，FFT 在后台串行队列完成。
@@ -16,10 +17,16 @@ final class SpectrumAnalyzer: @unchecked Sendable {
 
     private let lock = NSLock()
     private var levels: [Float]
-    private var pending: [Float]
-    private var pendingCount = 0
-    private var processing = false
     private let analysisQueue = DispatchQueue(label: "WhaleSong.spectrum", qos: .userInitiated)
+    private var analysisScratch: [Float]
+
+    /// 实时线程与后台分析线程之间只交换一块预分配缓冲：
+    /// tap 回调里不做分配、不取 NSLock、不 dispatch，避免卡住音频渲染线程。
+    private let realtimeLock: UnsafeMutablePointer<os_unfair_lock>
+    private let realtimeBuffer: UnsafeMutablePointer<Float>
+    private let realtimeCapacity = 16384
+    private var realtimeCount = 0
+    private var timer: DispatchSourceTimer?
 
     private var sampleRate: Double = 44100
     private var bandRanges: [(Int, Int)] = []
@@ -39,8 +46,20 @@ final class SpectrumAnalyzer: @unchecked Sendable {
             imagp: UnsafeMutablePointer<Float>.allocate(capacity: half)
         )
         levels = [Float](repeating: 0, count: bandCount)
-        pending = [Float](repeating: 0, count: fftSize)
+        analysisScratch = [Float](repeating: 0, count: fftSize)
+        realtimeLock = UnsafeMutablePointer<os_unfair_lock>.allocate(capacity: 1)
+        realtimeLock.initialize(to: os_unfair_lock())
+        realtimeBuffer = UnsafeMutablePointer<Float>.allocate(capacity: realtimeCapacity)
         updateBandRanges()
+    }
+
+    deinit {
+        timer?.cancel()
+        realtimeBuffer.deallocate()
+        realtimeLock.deinitialize(count: 1)
+        realtimeLock.deallocate()
+        split.realp.deallocate()
+        split.imagp.deallocate()
     }
 
     // MARK: - 取 PCM
@@ -72,13 +91,18 @@ final class SpectrumAnalyzer: @unchecked Sendable {
         let mix = AVMutableAudioMix()
         mix.inputParameters = [params]
         item.audioMix = mix
+        startTimer()
     }
 
     func detach() {
+        timer?.cancel()
+        timer = nil
         tap = nil
+        os_unfair_lock_lock(realtimeLock)
+        realtimeCount = 0
+        os_unfair_lock_unlock(realtimeLock)
         lock.lock()
         levels = [Float](repeating: 0, count: bandCount)
-        pendingCount = 0
         lock.unlock()
     }
 
@@ -89,44 +113,43 @@ final class SpectrumAnalyzer: @unchecked Sendable {
         updateBandRanges()
     }
 
-    func ingest(_ samples: [Float]) {
-        guard !samples.isEmpty else { return }
-        lock.lock()
-        let count = min(samples.count, pending.count)
-        pending.withUnsafeMutableBufferPointer { buffer in
-            guard let base = buffer.baseAddress else { return }
-            base.update(from: samples, count: count)
-        }
-        pendingCount = count
-        let shouldSchedule = !processing
-        processing = true
-        lock.unlock()
-
-        if shouldSchedule {
-            analysisQueue.async { [weak self] in
-                self?.analyzePending()
-            }
-        }
+    /// 实时线程调用：只做一次 trylock + memcpy，失败就丢掉这一帧。
+    /// 不分配内存、不取 NSLock、不 dispatch，避免阻塞音频渲染。
+    func ingestRealtime(_ samples: UnsafePointer<Float>, count: Int) {
+        guard count > 0, os_unfair_lock_trylock(realtimeLock) else { return }
+        let copied = min(count, realtimeCapacity, fftSize)
+        realtimeBuffer.update(from: samples, count: copied)
+        realtimeCount = copied
+        os_unfair_lock_unlock(realtimeLock)
     }
 
-    func analyzePending() {
-        lock.lock()
-        let count = pendingCount
-        var samples = [Float](repeating: 0, count: fftSize)
+    private func startTimer() {
+        timer?.cancel()
+        let timer = DispatchSource.makeTimerSource(queue: analysisQueue)
+        timer.schedule(deadline: .now(), repeating: .milliseconds(33), leeway: .milliseconds(5))
+        timer.setEventHandler { [weak self] in
+            self?.consumePending()
+        }
+        timer.resume()
+        self.timer = timer
+    }
+
+    /// 后台串行队列：把实时缓冲搬到分析缓冲，再做 FFT。
+    private func consumePending() {
+        var count = 0
+        os_unfair_lock_lock(realtimeLock)
+        count = min(realtimeCount, fftSize)
         if count > 0 {
-            samples.withUnsafeMutableBufferPointer { buffer in
-                guard let base = buffer.baseAddress else { return }
-                pending.withUnsafeBufferPointer { source in
-                    base.update(from: source.baseAddress!, count: min(count, fftSize))
-                }
+            analysisScratch.withUnsafeMutableBufferPointer { destination in
+                guard let base = destination.baseAddress else { return }
+                base.update(from: realtimeBuffer, count: count)
             }
         }
-        pendingCount = 0
-        processing = false
-        lock.unlock()
+        realtimeCount = 0
+        os_unfair_lock_unlock(realtimeLock)
 
         guard count > 0 else { return }
-        let bands = computeBands(samples: samples, count: count)
+        let bands = computeBands(samples: analysisScratch, count: count)
 
         lock.lock()
         for index in levels.indices {
@@ -241,5 +264,5 @@ private let spectrumTapProcess: MTAudioProcessingTapProcessCallback = { tap, num
     let count = Int(buffer.mDataByteSize) / MemoryLayout<Float>.size
     guard count > 0 else { return }
     let pointer = raw.assumingMemoryBound(to: Float.self)
-    analyzer.ingest(Array(UnsafeBufferPointer(start: pointer, count: count)))
+    analyzer.ingestRealtime(pointer, count: count)
 }
