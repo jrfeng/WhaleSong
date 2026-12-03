@@ -356,7 +356,7 @@ def app_settings(debug: bool) -> list:
         ("LOCALIZATION_PREFERS_STRING_CATALOGS", "YES"),
         ("LD_RUNPATH_SEARCH_PATHS", "(\"$(inherited)\", \"@executable_path/../Frameworks\")"),
         ("MARKETING_VERSION", "1.0"),
-        ("PRODUCT_BUNDLE_IDENTIFIER", "local.nutmusic"),
+        ("PRODUCT_BUNDLE_IDENTIFIER", "local.whalesong"),
         ("PRODUCT_NAME", "\"$(TARGET_NAME)\""),
         ("SWIFT_EMIT_LOC_STRINGS", "YES"),
     ]
@@ -373,7 +373,7 @@ def test_settings(debug: bool) -> list:
         ("GENERATE_INFOPLIST_FILE", "YES"),
         ("LD_RUNPATH_SEARCH_PATHS", "(\"$(inherited)\", \"@executable_path/../Frameworks\", \"@loader_path/../Frameworks\")"),
         ("MARKETING_VERSION", "1.0"),
-        ("PRODUCT_BUNDLE_IDENTIFIER", "local.nutmusic.tests"),
+        ("PRODUCT_BUNDLE_IDENTIFIER", "local.whalesong.tests"),
         ("PRODUCT_NAME", "\"$(TARGET_NAME)\""),
         ("TEST_HOST", "\"$(BUILT_PRODUCTS_DIR)/WhaleSong.app/Contents/MacOS/WhaleSong\""),
     ]
