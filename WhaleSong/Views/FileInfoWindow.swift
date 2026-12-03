@@ -92,6 +92,8 @@ struct FileInfoView: View {
     let track: Track
     let onClose: () -> Void
 
+    @Environment(\.modelContext) private var context
+    @State private var repairMessage: String?
     @State private var createdAt: Date?
     @State private var modifiedAt: Date?
     @State private var diskSize: Int64?
@@ -136,6 +138,14 @@ struct FileInfoView: View {
         .background(Color(nsColor: .windowBackgroundColor))
         .onAppear(perform: loadFileAttributes)
         .onExitCommand(perform: onClose)
+        .alert("修复歌曲元数据", isPresented: Binding(
+            get: { repairMessage != nil },
+            set: { if !$0 { repairMessage = nil } }
+        )) {
+            Button("好") { repairMessage = nil }
+        } message: {
+            Text(repairMessage ?? "")
+        }
     }
 
     private var header: some View {
@@ -156,6 +166,14 @@ struct FileInfoView: View {
                 }
             }
             Spacer(minLength: 0)
+            Button("修复歌曲元数据") {
+                let count = LibraryActions.repairMetadata([track], context: context)
+                repairMessage = count > 0
+                    ? String(localized: "已修复 \(count) 首歌曲的元数据。")
+                    : String(localized: "没有发现可修复的乱码。")
+            }
+            .controlSize(.small)
+            .help("修复当前曲目的乱码元数据")
         }
         .padding(20)
     }
