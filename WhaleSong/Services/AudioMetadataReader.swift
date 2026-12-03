@@ -96,17 +96,27 @@ extension AudioFileScanner {
 
 /// 读取音频文件的标签与格式信息
 enum AudioMetadataReader {
+    enum TitleReadResult {
+        case title(String)
+        case noTitle
+        case failed
+    }
+
     /// 只读取标题，供文件信息窗口在后台刷新；不解析封面、格式或文件属性。
-    static func readTitle(url: URL) async -> String? {
-        guard AudioFileScanner.isSupported(url) else { return nil }
+    static func readTitleResult(url: URL) async -> TitleReadResult {
+        guard AudioFileScanner.isSupported(url) else { return .noTitle }
         let asset = AVURLAsset(url: url, options: [AVURLAssetPreferPreciseDurationAndTimingKey: false])
-        guard let items = try? await asset.load(.metadata) else { return nil }
-        for item in items where item.commonKey == .commonKeyTitle {
-            guard let value = try? await item.load(.value) as? String else { continue }
-            let title = value.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !title.isEmpty { return title }
+        do {
+            let items = try await asset.load(.metadata)
+            for item in items where item.commonKey == .commonKeyTitle {
+                guard let value = try? await item.load(.value) as? String else { continue }
+                let title = value.trimmingCharacters(in: .whitespacesAndNewlines)
+                if !title.isEmpty { return .title(title) }
+            }
+            return .noTitle
+        } catch {
+            return .failed
         }
-        return nil
     }
 
     static func read(url: URL) async -> AudioMetadata? {

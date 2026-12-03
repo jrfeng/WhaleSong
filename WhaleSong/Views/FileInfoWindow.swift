@@ -89,6 +89,7 @@ struct FileInfoWindow: View {
 
 private enum MetadataTitleResult {
     case title(String)
+    case empty
     case failed
 }
 
@@ -114,6 +115,7 @@ struct FileInfoView: View {
     private enum MetadataTitleState: Equatable {
         case loading
         case loaded(String)
+        case empty
         case failed
         case unavailable
     }
@@ -268,6 +270,7 @@ struct FileInfoView: View {
         switch metadataTitleState {
         case .loading: String(localized: "读取中…")
         case .loaded(let title): title
+        case .empty: String(localized: "无元数据标题")
         case .failed: String(localized: "读取失败")
         case .unavailable: String(localized: "文件不存在或无法读取")
         }
@@ -296,7 +299,7 @@ struct FileInfoView: View {
             .buttonStyle(.borderless)
             .help("重新读取元数据标题")
             .accessibilityLabel("重新读取元数据标题")
-        case .unavailable:
+        case .empty, .unavailable:
             EmptyView()
         }
     }
@@ -313,10 +316,15 @@ struct FileInfoView: View {
         metadataTitleState = .loading
         let resultBox = MetadataTitleResultBox()
         Task.detached(priority: .userInitiated) {
-            let raw = await AudioMetadataReader.readTitle(url: url)
-            let title = raw?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-            let repaired = MetadataTextRepair.repair(title)
-            resultBox.resolve(repaired.isEmpty ? .failed : .title(repaired))
+            switch await AudioMetadataReader.readTitleResult(url: url) {
+            case .title(let raw):
+                let repaired = MetadataTextRepair.repair(raw.trimmingCharacters(in: .whitespacesAndNewlines))
+                resultBox.resolve(repaired.isEmpty ? .empty : .title(repaired))
+            case .noTitle:
+                resultBox.resolve(.empty)
+            case .failed:
+                resultBox.resolve(.failed)
+            }
         }
 
         // NSApp.runModal 使用 NSModalPanelRunLoopMode，主队列/并发回调不会执行；
@@ -335,6 +343,8 @@ struct FileInfoView: View {
         switch result {
         case .title(let title):
             metadataTitleState = .loaded(title)
+        case .empty:
+            metadataTitleState = .empty
         case .failed:
             metadataTitleState = .failed
         }
