@@ -148,8 +148,22 @@ struct ContentView: View {
             }
             .animation(.snappy(duration: 0.25), value: showNowPlaying)
         }
+        .onAppear {
+            // 窗口关闭后从 Dock 重新打开时，SwiftUI 会保留 showNowPlaying，
+            // 但新窗口的工具栏是显示的；这里重新应用播放界面的 chrome 状态。
+            guard showNowPlaying else { return }
+            DispatchQueue.main.async {
+                setPlaybackChromeHidden(true)
+            }
+        }
         .onChange(of: showNowPlaying) { _, showing in
             setPlaybackChromeHidden(showing)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { notification in
+            guard showNowPlaying,
+                  let window = notification.object as? NSWindow,
+                  window.identifier?.rawValue.hasPrefix("main") == true else { return }
+            setPlaybackChromeHidden(true)
         }
         .onDisappear {
             if savedChrome != nil {
