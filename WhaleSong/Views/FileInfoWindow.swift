@@ -28,7 +28,7 @@ struct FileInfoWindow: View {
                 }
             }
         }
-        .frame(width: 520, height: 560)
+        .frame(width: 520, height: 600)
         .onAppear {
             loadTrack()
             presentAsModal()
@@ -89,11 +89,18 @@ struct FileInfoWindow: View {
 
 /// 文件信息内容
 struct FileInfoView: View {
+    private enum TitleSource: Hashable {
+        case metadata
+        case fileName
+    }
+
     let track: Track
     let onClose: () -> Void
 
     @Environment(\.modelContext) private var context
     @State private var repairMessage: String?
+    @State private var titleMessage: String?
+    @State private var titleSource: TitleSource = .metadata
     @State private var createdAt: Date?
     @State private var modifiedAt: Date?
     @State private var diskSize: Int64?
@@ -102,6 +109,7 @@ struct FileInfoView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
+            titleSourcePicker
             Divider()
             ScrollView {
                 VStack(spacing: 14) {
@@ -136,7 +144,10 @@ struct FileInfoView: View {
             footer
         }
         .background(Color(nsColor: .windowBackgroundColor))
-        .onAppear(perform: loadFileAttributes)
+        .onAppear {
+            loadFileAttributes()
+            titleSource = track.title == fileNameTitle ? .fileName : .metadata
+        }
         .onExitCommand(perform: onClose)
         .alert("修复歌曲元数据", isPresented: Binding(
             get: { repairMessage != nil },
@@ -145,6 +156,14 @@ struct FileInfoView: View {
             Button("好") { repairMessage = nil }
         } message: {
             Text(repairMessage ?? "")
+        }
+        .alert("歌曲标题", isPresented: Binding(
+            get: { titleMessage != nil },
+            set: { if !$0 { titleMessage = nil } }
+        )) {
+            Button("好") { titleMessage = nil }
+        } message: {
+            Text(titleMessage ?? "")
         }
     }
 
@@ -176,6 +195,58 @@ struct FileInfoView: View {
             .help("修复当前曲目的乱码元数据")
         }
         .padding(20)
+    }
+
+    private var fileNameTitle: String {
+        track.fileURL.deletingPathExtension().lastPathComponent
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private var titleSourceBinding: Binding<TitleSource> {
+        Binding(
+            get: { titleSource },
+            set: { newValue in
+                guard newValue != titleSource else { return }
+                titleSource = newValue
+                switch newValue {
+                case .fileName:
+                    track.title = fileNameTitle
+                    try? context.save()
+                case .metadata:
+                    restoreMetadataTitle()
+                }
+            }
+        )
+    }
+
+    private var titleSourcePicker: some View {
+        HStack(spacing: 12) {
+            Text("歌曲标题")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            Picker("歌曲标题", selection: titleSourceBinding) {
+                Text("元数据中的标题").tag(TitleSource.metadata)
+                Text("文件名作为标题").tag(TitleSource.fileName)
+            }
+            .labelsHidden()
+            .pickerStyle(.segmented)
+        }
+        .padding(.horizontal, 20)
+        .padding(.bottom, 14)
+    }
+
+    private func restoreMetadataTitle() {
+        let url = track.fileURL
+        Task { @MainActor in
+            let metadata = await AudioMetadataReader.read(url: url)
+            let title = (metadata?.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !title.isEmpty else {
+                titleMessage = String(localized: "没有从元数据中读到标题。")
+                return
+            }
+            track.title = title
+            try? context.save()
+        }
     }
 
     private var footer: some View {
