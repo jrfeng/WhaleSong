@@ -20,6 +20,7 @@ struct FileInfoWindow: View {
         Group {
             if let track {
                 FileInfoView(track: track, onClose: closeWindow)
+                    .id(track.uid)
             } else {
                 ContentUnavailableView {
                     Label("曲目不存在", systemImage: "music.note")
