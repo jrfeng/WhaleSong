@@ -115,6 +115,7 @@ struct FileInfoView: View {
         case loading
         case loaded(String)
         case failed
+        case unavailable
     }
 
     let track: Track
@@ -128,6 +129,7 @@ struct FileInfoView: View {
     @State private var modifiedAt: Date?
     @State private var diskSize: Int64?
     @State private var fileExists = false
+    @State private var fileReadable = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -249,9 +251,11 @@ struct FileInfoView: View {
                     .lineLimit(1)
                     .truncationMode(.middle)
                 Spacer(minLength: 8)
-                Button("使用") { useFileNameTitle() }
-                    .controlSize(.small)
-                    .disabled(fileNameTitle.isEmpty)
+                if fileReadable {
+                    Button("使用") { useFileNameTitle() }
+                        .controlSize(.small)
+                        .disabled(fileNameTitle.isEmpty)
+                }
             }
         }
         .padding(.horizontal, 22)
@@ -263,6 +267,7 @@ struct FileInfoView: View {
         case .loading: String(localized: "读取中…")
         case .loaded(let title): title
         case .failed: String(localized: "读取失败")
+        case .unavailable: String(localized: "文件不存在或无法读取")
         }
     }
 
@@ -290,15 +295,21 @@ struct FileInfoView: View {
             .buttonStyle(.borderless)
             .help("重新读取元数据标题")
             .accessibilityLabel("重新读取元数据标题")
+        case .unavailable:
+            EmptyView()
         }
     }
 
     private func loadMetadataTitle() {
         metadataTitleTimer?.invalidate()
         metadataTitleTimer = nil
-        metadataTitleState = .loading
 
         let url = track.fileURL
+        guard fileReadable else {
+            metadataTitleState = .unavailable
+            return
+        }
+        metadataTitleState = .loading
         let resultBox = MetadataTitleResultBox()
         Task.detached(priority: .userInitiated) {
             let raw = await AudioMetadataReader.readTitle(url: url)
@@ -399,6 +410,7 @@ struct FileInfoView: View {
     private func loadFileAttributes() {
         let url = track.fileURL
         fileExists = FileManager.default.fileExists(atPath: url.path)
+        fileReadable = fileExists && FileManager.default.isReadableFile(atPath: url.path)
         guard fileExists,
               let attributes = try? FileManager.default.attributesOfItem(atPath: url.path) else { return }
         createdAt = attributes[.creationDate] as? Date
