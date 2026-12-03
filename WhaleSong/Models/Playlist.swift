@@ -10,6 +10,10 @@ final class Playlist {
     var note: String
     var createdAt: Date
     var modifiedAt: Date
+    /// 歌单内歌曲的顺序，是显示、播放和导出的唯一顺序来源。
+    ///
+    /// SwiftData 的 `tracks` 关系不保证顺序，所以不要直接依赖或排序它；
+    /// 顺序变更统一走 `append` / `remove` / `move(fromOffsets:toOffset:)`。
     var trackIDs: [UUID]
     var accentIndex: Int   // 用于封面的配色索引
     /// 侧栏「歌单」之间的排序，越小越靠前；不是歌单内歌曲顺序
