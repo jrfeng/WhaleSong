@@ -67,6 +67,13 @@ struct ContentView: View {
                     selection: sel,
                     onOpenPlaylist: { playlistID in
                         selection = .playlist(playlistID)
+                    },
+                    onBack: {
+                        switch sel {
+                        case .album: selection = .library(.albums)
+                        case .artist: selection = .library(.artists)
+                        default: break
+                        }
                     }
                 )
                 .id(sel.id)

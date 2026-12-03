@@ -6,6 +6,7 @@ import SwiftUI
 struct TrackListView: View {
     let selection: SidebarSelection
     var onOpenPlaylist: (UUID) -> Void = { _ in }
+    var onBack: (() -> Void)?
 
     @Query private var tracks: [Track]
     @Query private var playlists: [Playlist]
@@ -28,9 +29,14 @@ struct TrackListView: View {
     @State private var showNewPlaylistFromSelection = false
     @State private var newPlaylistName = ""
 
-    init(selection: SidebarSelection, onOpenPlaylist: @escaping (UUID) -> Void = { _ in }) {
+    init(
+        selection: SidebarSelection,
+        onOpenPlaylist: @escaping (UUID) -> Void = { _ in },
+        onBack: (() -> Void)? = nil
+    ) {
         self.selection = selection
         self.onOpenPlaylist = onOpenPlaylist
+        self.onBack = onBack
         _tracks = Query(sort: \Track.addedAt)
         _playlists = Query(sort: \Playlist.name)
         _folders = Query(sort: \LibraryFolder.name)
@@ -335,8 +341,33 @@ struct TrackListView: View {
         }
     }
 
+    private var showsBackButton: Bool {
+        switch selection {
+        case .album, .artist: onBack != nil
+        default: false
+        }
+    }
+
+    private var backButtonTitle: String {
+        switch selection {
+        case .album: String(localized: "返回专辑")
+        case .artist: String(localized: "返回艺术家")
+        default: String(localized: "返回")
+        }
+    }
+
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
+        if showsBackButton, let onBack {
+            ToolbarItem(placement: .navigation) {
+                Button(action: onBack) {
+                    Image(systemName: "chevron.left")
+                }
+                .help(backButtonTitle)
+                .accessibilityLabel(backButtonTitle)
+            }
+        }
+
         ToolbarItemGroup(placement: .primaryAction) {
             Button(action: playAll) {
                 Label("播放全部", systemImage: "play.fill")

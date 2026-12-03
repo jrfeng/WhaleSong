@@ -1,6 +1,28 @@
 {
   "sourceLanguage" : "zh-Hans",
   "strings" : {
+    "返回专辑" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to Albums"
+          }
+        }
+      }
+    },
+    "返回艺术家" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to Artists"
+          }
+        }
+      }
+    },
     "搜索专辑" : {
       "extractionState" : "manual",
       "localizations" : {
