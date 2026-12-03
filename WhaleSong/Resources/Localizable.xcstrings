@@ -1,6 +1,39 @@
 {
   "sourceLanguage" : "zh-Hans",
   "strings" : {
+    "修复歌曲元数据" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repair Song Metadata"
+          }
+        }
+      }
+    },
+    "已修复 %lld 首歌曲的元数据。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repaired metadata for %lld songs."
+          }
+        }
+      }
+    },
+    "没有发现可修复的乱码。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No recoverable garbled metadata found."
+          }
+        }
+      }
+    },
     "返回" : {
       "extractionState" : "manual",
       "localizations" : {

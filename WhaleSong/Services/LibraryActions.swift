@@ -53,6 +53,37 @@ enum LibraryActions {
         try? context.save()
     }
 
+    /// 对一组歌曲做字符串级元数据修复；返回至少改动了一首的歌曲数。
+    @discardableResult
+    static func repairMetadata(_ tracks: [Track], context: ModelContext) -> Int {
+        var changed = 0
+        for track in tracks {
+            let title = MetadataTextRepair.repair(track.title)
+            let artist = MetadataTextRepair.repair(track.artist)
+            let album = MetadataTextRepair.repair(track.album)
+            let genre = MetadataTextRepair.repair(track.genre)
+            let composer = MetadataTextRepair.repair(track.composer)
+            guard title != track.title || artist != track.artist || album != track.album
+                    || genre != track.genre || composer != track.composer
+            else { continue }
+
+            track.title = title
+            track.artist = artist
+            track.album = album
+            track.genre = genre
+            track.composer = composer
+            changed += 1
+        }
+        if changed > 0 { try? context.save() }
+        return changed
+    }
+
+    /// 修复某个音乐文件夹里的全部歌曲。
+    @discardableResult
+    static func repairMetadata(in folder: LibraryFolder, context: ModelContext) -> Int {
+        repairMetadata(folder.tracks, context: context)
+    }
+
     /// 删除歌单（歌曲本身保留在资料库里）
     static func deletePlaylist(_ playlist: Playlist, context: ModelContext) {
         context.delete(playlist)

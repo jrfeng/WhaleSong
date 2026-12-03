@@ -58,11 +58,13 @@ struct SidebarPlaylistMenu: View {
 struct SidebarFolderMenu: View {
     let folder: LibraryFolder
     var onRescan: (LibraryFolder) -> Void
+    var onRepairMetadata: (LibraryFolder) -> Void
     var onOpenInFinder: (LibraryFolder) -> Void
     var onRemove: (LibraryFolder) -> Void
 
     var body: some View {
         Button("重新扫描", systemImage: "arrow.clockwise") { onRescan(folder) }
+        Button("修复歌曲元数据", systemImage: "text.badge.checkmark") { onRepairMetadata(folder) }
         Button("在访达中打开", systemImage: "folder") { onOpenInFinder(folder) }
         Divider()
         Button("从资料库移除…", systemImage: "trash") { onRemove(folder) }
@@ -89,6 +91,7 @@ struct SidebarPlaylistItem: View {
 struct SidebarFolderItem: View {
     let folder: LibraryFolder
     var onRescan: (LibraryFolder) -> Void
+    var onRepairMetadata: (LibraryFolder) -> Void
     var onOpenInFinder: (LibraryFolder) -> Void
     var onRemove: (LibraryFolder) -> Void
 
@@ -99,6 +102,7 @@ struct SidebarFolderItem: View {
                 SidebarFolderMenu(
                     folder: folder,
                     onRescan: onRescan,
+                    onRepairMetadata: onRepairMetadata,
                     onOpenInFinder: onOpenInFinder,
                     onRemove: onRemove
                 )
@@ -122,6 +126,7 @@ struct SidebarView: View {
     @State private var folderToDelete: LibraryFolder?
     @State private var playlistToDelete: Playlist?
     @State private var transferMessage: String?
+    @State private var repairMessage: String?
 
     private func rescan(_ folder: LibraryFolder) {
         Task {
@@ -219,6 +224,12 @@ struct SidebarView: View {
                 SidebarFolderItem(
                     folder: folder,
                     onRescan: rescan,
+                    onRepairMetadata: { folder in
+                        let count = LibraryActions.repairMetadata(in: folder, context: context)
+                        repairMessage = count > 0
+                            ? String(localized: "已修复 \(count) 首歌曲的元数据。")
+                            : String(localized: "没有发现可修复的乱码。")
+                    },
                     onOpenInFinder: openInFinder,
                     onRemove: { folderToDelete = $0 }
                 )
@@ -340,6 +351,14 @@ struct SidebarView: View {
             Button("好") { transferMessage = nil }
         } message: {
             Text(transferMessage ?? "")
+        }
+        .alert("修复歌曲元数据", isPresented: Binding(
+            get: { repairMessage != nil },
+            set: { if !$0 { repairMessage = nil } }
+        )) {
+            Button("好") { repairMessage = nil }
+        } message: {
+            Text(repairMessage ?? "")
         }
         .alert("新建歌单", isPresented: $showNewPlaylist) {
             TextField("歌单名称", text: $newPlaylistName)

@@ -70,6 +70,12 @@
 - 原来用 App 级 `NSEvent.addLocalMonitorForEvents(.mouseMoved)`，指针在 App 的任意窗口/区域移动都会唤出关闭按钮和控制区。
 - 现在改用 `.onContinuousHover`：只有指针在播放界面内移动才唤出；离开窗口不触发。自动隐藏的 5 秒 / 1 秒逻辑不变。
 
+### 34. 元数据乱码手动修复，不自动执行
+- 默认导入/重扫不修改文本，避免把正常外文误判成乱码。
+- 曲目右键「修复歌曲元数据」只处理当前选中歌曲；文件夹右键对文件夹内全部歌曲执行。
+- `MetadataTextRepair` 做字符串级修复：按 Latin-1/CP1252 还原字节，再尝试 UTF-8、GB18030、Big5、Shift-JIS；候选文本的 CJK/常用字评分必须明显高于原文才替换。
+- 只改 SwiftData 中的 `title/artist/album/genre/composer`，不写音频文件；可重复执行，已修复的文本不会再次变化。
+
 ### 33. 频谱 tap 常驻 item，只在播放界面可见时分析
 - 每个 `AVPlayerItem` 创建时由 `AudioSpectrumTap` 挂好 `MTAudioProcessingTap`，避免播放中改 `audioMix` 导致进入/退出播放界面时卡顿。
 - `NowPlayingView` 的 onAppear / onDisappear 只调用 `startSpectrumTap()` / `stopSpectrumTap()` 切换分析开关；关闭后 tap 仍在，但不拷贝 PCM、不跑 FFT。

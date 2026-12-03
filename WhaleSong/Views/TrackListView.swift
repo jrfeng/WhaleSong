@@ -28,6 +28,7 @@ struct TrackListView: View {
     @State private var showDeleteConfirm = false
     @State private var showNewPlaylistFromSelection = false
     @State private var newPlaylistName = ""
+    @State private var repairMessage: String?
 
     init(
         selection: SidebarSelection,
@@ -195,6 +196,20 @@ struct TrackListView: View {
                 .disabled(newPlaylistNameTaken)
             Button("取消", role: .cancel) { newPlaylistName = "" }
         }
+        .alert("修复歌曲元数据", isPresented: Binding(
+            get: { repairMessage != nil },
+            set: { if !$0 { repairMessage = nil } }
+        )) {
+            Button("好") { repairMessage = nil }
+        } message: {
+            Text(repairMessage ?? "")
+        }
+    }
+
+    private func repairResultMessage(_ count: Int) -> String {
+        count > 0
+            ? String(localized: "已修复 \(count) 首歌曲的元数据。")
+            : String(localized: "没有发现可修复的乱码。")
     }
 
     // MARK: - 操作
@@ -245,6 +260,14 @@ struct TrackListView: View {
                         Button(track.isFavorite ? "取消收藏" : "收藏") {
                             track.isFavorite.toggle()
                             try? context.save()
+                        }
+                        Button("修复歌曲元数据", systemImage: "text.badge.checkmark") {
+                            let targets = selectedIDs.contains(track.uid) && selectedIDs.count > 1
+                                ? selectedTracks
+                                : [track]
+                            repairMessage = repairResultMessage(
+                                LibraryActions.repairMetadata(targets, context: context)
+                            )
                         }
                         Divider()
                         Button("在访达中显示") {
