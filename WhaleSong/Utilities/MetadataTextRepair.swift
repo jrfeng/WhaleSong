@@ -27,7 +27,7 @@ enum MetadataTextRepair {
         guard !text.isEmpty,
               !text.contains("\u{FFFD}"),
               !containsEastAsian(text),
-              text.unicodeScalars.contains(where: { $0.value > 0x7F })
+              hasNonASCIIRun(text, minLength: 2)
         else { return value }
 
         let currentQuality = quality(text)
@@ -93,13 +93,14 @@ enum MetadataTextRepair {
     private static func isPlausible(_ text: String) -> Bool {
         let scalars = Array(text.unicodeScalars)
         guard !scalars.isEmpty else { return false }
-        let eastAsian = scalars.filter(isEastAsian).count
-        let ratio = Double(eastAsian) / Double(scalars.count)
-        // 纯中文要求一半以上；带 (silence)、(Live) 这类 ASCII 后缀时放宽，
-        // 但仍要求至少两个东亚字符，避免单个偶然字符触发误修。
-        guard (eastAsian >= 2 && ratio >= 0.25) || (eastAsian >= 1 && ratio >= 0.5) else {
-            return false
-        }
+        // ASCII 前缀/后缀（www.、Hins my way、(silence)）不参与语言比例，
+        // 只看真正可能被编码错读的非 ASCII 部分。
+        let nonASCII = scalars.filter { $0.value > 0x7F }
+        guard !nonASCII.isEmpty else { return false }
+        let eastAsian = nonASCII.filter(isEastAsian).count
+        let ratio = Double(eastAsian) / Double(nonASCII.count)
+        guard eastAsian >= 2 || (eastAsian == 1 && nonASCII.count == 1) else { return false }
+        guard ratio >= 0.5 else { return false }
         if scalars.contains(where: { $0.value == 0xFFFD || isControl($0) || isPrivateUse($0) }) {
             return false
         }
@@ -107,7 +108,8 @@ enum MetadataTextRepair {
     }
 
     private static func quality(_ text: String) -> Double {
-        let scalars = Array(text.unicodeScalars)
+        // 只比较非 ASCII 部分，避免长英文前缀把分数稀释掉。
+        let scalars = text.unicodeScalars.filter { $0.value > 0x7F }
         guard !scalars.isEmpty else { return 0 }
         var score = 0
         for scalar in scalars {
@@ -125,6 +127,21 @@ enum MetadataTextRepair {
             }
         }
         return Double(score) / Double(scalars.count)
+    }
+
+    /// 正常外文名字里的 `ö`、`ü`、`é` 通常是孤立字符；
+    /// mojibake 则是一整段连续的非 ASCII 字节。至少两个连续字符才尝试修复。
+    private static func hasNonASCIIRun(_ text: String, minLength: Int) -> Bool {
+        var run = 0
+        for scalar in text.unicodeScalars {
+            if scalar.value > 0x7F {
+                run += 1
+                if run >= minLength { return true }
+            } else {
+                run = 0
+            }
+        }
+        return false
     }
 
     private static func containsEastAsian(_ text: String) -> Bool {

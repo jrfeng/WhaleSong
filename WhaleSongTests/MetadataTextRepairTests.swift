@@ -33,6 +33,19 @@ final class MetadataTextRepairTests: XCTestCase {
         XCTAssertEqual(MetadataTextRepair.repair("ÍôËÕãñ(silence)"), "汪苏泷(silence)")
     }
 
+    func testRepairsChineseWithLongASCIIPrefix() {
+        XCTAssertEqual(MetadataTextRepair.repair("¶Ïµã"), "断点")
+        XCTAssertEqual(
+            MetadataTextRepair.repair("www.mtv123.com-ÕÅ¾´Ðù"),
+            "www.mtv123.com-张敬轩"
+        )
+        XCTAssertEqual(
+            MetadataTextRepair.repair("Hins my way£¨¸Û°æ£©"),
+            "Hins my way（港版）"
+        )
+        XCTAssertEqual(MetadataTextRepair.repair("Hins my way（港版）"), "Hins my way（港版）")
+    }
+
     func testRepairsUTF8Mojibake() {
         XCTAssertEqual(MetadataTextRepair.repair("æ˜¯"), "是")
         XCTAssertEqual(MetadataTextRepair.repair("Ã¤Â¸Â­"), "中")
