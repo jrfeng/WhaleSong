@@ -80,8 +80,27 @@ Requires macOS 14 or later.
 **Interface and localization**
 
 - Native SwiftUI; system liquid glass on macOS 26+, falling back to system materials on older systems; follows light and dark appearance
-- Simplified Chinese, Traditional Chinese, Japanese, German, French, Spanish, Korean, and English interfaces, switchable in *Settings → General → Language* (takes effect after relaunch)
 - Tracks without artwork can use an initial + gradient placeholder, or the default note icon (*Settings → General → Artwork Placeholder*)
+
+**Multilingual interface**
+
+Eight interface languages are available:
+
+| Language | Code |
+|---|---|
+| Simplified Chinese | `zh-Hans` |
+| Traditional Chinese | `zh-Hant` |
+| Japanese | `ja` |
+| German | `de` |
+| French | `fr` |
+| Spanish | `es` |
+| Korean | `ko` |
+| English | `en` |
+
+- Follows the system language by default; choose a specific language in *Settings → General → Language*
+- A relaunch is required after changing the language
+- Every interface string is translated, covering menus, settings, Now Playing, file info, playlist import/export, and error messages
+- Traditional Chinese, Japanese, German, French, Spanish, and Korean use region-appropriate terminology; German, French, and Spanish include plural handling
 
 ## Build from source
 
