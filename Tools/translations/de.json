@@ -270,7 +270,9 @@
     "音频": "Audio",
     "频谱样式": "Spektrumstil",
     "「%@」不存在或未挂载。请检查网络卷或磁盘后重试。": "„%@“ ist nicht vorhanden oder nicht eingebunden. Überprüfe das Netzwerkvolume oder den Datenträger und versuche es erneut.",
-    "提示": "Hinweis"
+    "提示": "Hinweis",
+    "没有找到结果": "Keine Ergebnisse",
+    "没有与「%@」匹配的歌曲。": "Keine Titel gefunden für „%@“."
   },
   "plurals": {
     "%lld 声道": {

@@ -270,7 +270,9 @@
     "音频": "Audio",
     "频谱样式": "Style du spectre",
     "「%@」不存在或未挂载。请检查网络卷或磁盘后重试。": "« %@ » n’existe pas ou n’est pas monté. Vérifiez le volume réseau ou le disque, puis réessayez.",
-    "提示": "Information"
+    "提示": "Information",
+    "没有找到结果": "Aucun résultat",
+    "没有与「%@」匹配的歌曲。": "Aucun morceau ne correspond à « %@ »."
   },
   "plurals": {
     "%lld 声道": {

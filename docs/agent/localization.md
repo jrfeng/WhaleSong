@@ -9,7 +9,7 @@
 |---|---|
 | 源语言 | `zh-Hans` |
 | 目标语言 | `en`、`zh-Hant`、`ja`、`de`、`fr`、`es`、`ko` |
-| 文案文件 | `WhaleSong/Resources/Localizable.xcstrings`（270 条，其中 8 条带复数） |
+| 文案文件 | `WhaleSong/Resources/Localizable.xcstrings`（272 条，其中 8 条带复数） |
 | plist 文案 | `WhaleSong/Resources/InfoPlist.xcstrings`（版权、`CFBundleName`、`CFBundleDisplayName`） |
 | 编译器提取 | `SWIFT_EMIT_LOC_STRINGS = YES` |
 | 语言切换 | 设置 →「通用」→ 语言，写入 `AppleLanguages`，**重启生效** |

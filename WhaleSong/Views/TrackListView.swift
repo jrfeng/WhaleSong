@@ -74,6 +74,12 @@ struct TrackListView: View {
         }
     }
 
+    private var searchQuery: String {
+        search.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private var isSearching: Bool { !searchQuery.isEmpty }
+
     private var visibleTracks: [Track] {
         let trimmed = search.trimmingCharacters(in: .whitespacesAndNewlines)
         var result = baseTracks
@@ -347,7 +353,15 @@ struct TrackListView: View {
 
     @ViewBuilder
     private var emptyView: some View {
-        switch selection {
+        if isSearching {
+            EmptyStateView(
+                title: "没有找到结果",
+                message: "没有与「\(searchQuery)」匹配的歌曲。",
+                symbol: "magnifyingglass",
+                actionLabel: nil
+            )
+        } else {
+            switch selection {
         case .library(.favorites):
             EmptyStateView(
                 title: "还没有收藏",
@@ -399,6 +413,7 @@ struct TrackListView: View {
                 symbol: "folder",
                 actionLabel: nil
             )
+            }
         }
     }
 
