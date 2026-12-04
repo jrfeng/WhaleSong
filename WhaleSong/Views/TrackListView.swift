@@ -304,10 +304,11 @@ struct TrackListView: View {
                             fileInfoSelection.trackID = track.uid
                             openWindow(id: "fileInfo")
                         }
+                        .disabled(selectedIDs.count > 1)
                         Button("在访达中显示") {
                             NSWorkspace.shared.selectFile(track.filePath, inFileViewerRootedAtPath: "")
                         }
-                        .disabled(track.isMissing)
+                        .disabled(track.isMissing || selectedIDs.count > 1)
                         if currentPlaylist != nil {
                             Button("从当前歌单移除") {
                                 guard let playlist = currentPlaylist else { return }
