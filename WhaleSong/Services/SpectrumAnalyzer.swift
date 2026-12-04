@@ -166,16 +166,23 @@ final class SpectrumAnalyzer: @unchecked Sendable {
             vDSP_zvabs(pointer, 1, &magnitudes, 1, vDSP_Length(fftSize / 2))
         }
 
+        // 按绝对幅度映射到 dB，而不是每帧除以最强频段。
+        // 后者会让低频始终接近 1，高频只剩很小的相对值，听感上就是右侧不动。
+        let magnitudeScale = Float(fftSize) / 2
+        let floorDB: Float = -70
+        let rangeDB = -floorDB
         for (index, range) in bandRanges.enumerated() {
             let low = min(range.0, magnitudes.count - 1)
             let high = min(range.1, magnitudes.count)
             guard high > low else { continue }
-            var sum: Float = 0
-            for bin in low..<high { sum += magnitudes[bin] }
-            bands[index] = sqrt(sum / Float(high - low))
-        }
-        if let peak = bands.max(), peak > 0 {
-            bands = bands.map { pow(min(1, $0 / peak), 0.6) }
+            var power: Float = 0
+            for bin in low..<high {
+                let amplitude = magnitudes[bin] / magnitudeScale
+                power += amplitude * amplitude
+            }
+            let rms = sqrt(power / Float(high - low))
+            let db = 20 * log10(max(rms, 1e-7))
+            bands[index] = max(0, min(1, (db - floorDB) / rangeDB))
         }
         return bands
     }

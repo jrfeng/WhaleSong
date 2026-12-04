@@ -40,7 +40,28 @@ final class SpectrumAnalyzerTests: XCTestCase {
         analyzer.analyze(samples: sine(frequency: 440))
         let levels = analyzer.currentLevels()
         XCTAssertTrue(levels.allSatisfy { $0 >= 0 && $0 <= 1 })
-        XCTAssertEqual(levels.max() ?? 0, 1, accuracy: 0.01)
+        XCTAssertGreaterThan(levels.max() ?? 0, 0.2)
+    }
+
+    func testHighBandStaysVisibleWithLoudBass() {
+        let analyzer = SpectrumAnalyzer()
+        analyzer.configure(sampleRate: 48000)
+        let bass = sine(frequency: 80, count: 2048)
+        let treble = sine(frequency: 10000, count: 2048)
+        let mixed = zip(bass, treble).map { $0 * 0.7 + $1 * 0.1 }
+        analyzer.analyze(samples: mixed)
+        let levels = analyzer.currentLevels()
+        let highBand = levels[(levels.count / 2)...].max() ?? 0
+        XCTAssertGreaterThan(highBand, 0.05, "高频不应被低频峰值归一化压没")
+    }
+
+
+    func testTopBandRespondsToHighFrequencyTone() {
+        let analyzer = SpectrumAnalyzer()
+        analyzer.configure(sampleRate: 48000)
+        analyzer.analyze(samples: sine(frequency: 14000, count: 2048))
+        let levels = analyzer.currentLevels()
+        XCTAssertGreaterThan(levels[levels.count - 1], 0.05)
     }
 
     func testEveryBandCoversAtLeastOneBin() {
