@@ -267,7 +267,7 @@ struct TrackListView: View {
                         }
                         .disabled(track.isMissing)
                         Button("下一首播放") { player.playNext(track) }
-                            .disabled(track.isMissing)
+                            .disabled(track.isMissing || selectedIDs.count > 1)
                         Button("播放选中歌曲") {
                             player.play(list: playableContextTargets(for: track), startAt: 0)
                         }
