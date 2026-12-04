@@ -35,6 +35,7 @@ final class LibraryImporter {
     private let context: ModelContext
     private let statusScanner: LibraryStatusScanner
     private let importIndexScanner: LibraryImportIndexScanner
+    private let importWriter: LibraryImportWriter
 
     /// 单次导入期间的临时状态
     private var importIndex: [String: PersistentIdentifier] = [:]
@@ -45,6 +46,7 @@ final class LibraryImporter {
         self.context = context
         self.statusScanner = LibraryStatusScanner(modelContainer: context.container)
         self.importIndexScanner = LibraryImportIndexScanner(modelContainer: context.container)
+        self.importWriter = LibraryImportWriter(modelContainer: context.container)
         self.includeHiddenFiles = includeHiddenFiles
         installVolumeObservers()
         resolveVolumes()
@@ -241,6 +243,7 @@ final class LibraryImporter {
         let folder = findOrCreateFolder(path: path, name: name)
         folder.includesSubfolders = includeSubfolders
         progress.total += files.count
+        var pending: [PendingImportTrack] = []
 
         for fileURL in files {
             if cancelRequested { break }
@@ -258,30 +261,12 @@ final class LibraryImporter {
                 progress.updated += 1
             } else {
                 guard let meta = await AudioMetadataReader.read(url: fileURL) else { continue }
-                let track = Track(
-                    title: meta.title,
-                    artist: meta.artist,
-                    album: meta.album,
-                    genre: meta.genre,
-                    composer: meta.composer,
-                    year: meta.year,
-                    trackNumber: meta.trackNumber,
-                    discNumber: meta.discNumber,
-                    duration: meta.duration,
-                    fileSize: meta.fileSize,
-                    fileFormat: meta.fileFormat,
-                    sampleRate: meta.sampleRate,
-                    channels: meta.channels,
-                    bitrate: meta.bitrate,
-                    filePath: fileURL.path,
-                    artworkData: meta.artworkData
-                )
-                track.folder = folder
-                folder.tracks.append(track)
-                context.insert(track)
-                importIndex[key] = track.persistentModelID
+                pending.append(PendingImportTrack(key: key, filePath: fileURL.path, metadata: meta))
                 importAdded += 1
                 progress.added += 1
+                if pending.count >= Self.importSaveBatchSize {
+                    await flushPendingTracks(&pending, folder: folder)
+                }
             }
 
             if progress.scanned % Self.importSaveBatchSize == 0 {
@@ -289,6 +274,7 @@ final class LibraryImporter {
             }
         }
 
+        await flushPendingTracks(&pending, folder: folder)
         folder.lastScanAt = .now
         try? context.save()
     }
@@ -310,10 +296,8 @@ final class LibraryImporter {
         let files = await scanAudioFiles(in: dir, includeSubfolders: folder.includesSubfolders)
         progress.total = files.count
 
-        var pathIndex: [String: Track] = [:]
-        for track in folder.tracks where track.modelContext != nil {
-            pathIndex[canonicalPath(track.filePath)] = track
-        }
+        var seenKeys = Set(folder.tracks.map { canonicalPath($0.filePath) })
+        var pending: [PendingImportTrack] = []
 
         var added = 0
         for fileURL in files {
@@ -321,34 +305,17 @@ final class LibraryImporter {
             let key = canonicalPath(fileURL.path)
             progress.scanned += 1
             progress.currentFile = fileURL.lastPathComponent
-            if pathIndex[key] != nil { continue }
+            if seenKeys.contains(key) { continue }
             guard let meta = await AudioMetadataReader.read(url: fileURL) else { continue }
-            let track = Track(
-                title: meta.title,
-                artist: meta.artist,
-                album: meta.album,
-                genre: meta.genre,
-                composer: meta.composer,
-                year: meta.year,
-                trackNumber: meta.trackNumber,
-                discNumber: meta.discNumber,
-                duration: meta.duration,
-                fileSize: meta.fileSize,
-                fileFormat: meta.fileFormat,
-                sampleRate: meta.sampleRate,
-                channels: meta.channels,
-                bitrate: meta.bitrate,
-                filePath: fileURL.path,
-                artworkData: meta.artworkData
-            )
-            track.folder = folder
-            folder.tracks.append(track)
-            context.insert(track)
-            pathIndex[key] = track
+            pending.append(PendingImportTrack(key: key, filePath: fileURL.path, metadata: meta))
+            seenKeys.insert(key)
             added += 1
             progress.added += 1
-            if progress.scanned % Self.importSaveBatchSize == 0 { try? context.save() }
+            if pending.count >= Self.importSaveBatchSize {
+                await flushPendingTracks(&pending, folder: folder)
+            }
         }
+        await flushPendingTracks(&pending, folder: folder)
 
         // 文件回来后也要把丢失状态清掉；网络卷暂时离线不算丢失。
         for track in folder.tracks {
@@ -526,6 +493,50 @@ final class LibraryImporter {
         }
     }
 
+    private func flushPendingTracks(_ pending: inout [PendingImportTrack], folder: LibraryFolder) async {
+        guard !pending.isEmpty else { return }
+        let batch = pending
+        pending.removeAll()
+        if context.hasChanges { try? context.save() }
+
+        do {
+            let inserted = try await importWriter.insert(batch, folderID: folder.uid)
+            importIndex.merge(inserted) { _, new in new }
+        } catch {
+            // ModelActor 写入失败时退回主线程，至少保证导入不会中断。
+            for draft in batch {
+                let track = makeTrack(from: draft)
+                track.folder = folder
+                folder.tracks.append(track)
+                context.insert(track)
+                importIndex[draft.key] = track.persistentModelID
+            }
+            try? context.save()
+        }
+    }
+
+    private func makeTrack(from draft: PendingImportTrack) -> Track {
+        let meta = draft.metadata
+        return Track(
+            title: meta.title,
+            artist: meta.artist,
+            album: meta.album,
+            genre: meta.genre,
+            composer: meta.composer,
+            year: meta.year,
+            trackNumber: meta.trackNumber,
+            discNumber: meta.discNumber,
+            duration: meta.duration,
+            fileSize: meta.fileSize,
+            fileFormat: meta.fileFormat,
+            sampleRate: meta.sampleRate,
+            channels: meta.channels,
+            bitrate: meta.bitrate,
+            filePath: draft.filePath,
+            artworkData: meta.artworkData
+        )
+    }
+
     private func scanAudioFiles(in directory: URL, includeSubfolders: Bool) async -> [URL] {
         let includeHidden = includeHiddenFiles
         return await Task.detached(priority: .userInitiated) {
@@ -596,6 +607,56 @@ private actor LibraryImportIndexScanner {
         for track in tracks {
             index[LibraryImporter.canonicalPath(track.filePath)] = track.persistentModelID
         }
+        return index
+    }
+}
+
+
+private struct PendingImportTrack: Sendable {
+    let key: String
+    let filePath: String
+    let metadata: AudioMetadata
+}
+
+private enum ImportWriterError: Error {
+    case folderMissing
+}
+
+@ModelActor
+private actor LibraryImportWriter {
+    func insert(_ drafts: [PendingImportTrack], folderID: UUID) throws -> [String: PersistentIdentifier] {
+        let folder = try modelContext.fetch(FetchDescriptor<LibraryFolder>(
+            predicate: #Predicate<LibraryFolder> { $0.uid == folderID }
+        )).first
+        guard let folder else { throw ImportWriterError.folderMissing }
+
+        var index: [String: PersistentIdentifier] = [:]
+        for draft in drafts {
+            let meta = draft.metadata
+            let track = Track(
+                title: meta.title,
+                artist: meta.artist,
+                album: meta.album,
+                genre: meta.genre,
+                composer: meta.composer,
+                year: meta.year,
+                trackNumber: meta.trackNumber,
+                discNumber: meta.discNumber,
+                duration: meta.duration,
+                fileSize: meta.fileSize,
+                fileFormat: meta.fileFormat,
+                sampleRate: meta.sampleRate,
+                channels: meta.channels,
+                bitrate: meta.bitrate,
+                filePath: draft.filePath,
+                artworkData: meta.artworkData
+            )
+            track.folder = folder
+            folder.tracks.append(track)
+            modelContext.insert(track)
+            index[draft.key] = track.persistentModelID
+        }
+        try modelContext.save()
         return index
     }
 }
