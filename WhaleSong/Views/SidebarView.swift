@@ -58,12 +58,14 @@ struct SidebarPlaylistMenu: View {
 struct SidebarFolderMenu: View {
     let folder: LibraryFolder
     var onRescan: (LibraryFolder) -> Void
+    var onRefreshMissing: (LibraryFolder) -> Void
     var onRepairMetadata: (LibraryFolder) -> Void
     var onOpenInFinder: (LibraryFolder) -> Void
     var onRemove: (LibraryFolder) -> Void
 
     var body: some View {
         Button("重新扫描", systemImage: "arrow.clockwise") { onRescan(folder) }
+        Button("刷新丢失状态", systemImage: "arrow.trianglehead.clockwise") { onRefreshMissing(folder) }
         Button("修复歌曲元数据", systemImage: "text.badge.checkmark") { onRepairMetadata(folder) }
         Button("在访达中打开", systemImage: "folder") { onOpenInFinder(folder) }
         Divider()
@@ -91,6 +93,7 @@ struct SidebarPlaylistItem: View {
 struct SidebarFolderItem: View {
     let folder: LibraryFolder
     var onRescan: (LibraryFolder) -> Void
+    var onRefreshMissing: (LibraryFolder) -> Void
     var onRepairMetadata: (LibraryFolder) -> Void
     var onOpenInFinder: (LibraryFolder) -> Void
     var onRemove: (LibraryFolder) -> Void
@@ -102,6 +105,7 @@ struct SidebarFolderItem: View {
                 SidebarFolderMenu(
                     folder: folder,
                     onRescan: onRescan,
+                    onRefreshMissing: onRefreshMissing,
                     onRepairMetadata: onRepairMetadata,
                     onOpenInFinder: onOpenInFinder,
                     onRemove: onRemove
@@ -224,6 +228,7 @@ struct SidebarView: View {
                 SidebarFolderItem(
                     folder: folder,
                     onRescan: rescan,
+                    onRefreshMissing: { _ in importer.refreshMissingStatus() },
                     onRepairMetadata: { folder in
                         let count = LibraryActions.repairMetadata(in: folder, context: context)
                         repairMessage = count > 0
