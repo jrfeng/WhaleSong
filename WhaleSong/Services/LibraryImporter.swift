@@ -204,10 +204,7 @@ final class LibraryImporter {
                     skipIfEmpty: true
                 )
                 // 每个含音乐的子文件夹单独建条目，各自递归导入
-                let subfolders = AudioFileScanner.subfoldersWithAudio(
-                    in: directoryURL,
-                    includeHiddenFiles: includeHiddenFiles
-                )
+                let subfolders = await scanSubfolders(in: directoryURL)
                 for subfolder in subfolders {
                     if cancelRequested { break }
                     await importDirectory(
@@ -238,11 +235,7 @@ final class LibraryImporter {
         skipIfEmpty: Bool
     ) async {
         let path = canonicalPath(directoryURL.path)
-        let files = AudioFileScanner.scanAudioFiles(
-            in: directoryURL,
-            includeHiddenFiles: includeHiddenFiles,
-            includeSubfolders: includeSubfolders
-        )
+        let files = await scanAudioFiles(in: directoryURL, includeSubfolders: includeSubfolders)
         if skipIfEmpty && files.isEmpty { return }
 
         let folder = findOrCreateFolder(path: path, name: name)
@@ -314,11 +307,7 @@ final class LibraryImporter {
         }
 
         let dir = folder.url
-        let files = AudioFileScanner.scanAudioFiles(
-            in: dir,
-            includeHiddenFiles: includeHiddenFiles,
-            includeSubfolders: folder.includesSubfolders
-        )
+        let files = await scanAudioFiles(in: dir, includeSubfolders: folder.includesSubfolders)
         progress.total = files.count
 
         var pathIndex: [String: Track] = [:]
@@ -533,6 +522,27 @@ final class LibraryImporter {
         if let f = track.folder, !f.tracks.contains(where: { $0.uid == track.uid }) {
             f.tracks.append(track)
         }
+    }
+
+    private func scanAudioFiles(in directory: URL, includeSubfolders: Bool) async -> [URL] {
+        let includeHidden = includeHiddenFiles
+        return await Task.detached(priority: .userInitiated) {
+            AudioFileScanner.scanAudioFiles(
+                in: directory,
+                includeHiddenFiles: includeHidden,
+                includeSubfolders: includeSubfolders
+            )
+        }.value
+    }
+
+    private func scanSubfolders(in directory: URL) async -> [URL] {
+        let includeHidden = includeHiddenFiles
+        return await Task.detached(priority: .userInitiated) {
+            AudioFileScanner.subfoldersWithAudio(
+                in: directory,
+                includeHiddenFiles: includeHidden
+            )
+        }.value
     }
 
     nonisolated fileprivate static func canonicalPath(_ path: String) -> String {
