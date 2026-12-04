@@ -686,10 +686,27 @@ final class PlayerController {
         guard !raw.isEmpty else { return }
         let ids = raw.compactMap { UUID(uuidString: $0) }
         guard !ids.isEmpty else { return }
-        let allTracks = (try? context.fetch(FetchDescriptor<Track>())) ?? []
-        var restored = allTracks.filter { ids.contains($0.uid) }
-        restored.sort { a, b in
-            (ids.firstIndex(of: a.uid) ?? Int.max) < (ids.firstIndex(of: b.uid) ?? Int.max)
+        // 只查队列里的曲目，避免启动时把整个资料库（含封面）都加载进内存。
+        var seen: Set<UUID> = []
+        let uniqueIDs = ids.filter { seen.insert($0).inserted }
+        let idSet = Set(uniqueIDs)
+        let descriptor = FetchDescriptor<Track>(
+            predicate: #Predicate<Track> { uniqueIDs.contains($0.uid) }
+        )
+        let fetched: [Track]
+        do {
+            fetched = try context.fetch(descriptor)
+        } catch {
+            // predicate 无法执行时退化为全量过滤，保证队列仍能恢复。
+            let allTracks = (try? context.fetch(FetchDescriptor<Track>())) ?? []
+            fetched = allTracks.filter { idSet.contains($0.uid) }
+        }
+
+        let order = Dictionary(
+            uniqueKeysWithValues: uniqueIDs.enumerated().map { ($0.element, $0.offset) }
+        )
+        var restored = fetched.sorted {
+            (order[$0.uid] ?? .max) < (order[$1.uid] ?? .max)
         }
         syncMissingStatus(in: restored)
         queue = restored
