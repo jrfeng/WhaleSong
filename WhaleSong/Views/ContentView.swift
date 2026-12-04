@@ -97,6 +97,8 @@ struct ContentView: View {
             .animation(.snappy(duration: 0.28), value: showQueue)
         }
         .environment(\.playbackOverlayVisible, showNowPlaying)
+        // 队列侧栏没有系统分隔线，这里用 1pt 覆盖层补一条。
+        // 300 必须与下方 QueueView.frame(width:) 一致，否则线会偏离队列左边缘。
         .overlay(alignment: .topTrailing) {
             Rectangle()
                 .fill(Color(nsColor: .separatorColor))
