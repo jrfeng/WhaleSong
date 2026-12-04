@@ -244,6 +244,7 @@ final class LibraryImporter {
         folder.includesSubfolders = includeSubfolders
         progress.total += files.count
         var pending: [PendingImportTrack] = []
+        var pendingUpdates: [PendingImportUpdate] = []
 
         for fileURL in files {
             if cancelRequested { break }
@@ -251,12 +252,19 @@ final class LibraryImporter {
             progress.scanned += 1
             progress.currentFile = fileURL.lastPathComponent
 
-            if let existingID = importIndex[key],
-               let existingTrack = context.model(for: existingID) as? Track {
-                // 已入库：刷新元数据（文件可能被替换过）
+            if let existingID = importIndex[key] {
+                // 已入库：元数据刷新也批量交给后台 actor。
                 if let meta = await AudioMetadataReader.read(url: fileURL) {
-                    apply(meta, to: existingTrack, fileURL: fileURL, folder: folder)
+                    pendingUpdates.append(PendingImportUpdate(
+                        key: key,
+                        persistentID: existingID,
+                        filePath: fileURL.path,
+                        metadata: meta
+                    ))
                     importUpdated += 1
+                    if pendingUpdates.count >= Self.importSaveBatchSize {
+                        await flushPendingUpdates(&pendingUpdates, folder: folder)
+                    }
                 }
                 progress.updated += 1
             } else {
@@ -275,6 +283,7 @@ final class LibraryImporter {
         }
 
         await flushPendingTracks(&pending, folder: folder)
+        await flushPendingUpdates(&pendingUpdates, folder: folder)
         folder.lastScanAt = .now
         try? context.save()
     }
@@ -515,6 +524,23 @@ final class LibraryImporter {
         }
     }
 
+    private func flushPendingUpdates(_ pending: inout [PendingImportUpdate], folder: LibraryFolder) async {
+        guard !pending.isEmpty else { return }
+        let batch = pending
+        pending.removeAll()
+        if context.hasChanges { try? context.save() }
+
+        do {
+            try await importWriter.update(batch, folderID: folder.uid)
+        } catch {
+            for draft in batch {
+                guard let track = context.model(for: draft.persistentID) as? Track else { continue }
+                apply(draft.metadata, to: track, fileURL: URL(fileURLWithPath: draft.filePath), folder: folder)
+            }
+            try? context.save()
+        }
+    }
+
     private func makeTrack(from draft: PendingImportTrack) -> Track {
         let meta = draft.metadata
         return Track(
@@ -612,6 +638,13 @@ private actor LibraryImportIndexScanner {
 }
 
 
+private struct PendingImportUpdate: Sendable {
+    let key: String
+    let persistentID: PersistentIdentifier
+    let filePath: String
+    let metadata: AudioMetadata
+}
+
 private struct PendingImportTrack: Sendable {
     let key: String
     let filePath: String
@@ -658,5 +691,38 @@ private actor LibraryImportWriter {
         }
         try modelContext.save()
         return index
+    }
+
+    func update(_ updates: [PendingImportUpdate], folderID: UUID) throws {
+        let folder = try modelContext.fetch(FetchDescriptor<LibraryFolder>(
+            predicate: #Predicate<LibraryFolder> { $0.uid == folderID }
+        )).first
+        guard let folder else { throw ImportWriterError.folderMissing }
+
+        for update in updates {
+            guard let track = modelContext.model(for: update.persistentID) as? Track else { continue }
+            let meta = update.metadata
+            track.title = meta.title
+            track.artist = meta.artist
+            track.album = meta.album
+            track.genre = meta.genre
+            track.composer = meta.composer
+            track.year = meta.year
+            track.trackNumber = meta.trackNumber
+            track.discNumber = meta.discNumber
+            track.duration = meta.duration
+            track.fileSize = meta.fileSize
+            track.fileFormat = meta.fileFormat
+            track.sampleRate = meta.sampleRate
+            track.channels = meta.channels
+            track.bitrate = meta.bitrate
+            track.artworkData = meta.artworkData
+            track.isMissing = false
+            if track.folder == nil { track.folder = folder }
+            if let f = track.folder, !f.tracks.contains(where: { $0.uid == track.uid }) {
+                f.tracks.append(track)
+            }
+        }
+        try modelContext.save()
     }
 }
