@@ -203,8 +203,10 @@ struct SidebarView: View {
         .all, .favorites, .albums, .artists, .recent, .mostPlayed
     ]
 
+    // MARK: - 组：我的音乐
+
     private var librarySection: some View {
-        Section("我的音乐") {
+        Section {
             ForEach(Self.libraryOrder) { filter in
                 if filter == .favorites {
                     Label(filter.label, systemImage: filter.symbol)
@@ -218,6 +220,8 @@ struct SidebarView: View {
                         .tag(SidebarSelection.library(filter))
                 }
             }
+        } header: {
+            Text("我的音乐")
         }
     }
 
@@ -233,6 +237,8 @@ struct SidebarView: View {
         LibraryActions.reorderPlaylists(sortedPlaylists, from: source, to: destination)
         try? context.save()
     }
+
+    // MARK: - 组：歌单
 
     private var playlistsSection: some View {
         Section {
@@ -286,6 +292,8 @@ struct SidebarView: View {
         LibraryActions.reorderFolders(sortedFolders, from: source, to: destination)
         try? context.save()
     }
+
+    // MARK: - 组：音乐文件夹
 
     private var foldersSection: some View {
         Section {
@@ -406,6 +414,8 @@ struct SidebarView: View {
         return true
     }
 
+    // MARK: - 侧栏列表
+
     var body: some View {
         List(selection: $selection) {
             librarySection
@@ -413,6 +423,9 @@ struct SidebarView: View {
             foldersSection
             ListBottomSpacer()
         }
+        .listStyle(.sidebar)
+
+        .listSectionSeparator(.hidden)
         .navigationTitle("Whale Song")
         .navigationSplitViewColumnWidth(min: 200, ideal: 240, max: 300)
         // 窗口在 Mission Control 中反复失去/恢复 key 时，侧栏行会跟着做隐式动画，
