@@ -131,19 +131,28 @@ struct SidebarView: View {
     @State private var playlistToDelete: Playlist?
     @State private var transferMessage: String?
     @State private var repairMessage: String?
-    @State private var rescanFailureMessage: String?
+    @State private var folderFailureTitle = ""
+    @State private var folderFailureMessage: String?
+
+    @discardableResult
+    private func requireFolder(_ folder: LibraryFolder, title: String) -> Bool {
+        guard folder.exists else {
+            folderFailureTitle = title
+            folderFailureMessage = String(localized: "「\(folder.name)」不存在或未挂载。请检查网络卷或磁盘后重试。")
+            return false
+        }
+        return true
+    }
 
     private func rescan(_ folder: LibraryFolder) {
-        guard folder.exists else {
-            rescanFailureMessage = String(localized: "「\(folder.name)」不存在或未挂载。请检查网络卷或磁盘后重试。")
-            return
-        }
+        guard requireFolder(folder, title: String(localized: "无法重新扫描")) else { return }
         Task {
             await importer.rescan(folder: folder)
         }
     }
 
     private func openInFinder(_ folder: LibraryFolder) {
+        guard requireFolder(folder, title: String(localized: "文件不存在或无法读取")) else { return }
         NSWorkspace.shared.open(folder.url)
     }
 
@@ -233,8 +242,12 @@ struct SidebarView: View {
                 SidebarFolderItem(
                     folder: folder,
                     onRescan: rescan,
-                    onRefreshMissing: { _ in importer.refreshMissingStatus() },
+                    onRefreshMissing: { folder in
+                        guard requireFolder(folder, title: String(localized: "文件不存在或无法读取")) else { return }
+                        importer.refreshMissingStatus()
+                    },
                     onRepairMetadata: { folder in
+                        guard requireFolder(folder, title: String(localized: "文件不存在或无法读取")) else { return }
                         let count = LibraryActions.repairMetadata(in: folder, context: context)
                         repairMessage = count > 0
                             ? String(localized: "已修复 \(count) 首歌曲的元数据。")
@@ -370,13 +383,13 @@ struct SidebarView: View {
         } message: {
             Text(repairMessage ?? "")
         }
-        .alert("无法重新扫描", isPresented: Binding(
-            get: { rescanFailureMessage != nil },
-            set: { if !$0 { rescanFailureMessage = nil } }
+        .alert(folderFailureTitle, isPresented: Binding(
+            get: { folderFailureMessage != nil },
+            set: { if !$0 { folderFailureMessage = nil } }
         )) {
-            Button("好") { rescanFailureMessage = nil }
+            Button("好") { folderFailureMessage = nil }
         } message: {
-            Text(rescanFailureMessage ?? "")
+            Text(folderFailureMessage ?? "")
         }
         .onReceive(NotificationCenter.default.publisher(for: .newPlaylistRequested)) { _ in
             showNewPlaylist = true
