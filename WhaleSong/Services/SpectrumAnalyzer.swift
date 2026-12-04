@@ -150,7 +150,7 @@ final class SpectrumAnalyzer: @unchecked Sendable {
         vDSP_vmul(frame, 1, window, 1, &frame, 1, vDSP_Length(fftSize))
         frame.withUnsafeBufferPointer { buffer in
             buffer.baseAddress!.withMemoryRebound(to: DSPComplex.self, capacity: fftSize / 2) { complex in
-                var splitInput = split
+                let splitInput = split
                 withUnsafePointer(to: splitInput) { pointer in
                     vDSP_ctoz(complex, 2, pointer, 1, vDSP_Length(fftSize / 2))
                 }
