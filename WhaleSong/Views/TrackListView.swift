@@ -271,11 +271,14 @@ struct TrackListView: View {
                             player.play(list: targets, startAt: 0)
                         }
                         Menu("加入歌单") {
+                            let targets = contextTargets(for: track)
                             ForEach(playlists) { playlist in
-                                Button(playlist.name) { addToPlaylist(playlist, track: track) }
+                                Button(playlist.name) { addToPlaylist(playlist, tracks: targets) }
                             }
                             Button("新建歌单…") {
-                                selectedIDs = [track.uid]
+                                if !selectedIDs.contains(track.uid) {
+                                    selectedIDs = [track.uid]
+                                }
                                 showNewPlaylistFromSelection = true
                             }
                         }
@@ -605,8 +608,12 @@ struct TrackListView: View {
         LibraryActions.addToPlaylist(trackIDs: Array(selectedIDs), playlist: playlist, context: context)
     }
 
-    private func addToPlaylist(_ playlist: Playlist, track: Track) {
-        LibraryActions.addToPlaylist(trackIDs: [track.uid], playlist: playlist, context: context)
+    private func addToPlaylist(_ playlist: Playlist, tracks: [Track]) {
+        LibraryActions.addToPlaylist(trackIDs: tracks.map(\.uid), playlist: playlist, context: context)
+    }
+
+    private func contextTargets(for track: Track) -> [Track] {
+        selectedIDs.contains(track.uid) ? selectedTracks : [track]
     }
 
     private var effectiveNewPlaylistName: String {
