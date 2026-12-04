@@ -33,6 +33,7 @@ final class LibraryImporter {
 
     private let context: ModelContext
     private let statusScanner: LibraryStatusScanner
+    private let importIndexScanner: LibraryImportIndexScanner
 
     /// 单次导入期间的临时状态
     private var importIndex: [String: PersistentIdentifier] = [:]
@@ -42,6 +43,7 @@ final class LibraryImporter {
     init(context: ModelContext, includeHiddenFiles: Bool = false) {
         self.context = context
         self.statusScanner = LibraryStatusScanner(modelContainer: context.container)
+        self.importIndexScanner = LibraryImportIndexScanner(modelContainer: context.container)
         self.includeHiddenFiles = includeHiddenFiles
         installVolumeObservers()
         resolveVolumes()
@@ -165,11 +167,16 @@ final class LibraryImporter {
         importUpdated = 0
         importIndex = [:]
 
-        // 建立「路径 -> 持久化 ID」索引；只取路径和 ID，避免把封面等大字段全部载入。
-        var descriptor = FetchDescriptor<Track>()
-        descriptor.propertiesToFetch = [\.uid, \.filePath]
-        for track in (try? context.fetch(descriptor)) ?? [] {
-            importIndex[canonicalPath(track.filePath)] = track.persistentModelID
+        // 后台建立「路径 -> 持久化 ID」索引，只取路径和 ID，避免主线程加载全库。
+        if context.hasChanges { try? context.save() }
+        do {
+            importIndex = try await importIndexScanner.scan()
+        } catch {
+            var descriptor = FetchDescriptor<Track>()
+            descriptor.propertiesToFetch = [\.uid, \.filePath]
+            for track in (try? context.fetch(descriptor)) ?? [] {
+                importIndex[canonicalPath(track.filePath)] = track.persistentModelID
+            }
         }
 
         for url in urls {
@@ -519,8 +526,12 @@ final class LibraryImporter {
         }
     }
 
-    private func canonicalPath(_ path: String) -> String {
+    nonisolated fileprivate static func canonicalPath(_ path: String) -> String {
         URL(fileURLWithPath: path).resolvingSymlinksInPath().path
+    }
+
+    private func canonicalPath(_ path: String) -> String {
+        Self.canonicalPath(path)
     }
 }
 
@@ -550,4 +561,20 @@ private actor LibraryStatusScanner {
 private struct MissingStatusChange: Sendable {
     let uid: UUID
     let isMissing: Bool
+}
+
+
+@ModelActor
+private actor LibraryImportIndexScanner {
+    func scan() throws -> [String: PersistentIdentifier] {
+        modelContext.rollback()
+        var descriptor = FetchDescriptor<Track>()
+        descriptor.propertiesToFetch = [\.uid, \.filePath]
+        let tracks = try modelContext.fetch(descriptor)
+        var index: [String: PersistentIdentifier] = [:]
+        for track in tracks {
+            index[LibraryImporter.canonicalPath(track.filePath)] = track.persistentModelID
+        }
+        return index
+    }
 }
