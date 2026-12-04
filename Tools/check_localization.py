@@ -23,7 +23,7 @@ LOCALIZABLE = RESOURCES / "Localizable.xcstrings"
 INFOPLIST = RESOURCES / "InfoPlist.xcstrings"
 
 SOURCE_LANGUAGE = "zh-Hans"
-TARGET_LANGUAGE = "en"
+TARGET_LANGUAGES = ("en", "zh-Hant")
 
 # 运行时才查找、编译器无法静态提取的 key（条件表达式里的文案）
 MANUAL_KEYS = {
@@ -51,10 +51,10 @@ def load_catalog(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8")).get("strings", {})
 
 
-def check_entry(key: str, entry: dict, errors: list[str]) -> None:
-    loc = entry.get("localizations", {}).get(TARGET_LANGUAGE)
+def check_entry(key: str, entry: dict, language: str, errors: list[str]) -> None:
+    loc = entry.get("localizations", {}).get(language)
     if not loc:
-        errors.append(f"[缺翻译] {key!r} 没有 {TARGET_LANGUAGE}")
+        errors.append(f"[缺翻译] {key!r} 没有 {language}")
         return
 
     key_specs = specifiers(key)
@@ -121,10 +121,11 @@ def main() -> int:
     if not localizable:
         errors.append("[致命] Localizable.xcstrings 为空或不存在")
 
-    for key, entry in localizable.items():
-        check_entry(key, entry, errors)
-    for key, entry in info.items():
-        check_entry(key, entry, errors)
+    for language in TARGET_LANGUAGES:
+        for key, entry in localizable.items():
+            check_entry(key, entry, language, errors)
+        for key, entry in info.items():
+            check_entry(key, entry, language, errors)
 
     if args.derived_data:
         source_keys = collected_source_keys(args.derived_data)
@@ -147,7 +148,7 @@ def main() -> int:
     if errors:
         print(f"\n失败：{len(errors)} 个错误 / {total} 条 entry")
         return 1
-    print(f"通过：{total} 条 entry，目标语言 {TARGET_LANGUAGE} 全覆盖")
+    print(f"通过：{total} 条 entry，目标语言 {'、'.join(TARGET_LANGUAGES)} 全覆盖")
     if warnings:
         print(f"（有 {len(warnings)} 条警告）")
     return 0

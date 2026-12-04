@@ -16,6 +16,12 @@
             "state": "new",
             "value": "Whale Song"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whale Song"
+          }
         }
       }
     },
@@ -32,6 +38,12 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "new",
+            "value": "Whale Song"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
             "value": "Whale Song"
           }
         }
@@ -52,6 +64,12 @@
             "state": "translated",
             "value": "用于判断蓝牙音频设备是耳机还是音箱，以便在耳机断开时暂停播放。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於判斷藍牙音訊裝置是耳機還是音箱，以便在耳機斷開時暫停播放。"
+          }
         }
       }
     },
@@ -68,6 +86,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "本地音乐播放器"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地音樂播放器"
           }
         }
       }
