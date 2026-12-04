@@ -1,6 +1,100 @@
 {
   "sourceLanguage": "zh-Hans",
   "strings": {
+    "频率范围": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frequency Range"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "頻率範圍"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "周波数範囲"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frequenzbereich"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plage de fréquences"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rango de frecuencias"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "주파수 범위"
+          }
+        }
+      }
+    },
+    "只影响频谱的显示范围，不改变音频本身。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only changes the spectrum display range, not the audio itself."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只影響頻譜顯示範圍，不會改變音訊本身。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スペクトル表示の範囲だけを変更し、音声自体は変わりません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ändert nur den Anzeigebereich des Spektrums, nicht die Audiodaten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifie uniquement la plage d’affichage du spectre, pas l’audio."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo cambia el rango de visualización del espectro, no el audio."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스펙트럼 표시 범위만 변경하며 오디오 자체는 바뀌지 않습니다."
+          }
+        }
+      }
+    },
     "暂停": {
       "extractionState": "manual",
       "localizations": {
@@ -5612,7 +5706,8 @@
           }
         }
       }
-    },    "列表循环": {
+    },
+    "列表循环": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -13457,7 +13552,8 @@
           }
         }
       }
-    },    "需要重新启动": {
+    },
+    "需要重新启动": {
       "extractionState": "manual",
       "localizations": {
         "en": {

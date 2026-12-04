@@ -119,6 +119,47 @@ enum RepeatMode: String, CaseIterable, Identifiable, Hashable {
     }
 }
 
+/// 播放界面频谱显示的频率范围
+enum SpectrumFrequencyRange: String, CaseIterable, Identifiable, Hashable {
+    case full = "20-20000"
+    case wide = "40-16000"
+    case recommended = "40-14000"
+    case focused = "40-12000"
+    case compact = "40-10000"
+
+    static let defaultsKey = "spectrum.frequencyRange"
+    static let defaultValue: Self = .recommended
+
+    var id: String { rawValue }
+
+    var low: Double {
+        switch self {
+        case .full: 20
+        default: 40
+        }
+    }
+
+    var high: Double {
+        switch self {
+        case .full: 20000
+        case .wide: 16000
+        case .recommended: 14000
+        case .focused: 12000
+        case .compact: 10000
+        }
+    }
+
+    /// 数字范围不翻译，避免各语言出现不同的单位写法。
+    var label: String {
+        "\(Int(low)) Hz – \(Int(high / 1000)) kHz"
+    }
+
+    static var current: Self {
+        let raw = UserDefaults.standard.string(forKey: defaultsKey) ?? ""
+        return Self(rawValue: raw) ?? defaultValue
+    }
+}
+
 /// 侧边栏的选中项
 enum SidebarSelection: Hashable, Identifiable {
     case library(LibraryFilter)

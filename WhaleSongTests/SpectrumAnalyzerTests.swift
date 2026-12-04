@@ -15,7 +15,7 @@ final class SpectrumAnalyzerTests: XCTestCase {
     }
 
     func testPeakBandTracksFrequency() {
-        let analyzer = SpectrumAnalyzer()
+        let analyzer = SpectrumAnalyzer(frequencyRange: .defaultValue)
         analyzer.configure(sampleRate: 48000)
 
         analyzer.analyze(samples: sine(frequency: 100))
@@ -28,14 +28,14 @@ final class SpectrumAnalyzerTests: XCTestCase {
     }
 
     func testSilenceProducesZeroLevels() {
-        let analyzer = SpectrumAnalyzer()
+        let analyzer = SpectrumAnalyzer(frequencyRange: .defaultValue)
         analyzer.configure(sampleRate: 48000)
         analyzer.analyze(samples: [Float](repeating: 0, count: 1024))
         XCTAssertTrue(analyzer.currentLevels().allSatisfy { $0 == 0 })
     }
 
     func testLevelsAreNormalized() {
-        let analyzer = SpectrumAnalyzer()
+        let analyzer = SpectrumAnalyzer(frequencyRange: .defaultValue)
         analyzer.configure(sampleRate: 48000)
         analyzer.analyze(samples: sine(frequency: 440))
         let levels = analyzer.currentLevels()
@@ -44,7 +44,7 @@ final class SpectrumAnalyzerTests: XCTestCase {
     }
 
     func testHighBandStaysVisibleWithLoudBass() {
-        let analyzer = SpectrumAnalyzer()
+        let analyzer = SpectrumAnalyzer(frequencyRange: .defaultValue)
         analyzer.configure(sampleRate: 48000)
         let bass = sine(frequency: 80, count: 2048)
         let treble = sine(frequency: 10000, count: 2048)
@@ -57,7 +57,7 @@ final class SpectrumAnalyzerTests: XCTestCase {
 
 
     func testTopBandRespondsToHighFrequencyTone() {
-        let analyzer = SpectrumAnalyzer()
+        let analyzer = SpectrumAnalyzer(frequencyRange: .defaultValue)
         analyzer.configure(sampleRate: 48000)
         analyzer.analyze(samples: sine(frequency: 14000, count: 2048))
         let levels = analyzer.currentLevels()
@@ -65,7 +65,7 @@ final class SpectrumAnalyzerTests: XCTestCase {
     }
 
     func testEveryBandCoversAtLeastOneBin() {
-        let analyzer = SpectrumAnalyzer()
+        let analyzer = SpectrumAnalyzer(frequencyRange: .defaultValue)
         analyzer.configure(sampleRate: 48000)
         analyzer.analyze(samples: sine(frequency: 60))
         let levels = analyzer.currentLevels()
