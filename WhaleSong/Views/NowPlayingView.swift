@@ -56,21 +56,22 @@ struct NowPlayingView: View {
                     emptyState
                 } else {
                     content
-                        .overlay(alignment: .top) {
-                            // MARK: - 关闭按钮
-                            closeButton
-                                // 非全屏时内容已在标题栏下方，不需要额外留白；全屏时贴屏幕顶边，留出一点间距
-                                .padding(.top, isFullscreen ? 16 : 0)
-                                .animation(.easeInOut(duration: 0.28), value: isFullscreen)
-                                .opacity(closeVisible ? 1 : 0)
-                                .allowsHitTesting(closeVisible)
-                        }
                 }
                 if showQueue {
                     NowPlayingQueueView(isPresented: $showQueue)
                         .frame(width: 320)
                         .transition(.move(edge: .trailing))
                 }
+            }
+            .overlay(alignment: .top) {
+                // MARK: - 关闭按钮
+                // 放在外层，清空队列进入 emptyState 后仍然保留关闭入口。
+                closeButton
+                    // 非全屏时内容已在标题栏下方，不需要额外留白；全屏时贴屏幕顶边，留出一点间距
+                    .padding(.top, isFullscreen ? 16 : 0)
+                    .animation(.easeInOut(duration: 0.28), value: isFullscreen)
+                    .opacity(closeVisible ? 1 : 0)
+                    .allowsHitTesting(closeVisible)
             }
             .animation(.snappy(duration: 0.28), value: showQueue)
         }
