@@ -135,7 +135,8 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 
 ## Known limitations
 
-- Playback depends on AVFoundation: MP3 / AAC / M4A / ALAC / WAV / AIFF / FLAC / CAF and friends; no WMA, OGG, APE, or DSD
+- Supported playback formats follow AVFoundation on the running macOS: MP3, AAC, ALAC, WAV, AIFF, FLAC, CAF, and on newer systems Ogg/Opus as well. The full list is available in Settings → Library → Supported audio formats. WMA, APE, and DSD are not supported
+- The format list is system-provided and is re-detected after a macOS upgrade; no app update is required
 - No online catalog, lyrics, or artwork downloads
 - Playlists only use the app's own JSON format, no M3U / XSPF export
 - iCloud downloads show no percentage progress (the system doesn't provide one)

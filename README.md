@@ -135,7 +135,8 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 
 ## 已知限制
 
-- 播放格式取决于 AVFoundation：MP3 / AAC / M4A / ALAC / WAV / AIFF / FLAC / CAF 等；不支持 WMA、OGG、APE、DSD
+- 播放格式以当前 macOS 的 AVFoundation 支持为准，例如 MP3 / AAC / ALAC / WAV / AIFF / FLAC / CAF；较新的系统还可能支持 Ogg / Opus。完整列表可在「设置 → 资料库 → 支持的音频格式」查看。WMA、APE、DSD 不在支持范围内
+- 格式列表由系统决定，升级 macOS 后会自动重新探测，不需要更新 App
 - 没有在线曲库、歌词、封面下载
 - 歌单只支持自有 JSON 格式，不能导出 M3U / XSPF
 - iCloud 云端文件下载没有百分比进度（系统不提供）
