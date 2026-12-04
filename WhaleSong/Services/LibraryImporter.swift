@@ -26,6 +26,7 @@ final class LibraryImporter {
     private(set) var volumeRevision = 0
 
     private var cancelRequested = false
+    private var hasRunStartupMaintenance = false
     private var volumeObserverTokens: [NSObjectProtocol] = []
 
     /// 导入过程中定期落盘的批次；太小会频繁 fsync，太大则崩溃时丢失更多进度。
@@ -47,6 +48,14 @@ final class LibraryImporter {
         self.includeHiddenFiles = includeHiddenFiles
         installVolumeObservers()
         resolveVolumes()
+    }
+
+    /// 每个进程只执行一次的全库维护；窗口重建时不要重复扫描。
+    func runStartupMaintenance() async {
+        guard !hasRunStartupMaintenance else { return }
+        hasRunStartupMaintenance = true
+        await refreshMissingStatus()
+        await backfillArtworkFromFileIcons()
     }
 
     /// 取消当前导入/扫描

@@ -155,9 +155,9 @@ struct ContentView: View {
             .animation(.snappy(duration: 0.25), value: showNowPlaying)
         }
         .task {
-            // 首次界面出现后再做全库丢失扫描和封面补齐，避免阻塞启动首帧。
-            await importer.refreshMissingStatus()
-            await importer.backfillArtworkFromFileIcons()
+            // 首次界面出现后再做全库丢失扫描和封面补齐，避免阻塞启动首帧；
+            // 窗口重建时不再重复执行。
+            await importer.runStartupMaintenance()
         }
         .onAppear {
             // 窗口关闭后从 Dock 重新打开时，SwiftUI 会保留 showNowPlaying，
