@@ -3,21 +3,15 @@ import SwiftUI
 
 /// 「我的音乐 → 艺术家」：按艺术家聚合资料库曲目，点击进入该艺术家的曲目列表
 struct ArtistBrowserView: View {
-    @Query private var tracks: [Track]
     @Environment(\.playbackOverlayVisible) private var playbackOverlayVisible
+    @Environment(\.modelContext) private var modelContext
+    @Environment(LibraryImporter.self) private var importer
     let onOpenArtist: (String) -> Void
 
     @State private var search = ""
     @AppStorage("browser.artists.ascending") private var ascending = true
-
-    init(onOpenArtist: @escaping (String) -> Void) {
-        self.onOpenArtist = onOpenArtist
-        var descriptor = FetchDescriptor<Track>(
-            sortBy: [SortDescriptor(\Track.artist)]
-        )
-        descriptor.propertiesToFetch = [\.uid, \.artist]
-        _tracks = Query(descriptor)
-    }
+    @State private var summaries: [ArtistSummary] = []
+    @State private var isLoading = true
 
     private struct ArtistItem: Identifiable {
         let name: String
@@ -26,8 +20,8 @@ struct ArtistBrowserView: View {
     }
 
     private var allArtists: [ArtistItem] {
-        Dictionary(grouping: tracks.filter { !$0.artist.isEmpty }, by: \.artist)
-            .map { ArtistItem(name: $0.key, trackCount: $0.value.count) }
+        summaries
+            .map { ArtistItem(name: $0.name, trackCount: $0.trackCount) }
             .sorted {
                 let order = $0.name.localizedStandardCompare($1.name)
                 return ascending ? order == .orderedAscending : order == .orderedDescending
@@ -82,8 +76,14 @@ struct ArtistBrowserView: View {
                 .help("排序：\(ascending ? String(localized: "升序排列") : String(localized: "降序排列"))")
             }
         }
+        .task { await loadArtists() }
+        .onChange(of: importer.isImporting) { _, importing in
+            if !importing { Task { await loadArtists() } }
+        }
         .overlay {
-            if artists.isEmpty {
+            if isLoading {
+                ProgressView()
+            } else if artists.isEmpty {
                 if allArtists.isEmpty {
                     ContentUnavailableView {
                         Label("还没有艺术家", systemImage: "person")
@@ -96,10 +96,35 @@ struct ArtistBrowserView: View {
             }
         }
     }
+
+    @MainActor
+    private func loadArtists() async {
+        isLoading = true
+        let loader = ArtistSummaryLoader(modelContainer: modelContext.container)
+        summaries = (try? await loader.load()) ?? []
+        isLoading = false
+    }
 }
 
 #Preview("艺术家") {
     ArtistBrowserView(onOpenArtist: { _ in })
         .previewEnvironment()
         .frame(width: 900, height: 600)
+}
+
+
+private struct ArtistSummary: Sendable {
+    let name: String
+    let trackCount: Int
+}
+
+@ModelActor
+private actor ArtistSummaryLoader {
+    func load() throws -> [ArtistSummary] {
+        var descriptor = FetchDescriptor<Track>()
+        descriptor.propertiesToFetch = [\.uid, \.artist]
+        let tracks = try modelContext.fetch(descriptor)
+        return Dictionary(grouping: tracks.filter { !$0.artist.isEmpty }, by: \.artist)
+            .map { ArtistSummary(name: $0.key, trackCount: $0.value.count) }
+    }
 }

@@ -3,21 +3,15 @@ import SwiftUI
 
 /// 「我的音乐 → 专辑」：按专辑聚合资料库曲目，点封面进入该专辑的曲目列表
 struct AlbumBrowserView: View {
-    @Query private var tracks: [Track]
     @Environment(\.playbackOverlayVisible) private var playbackOverlayVisible
+    @Environment(\.modelContext) private var modelContext
+    @Environment(LibraryImporter.self) private var importer
     let onOpenAlbum: (String) -> Void
 
     @State private var search = ""
     @AppStorage("browser.albums.ascending") private var ascending = true
-
-    init(onOpenAlbum: @escaping (String) -> Void) {
-        self.onOpenAlbum = onOpenAlbum
-        var descriptor = FetchDescriptor<Track>(
-            sortBy: [SortDescriptor(\Track.album)]
-        )
-        descriptor.propertiesToFetch = [\.uid, \.album, \.artist, \.artworkData]
-        _tracks = Query(descriptor)
-    }
+    @State private var summaries: [AlbumSummary] = []
+    @State private var isLoading = true
 
     private struct AlbumItem: Identifiable {
         let name: String
@@ -27,16 +21,8 @@ struct AlbumBrowserView: View {
     }
 
     private var allAlbums: [AlbumItem] {
-        let grouped = Dictionary(grouping: tracks.filter { !$0.album.isEmpty }, by: \.album)
-        return grouped
-            .map { name, tracks in
-                let artists = Set(tracks.map(\.artist).filter { !$0.isEmpty })
-                return AlbumItem(
-                    name: name,
-                    artist: artists.count == 1 ? (artists.first ?? String(localized: "未知艺术家")) : String(localized: "多位艺术家"),
-                    artworkData: tracks.first(where: { $0.artworkData != nil })?.artworkData
-                )
-            }
+        summaries
+            .map { AlbumItem(name: $0.name, artist: $0.artist, artworkData: $0.artworkData) }
             .sorted {
                 let order = $0.name.localizedStandardCompare($1.name)
                 return ascending ? order == .orderedAscending : order == .orderedDescending
@@ -96,8 +82,14 @@ struct AlbumBrowserView: View {
                 .help("排序：\(ascending ? String(localized: "升序排列") : String(localized: "降序排列"))")
             }
         }
+        .task { await loadAlbums() }
+        .onChange(of: importer.isImporting) { _, importing in
+            if !importing { Task { await loadAlbums() } }
+        }
         .overlay {
-            if albums.isEmpty {
+            if isLoading {
+                ProgressView()
+            } else if albums.isEmpty {
                 if allAlbums.isEmpty {
                     ContentUnavailableView {
                         Label("还没有专辑", systemImage: "square.stack")
@@ -110,10 +102,45 @@ struct AlbumBrowserView: View {
             }
         }
     }
+
+    @MainActor
+    private func loadAlbums() async {
+        isLoading = true
+        let loader = AlbumSummaryLoader(modelContainer: modelContext.container)
+        summaries = (try? await loader.load()) ?? []
+        isLoading = false
+    }
 }
 
 #Preview("专辑") {
     AlbumBrowserView(onOpenAlbum: { _ in })
         .previewEnvironment()
         .frame(width: 900, height: 600)
+}
+
+
+private struct AlbumSummary: Sendable {
+    let name: String
+    let artist: String
+    let artworkData: Data?
+}
+
+@ModelActor
+private actor AlbumSummaryLoader {
+    func load() throws -> [AlbumSummary] {
+        var descriptor = FetchDescriptor<Track>()
+        descriptor.propertiesToFetch = [\.uid, \.album, \.artist, \.artworkData]
+        let tracks = try modelContext.fetch(descriptor)
+        let grouped = Dictionary(grouping: tracks.filter { !$0.album.isEmpty }, by: \.album)
+        return grouped.map { name, tracks in
+            let artists = Set(tracks.map(\.artist).filter { !$0.isEmpty })
+            return AlbumSummary(
+                name: name,
+                artist: artists.count == 1
+                    ? (artists.first ?? String(localized: "未知艺术家"))
+                    : String(localized: "多位艺术家"),
+                artworkData: tracks.first(where: { $0.artworkData != nil })?.artworkData
+            )
+        }
+    }
 }
