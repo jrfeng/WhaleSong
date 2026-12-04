@@ -334,7 +334,7 @@ struct NowPlayingView: View {
                                     analyzer: analyzer,
                                     palette: auroraPalette,
                                     side: artSide,
-                                    isActive: player.isPlaying
+                                    isActive: player.currentTrack != nil
                                 )
                             }
                         }
@@ -351,7 +351,7 @@ struct NowPlayingView: View {
                                 analyzer: analyzer,
                                 palette: auroraPalette,
                                 style: currentStyle,
-                                isActive: player.isPlaying
+                                isActive: player.currentTrack != nil
                             )
                         } else {
                             Color.clear

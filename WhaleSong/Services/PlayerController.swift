@@ -82,6 +82,7 @@ final class PlayerController {
         guard isPlaying else { return }
         player.pause()
         isPlaying = false
+        updateSpectrumActivity()
         notifyPlaybackObserver()
     }
 
@@ -101,10 +102,12 @@ final class PlayerController {
         if isPlaying {
             player.pause()
             isPlaying = false
+            updateSpectrumActivity()
             notifyPlaybackObserver()
         } else {
             player.play()
             isPlaying = true
+            updateSpectrumActivity()
             notifyPlaybackObserver()
         }
     }
@@ -136,6 +139,7 @@ final class PlayerController {
             player.pause()
             player.seek(to: .zero)
             isPlaying = false
+            updateSpectrumActivity()
             currentTime = 0
             notifyPlaybackObserver()
             return
@@ -323,13 +327,13 @@ final class PlayerController {
     /// 播放界面打开：开始分析当前 item 的 PCM。
     func startSpectrumTap() {
         wantsSpectrumAnalysis = true
-        spectrumTap?.setActive(true)
+        updateSpectrumActivity()
     }
 
     /// 播放界面关闭：停止分析，但保留 tap，避免修改 audioMix 造成卡顿。
     func stopSpectrumTap() {
         wantsSpectrumAnalysis = false
-        spectrumTap?.setActive(false)
+        updateSpectrumActivity()
     }
 
     private func discardSpectrumTap() {
@@ -346,7 +350,7 @@ final class PlayerController {
             // 旧 tap 只停用、不摘 audioMix，避免播放器重配；它会随旧 item 一起释放
             spectrumTap?.setActive(false)
             spectrumTap = next
-            next.setActive(wantsSpectrumAnalysis)
+            next.setActive(wantsSpectrumAnalysis && isPlaying)
         }
         return item
     }
@@ -490,6 +494,11 @@ final class PlayerController {
         if changed { try? context.save() }
     }
 
+    /// 暂停时同时停掉频谱分析并清空电平，恢复播放时再启动。
+    private func updateSpectrumActivity() {
+        spectrumTap?.setActive(wantsSpectrumAnalysis && isPlaying)
+    }
+
     private func playCurrent() {
         guard let track = currentTrack else { return }
         syncMissingStatus(in: [track])
@@ -502,6 +511,7 @@ final class PlayerController {
         try? context.save()
         player.play()
         isPlaying = true
+        updateSpectrumActivity()
         notifyPlaybackObserver()
     }
 
