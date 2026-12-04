@@ -86,7 +86,7 @@ final class LibraryImporter {
                 folder.isVolumeMounted = false
             }
         }
-        try? context.save()
+        if context.hasChanges { try? context.save() }
         volumeRevision += 1
     }
 
