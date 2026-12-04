@@ -40,8 +40,6 @@ Requires macOS 14 or later.
 
 ## Features
 
-> **Experimental**: network volume support has not been fully tested. The app does not implement SMB/WebDAV itself; it relies on volumes mounted by macOS via Finder. Back up your library first.
-
 **Library**
 
 - Drag a folder onto the window or use *Import Music Folder* from the toolbar; if the folder has subfolders, Whale Song asks whether to include them first, with a *Merge folders* option to either merge them into the current folder or create one folder entry per subfolder
@@ -140,7 +138,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 - No online catalog, lyrics, or artwork downloads
 - Playlists only use the app's own JSON format, no M3U / XSPF export
 - iCloud downloads show no percentage progress (the system doesn't provide one)
-- No SMB or other network locations yet
+- Network volume support is experimental and has not been fully tested. The app does not implement SMB/WebDAV itself; it relies on volumes mounted by macOS via Finder. Back up your library first
 - Not sandboxed or notarized for the App Store
 
 ## Links

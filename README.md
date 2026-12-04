@@ -40,8 +40,6 @@ xattr -dr com.apple.quarantine /Applications/WhaleSong.app
 
 ## 功能
 
-> **实验性功能**：网络卷支持尚未经过完整测试。App 不直接实现 SMB/WebDAV 协议，而是依赖 macOS 通过 Finder 挂载的卷；建议先备份资料库再使用。
-
 **资料库**
 
 - 拖拽文件夹到窗口，或使用工具栏「导入音乐文件夹」；如果文件夹里有子文件夹，会先问你要不要一起导入，并可勾选「合并文件夹」决定是并进当前文件夹还是逐个建文件夹
@@ -140,7 +138,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 - 没有在线曲库、歌词、封面下载
 - 歌单只支持自有 JSON 格式，不能导出 M3U / XSPF
 - iCloud 云端文件下载没有百分比进度（系统不提供）
-- 暂不支持 SMB / 网络位置曲库
+- 网络卷支持仍属实验性功能，尚未经过完整测试。App 不直接实现 SMB/WebDAV 协议，而是依赖 macOS 通过 Finder 挂载的卷；建议先备份资料库再使用
 - 未做 App Store 沙盒与公证
 
 ## 相关链接
