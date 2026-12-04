@@ -1,100 +1,6 @@
 {
   "sourceLanguage": "zh-Hans",
   "strings": {
-    "设为标题": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Set as Title"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "設為標題"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "タイトルに設定"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Als Titel festlegen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Définir comme titre"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Establecer como título"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "제목으로 설정"
-          }
-        }
-      }
-    },
-    "设为艺术家": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Set as Artist"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "設為藝術家"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アーティストに設定"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Als Künstler festlegen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Définir comme artiste"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Establecer como artista"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "아티스트로 설정"
-          }
-        }
-      }
-    },
     "暂停": {
       "extractionState": "manual",
       "localizations": {
@@ -5706,8 +5612,7 @@
           }
         }
       }
-    },
-    "列表循环": {
+    },    "列表循环": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -13552,8 +13457,7 @@
           }
         }
       }
-    },
-    "需要重新启动": {
+    },    "需要重新启动": {
       "extractionState": "manual",
       "localizations": {
         "en": {

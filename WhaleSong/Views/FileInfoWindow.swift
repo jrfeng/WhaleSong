@@ -257,12 +257,6 @@ struct FileInfoView: View {
                     .textSelection(.enabled)
                     .lineLimit(1)
                     .truncationMode(.middle)
-                    .contextMenu {
-                        Button("设为标题") { useFileNameTitle() }
-                            .disabled(fileNameTitle.isEmpty)
-                        Button("设为艺术家") { setFileNameAsArtist() }
-                            .disabled(fileNameTitle.isEmpty)
-                    }
                 Spacer(minLength: 8)
                 if fileReadable {
                     Button("使用") { useFileNameTitle() }
@@ -373,11 +367,6 @@ struct FileInfoView: View {
 
     private func useFileNameTitle() {
         track.title = fileNameTitle
-        try? context.save()
-    }
-
-    private func setFileNameAsArtist() {
-        track.artist = fileNameTitle
         try? context.save()
     }
 

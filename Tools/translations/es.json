@@ -278,9 +278,7 @@
     "暂停": "Pausar",
     "上一曲": "Pista anterior",
     "下一曲": "Pista siguiente",
-    "顺序播放": "En orden",
-    "设为标题": "Establecer como título",
-    "设为艺术家": "Establecer como artista"
+    "顺序播放": "En orden"
   },
   "plurals": {
     "%lld 声道": {
