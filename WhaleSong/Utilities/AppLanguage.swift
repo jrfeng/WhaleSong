@@ -1,7 +1,7 @@
 import AppKit
 import Foundation
 
-/// 界面语言：跟随系统 / 简体中文 / 繁体中文 / 日本語 / 英文
+/// 界面语言：跟随系统 / 简体中文 / 繁体中文 / 日本語 / Deutsch / 英文
 ///
 /// macOS 的本地化在进程启动时就确定了，没法在运行中热切换，所以这里的做法是：
 /// 把选择写进 App 自己的 `UserDefaults`（包括 Foundation 认的 `AppleLanguages`），
@@ -11,6 +11,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     case chinese
     case traditionalChinese
     case japanese
+    case german
     case english
 
     /// 用户选择的持久化键
@@ -27,6 +28,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .chinese: "zh-Hans"
         case .traditionalChinese: "zh-Hant"
         case .japanese: "ja"
+        case .german: "de"
         case .english: "en"
         }
     }
@@ -38,6 +40,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .chinese: "中文（简体）"
         case .traditionalChinese: "繁體中文"
         case .japanese: "日本語"
+        case .german: "Deutsch"
         case .english: "English"
         }
     }

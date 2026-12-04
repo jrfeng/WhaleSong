@@ -21,6 +21,12 @@
             "state": "translated",
             "value": "選択した曲を再生"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgewählte Titel wiedergeben"
+          }
         }
       }
     },
@@ -43,6 +49,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "一覧はシステムのAVFoundationから取得され、システムのアップデート後に自動更新されます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Liste stammt von AVFoundation und wird nach einem System-Update automatisch aktualisiert."
           }
         }
       }
@@ -67,6 +79,12 @@
             "state": "translated",
             "value": "更新"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisieren"
+          }
         }
       }
     },
@@ -89,6 +107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "対応オーディオ形式"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unterstützte Audioformate"
           }
         }
       }
@@ -113,6 +137,12 @@
             "state": "translated",
             "value": "プレイリストを読み込む"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlist importieren"
+          }
         }
       }
     },
@@ -135,6 +165,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "なし"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine"
           }
         }
       }
@@ -159,6 +195,12 @@
             "state": "translated",
             "value": "メタデータのタイトルなし"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Metadatentitel"
+          }
         }
       }
     },
@@ -181,6 +223,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "メタデータのタイトル"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metadatentitel"
           }
         }
       }
@@ -205,6 +253,12 @@
             "state": "translated",
             "value": "ファイル名"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateiname"
+          }
         }
       }
     },
@@ -227,6 +281,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ファイルが存在しないか、読み取れません"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datei fehlt oder kann nicht gelesen werden"
           }
         }
       }
@@ -251,6 +311,12 @@
             "state": "translated",
             "value": "読み込みに失敗しました"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesen fehlgeschlagen"
+          }
         }
       }
     },
@@ -273,6 +339,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "メタデータのタイトルを再読み込み"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metadatentitel neu laden"
           }
         }
       }
@@ -297,6 +369,12 @@
             "state": "translated",
             "value": "ファイル名のタイトル"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateinamentitel"
+          }
         }
       }
     },
@@ -319,6 +397,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwenden"
           }
         }
       }
@@ -343,6 +427,12 @@
             "state": "translated",
             "value": "読み込み中…"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird gelesen…"
+          }
         }
       }
     },
@@ -365,6 +455,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "曲のタイトル"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Songtitel"
           }
         }
       }
@@ -389,6 +485,12 @@
             "state": "translated",
             "value": "メタデータのタイトル"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel in den Metadaten"
+          }
         }
       }
     },
@@ -411,6 +513,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ファイル名をタイトルとして使用"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateiname als Titel"
           }
         }
       }
@@ -435,6 +543,12 @@
             "state": "translated",
             "value": "メタデータからタイトルを読み取れませんでした。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In den Metadaten wurde kein Titel gefunden."
+          }
         }
       }
     },
@@ -457,6 +571,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "現在の曲の文字化けしたメタデータを修復"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehlerhafte Metadaten des aktuellen Titels reparieren"
           }
         }
       }
@@ -481,6 +601,12 @@
             "state": "translated",
             "value": "曲のメタデータを修復"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titelmetadaten reparieren"
+          }
         }
       }
     },
@@ -503,6 +629,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld曲のメタデータを修復しました。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metadaten von %lld Titeln repariert."
           }
         }
       }
@@ -527,6 +659,12 @@
             "state": "translated",
             "value": "修復できる文字化けは見つかりませんでした。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine reparierbaren fehlerhaften Metadaten gefunden."
+          }
         }
       }
     },
@@ -549,6 +687,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "戻る"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück"
           }
         }
       }
@@ -573,6 +717,12 @@
             "state": "translated",
             "value": "アルバムに戻る"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück zu Alben"
+          }
         }
       }
     },
@@ -595,6 +745,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "アーティストに戻る"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück zu Interpreten"
           }
         }
       }
@@ -619,6 +775,12 @@
             "state": "translated",
             "value": "アルバムを検索"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alben suchen"
+          }
         }
       }
     },
@@ -641,6 +803,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "アーティストを検索"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interpreten suchen"
           }
         }
       }
@@ -665,6 +833,12 @@
             "state": "translated",
             "value": "「%@」のあるボリュームがマウントされていないため、アクセスできません"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Volume mit „%@“ ist nicht eingebunden und vorübergehend nicht verfügbar"
+          }
         }
       }
     },
@@ -687,6 +861,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "再確認"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut prüfen"
           }
         }
       }
@@ -711,6 +891,12 @@
             "state": "translated",
             "value": "ヘッドフォンが外れたら一時停止"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei Kopfhörer-Trennung pausieren"
+          }
         }
       }
     },
@@ -733,6 +919,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ヘッドフォン"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopfhörer"
           }
         }
       }
@@ -757,6 +949,12 @@
             "state": "translated",
             "value": "3.5mmヘッドフォンの抜去とBluetoothヘッドセットの切断のみ検出します。Bluetoothスピーカーでは作動しません。オフにすると検出しなくなります。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erkennt nur das Trennen von 3,5-mm-Kopfhörern und Bluetooth-Headsets; Bluetooth-Lautsprecher lösen dies nicht aus. Nach dem Deaktivieren wird nicht mehr erkannt."
+          }
         }
       }
     },
@@ -776,6 +974,12 @@
           }
         },
         "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        },
+        "de": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ · %@"
@@ -803,6 +1007,12 @@
             "state": "translated",
             "value": "プレイリストを削除すると元に戻せません。プレイリスト「%@」を削除しますか？"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine gelöschte Playlist kann nicht wiederhergestellt werden. Playlist „%@“ löschen?"
+          }
         }
       }
     },
@@ -825,6 +1035,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "曲が見つかりません"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel nicht gefunden"
           }
         }
       }
@@ -849,6 +1065,12 @@
             "state": "translated",
             "value": "この曲はライブラリから削除された可能性があります。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Titel wurde möglicherweise aus der Mediathek entfernt."
+          }
         }
       }
     },
@@ -871,6 +1093,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "再生キューを隠す"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warteschlange ausblenden"
           }
         }
       }
@@ -895,6 +1123,12 @@
             "state": "translated",
             "value": "変更日"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geändert"
+          }
         }
       }
     },
@@ -917,6 +1151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "作成日"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstellt"
           }
         }
       }
@@ -941,6 +1181,12 @@
             "state": "translated",
             "value": "ファイル"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datei"
+          }
         }
       }
     },
@@ -963,6 +1209,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ファイルが見つからないか、移動されています"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datei fehlt oder wurde verschoben"
           }
         }
       }
@@ -987,6 +1239,12 @@
             "state": "translated",
             "value": "ファイル情報"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateiinformationen"
+          }
         }
       }
     },
@@ -1009,6 +1267,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ファイルサイズ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateigröße"
           }
         }
       }
@@ -1033,6 +1297,12 @@
             "state": "translated",
             "value": "ビットレート"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitrate"
+          }
         }
       }
     },
@@ -1055,6 +1325,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ライブラリに追加"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zur Mediathek hinzugefügt"
           }
         }
       }
@@ -1079,6 +1355,12 @@
             "state": "translated",
             "value": "パス"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pfad"
+          }
         }
       }
     },
@@ -1101,6 +1383,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "表示"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anzeigen"
           }
         }
       }
@@ -1125,6 +1413,12 @@
             "state": "translated",
             "value": "再生中の曲を表示"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktuellen Titel anzeigen"
+          }
         }
       }
     },
@@ -1147,6 +1441,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "次に再生"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als Nächstes wiedergeben"
           }
         }
       }
@@ -1171,6 +1471,12 @@
             "state": "translated",
             "value": "デフォルトの順序"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardreihenfolge"
+          }
         }
       }
     },
@@ -1193,6 +1499,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "アートワークのプレースホルダ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cover-Platzhalter"
           }
         }
       }
@@ -1217,6 +1529,12 @@
             "state": "translated",
             "value": "アートワークがない場合"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Cover"
+          }
         }
       }
     },
@@ -1239,6 +1557,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "アートワークが埋め込まれていない曲には選択したプレースホルダを使用します。頭文字モードでは曲名の最初の文字を使用します。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel ohne eingebettetes Cover verwenden den ausgewählten Platzhalter. Der Initialenmodus verwendet den ersten Buchstaben des Songtitels."
           }
         }
       }
@@ -1263,6 +1587,12 @@
             "state": "translated",
             "value": "プレビュー"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorschau"
+          }
         }
       }
     },
@@ -1285,6 +1615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "頭文字 + グラデーション"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Initiale + Verlauf"
           }
         }
       }
@@ -1309,6 +1645,12 @@
             "state": "translated",
             "value": "デフォルト画像"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardbild"
+          }
         }
       }
     },
@@ -1328,6 +1670,12 @@
           }
         },
         "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · "
+          }
+        },
+        "de": {
           "stringUnit": {
             "state": "translated",
             "value": " · "
@@ -1355,6 +1703,12 @@
             "state": "translated",
             "value": "· 曲をダブルクリックすると現在のリストを再生します。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· Doppelklicke einen Titel, um die aktuelle Liste wiederzugeben."
+          }
         }
       }
     },
@@ -1377,6 +1731,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "· 曲を右クリックすると、お気に入りへの追加、プレイリストへの追加、Finderでの表示、削除ができます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· Rechtsklicke einen Titel, um ihn zu favorisieren, zu einer Playlist hinzuzufügen, im Finder zu zeigen oder zu löschen."
           }
         }
       }
@@ -1401,6 +1761,12 @@
             "state": "translated",
             "value": "· ミュージックフォルダをウインドウにドラッグすると読み込めます（サブフォルダもスキャンします）。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· Ziehe einen Musikordner in das Fenster, um ihn zu importieren (Unterordner werden gescannt)."
+          }
         }
       }
     },
@@ -1424,6 +1790,12 @@
             "state": "translated",
             "value": "· mp3 / m4a / aac / flac / alac / wav / aiff / caf / mp4 など、AVFoundationがデコードできる形式に対応しています。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· Unterstützt mp3 / m4a / aac / flac / alac / wav / aiff / caf / mp4 und weitere von AVFoundation dekodierbare Formate."
+          }
         }
       }
     },
@@ -1446,6 +1818,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "· プレイヤーバーのアートワークをクリックすると再生画面が開きます。上部中央のボタンまたはEscで閉じます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· Klicke im Player auf das Cover, um „Jetzt läuft“ zu öffnen; schließe es über die Schaltfläche oben oder Esc."
           }
         }
       }
@@ -1502,6 +1880,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lldチャンネル"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Kanal"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Kanäle"
                 }
               }
             }
@@ -1565,6 +1961,24 @@
               }
             }
           }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Mal"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Mal"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1624,6 +2038,24 @@
               }
             }
           }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Titel"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Titel"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1643,6 +2075,12 @@
           }
         },
         "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld"
+          }
+        },
+        "de": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld/%lld"
@@ -1670,6 +2108,12 @@
             "state": "translated",
             "value": "AVAudioSessionはiOSでのみ利用できるため、ここではCore Audioを使用して出力デバイスと他のプロセスの音声アクティビティを監視し、同等の中断時の一時停止/再開を実現しています。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AVAudioSession ist nur unter iOS verfügbar. Daher überwacht diese App mit Core Audio das Ausgabegerät und die Audioaktivität anderer Prozesse, um dasselbe Pausieren/Fortsetzen bei Unterbrechungen zu ermöglichen."
+          }
         }
       }
     },
@@ -1692,6 +2136,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "iCloudファイル"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-Datei"
           }
         }
       }
@@ -1716,6 +2166,12 @@
             "state": "translated",
             "value": "iCloudからダウンロード済み"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von iCloud geladen"
+          }
         }
       }
     },
@@ -1738,6 +2194,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS用ローカル音楽プレイヤー"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokaler Musikplayer für macOS"
           }
         }
       }
@@ -1768,6 +2230,12 @@
             "state": "translated",
             "value": "アルバム"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alben"
+          }
         }
       }
     },
@@ -1797,6 +2265,12 @@
             "state": "translated",
             "value": "アーティスト"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interpreten"
+          }
         }
       }
     },
@@ -1816,6 +2290,12 @@
           }
         },
         "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whale Song"
+          }
+        },
+        "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Whale Song"
@@ -1843,6 +2323,12 @@
             "state": "translated",
             "value": "サブフォルダも読み込む"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unterordner importieren"
+          }
         }
       }
     },
@@ -1865,6 +2351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "前へ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück"
           }
         }
       }
@@ -1889,6 +2381,12 @@
             "state": "translated",
             "value": "次へ"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter"
+          }
         }
       }
     },
@@ -1911,6 +2409,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "リピートなし"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Wiederholung"
           }
         }
       }
@@ -1935,6 +2439,12 @@
             "state": "translated",
             "value": "有効なWhale SongプレイリストのJSONファイルではありません。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine gültige Whale-Song-Playlist-JSON-Datei."
+          }
         }
       }
     },
@@ -1957,6 +2467,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "アルバム"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Album"
           }
         }
       }
@@ -1981,6 +2497,12 @@
             "state": "translated",
             "value": "このアルバムの曲は移動または削除された可能性があります。「すべての曲」で他の音楽を確認してください。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel in diesem Album wurden möglicherweise verschoben oder gelöscht. Sieh dir unter „Alle Titel“ nach weiterer Musik."
+          }
         }
       }
     },
@@ -2003,6 +2525,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "見つからないファイル"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehlende Dateien"
           }
         }
       }
@@ -2027,6 +2555,12 @@
             "state": "translated",
             "value": "再生画面を右クリックしてスペクトラムスタイルを切り替えることもできます。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst den Spektrumstil auch per Rechtsklick in der Wiedergabe wechseln."
+          }
         }
       }
     },
@@ -2049,6 +2583,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "現在のフォルダのみ読み込む"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur aktuellen Ordner importieren"
           }
         }
       }
@@ -2073,6 +2613,12 @@
             "state": "translated",
             "value": "JSONファイルからプレイリストを読み込む"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlist aus JSON-Datei importieren"
+          }
         }
       }
     },
@@ -2095,6 +2641,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "「ミュージック」またはプレイリストから表示するリストを選択してください。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle links unter „Meine Musik“ oder in einer Playlist eine Liste aus."
           }
         }
       }
@@ -2119,6 +2671,12 @@
             "state": "translated",
             "value": "プレイリストから削除"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus Playlist entfernen"
+          }
         }
       }
     },
@@ -2142,6 +2700,12 @@
             "state": "translated",
             "value": "再生キューから削除"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus Warteschlange entfernen"
+          }
         }
       }
     },
@@ -2164,6 +2728,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ライブラリから削除"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus Mediathek entfernen"
           }
         }
       }
@@ -2224,6 +2794,24 @@
               }
             }
           }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Titel aus der Mediathek entfernen?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Titel aus der Mediathek entfernen?"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2246,6 +2834,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ライブラリから削除…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus Mediathek entfernen…"
           }
         }
       }
@@ -2270,6 +2864,12 @@
             "state": "translated",
             "value": "ライブラリから移動…"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus Mediathek entfernen…"
+          }
         }
       }
     },
@@ -2292,6 +2892,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "フォルダをライブラリから移動"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner aus Mediathek entfernen"
           }
         }
       }
@@ -2316,6 +2922,12 @@
             "state": "translated",
             "value": "ヒント"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipps"
+          }
         }
       }
     },
@@ -2338,6 +2950,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "保存"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichern"
           }
         }
       }
@@ -2362,6 +2980,12 @@
             "state": "translated",
             "value": "すべての曲"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Titel"
+          }
         }
       }
     },
@@ -2384,6 +3008,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "情報"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Info"
           }
         }
       }
@@ -2408,6 +3038,12 @@
             "state": "translated",
             "value": "閉じる"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließen"
+          }
         }
       }
     },
@@ -2430,6 +3066,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "再生画面を閉じる"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiedergabe schließen"
           }
         }
       }
@@ -2454,6 +3096,12 @@
             "state": "translated",
             "value": "他のAppが音声を再生したら一時停止"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausieren, wenn andere Apps Audio wiedergeben"
+          }
         }
       }
     },
@@ -2476,6 +3124,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "他のAppが音声を再生中"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere App gibt Audio wieder"
           }
         }
       }
@@ -2500,6 +3154,12 @@
             "state": "translated",
             "value": "よく再生"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meistgespielt"
+          }
         }
       }
     },
@@ -2522,6 +3182,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "最近追加した項目"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kürzlich hinzugefügt"
           }
         }
       }
@@ -2546,6 +3212,12 @@
             "state": "translated",
             "value": "リピートモードを切り替え"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederholungsmodus wechseln"
+          }
         }
       }
     },
@@ -2568,6 +3240,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "すべてリピート"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle wiederholen"
           }
         }
       }
@@ -2592,6 +3270,12 @@
             "state": "translated",
             "value": "作成"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstellen"
+          }
         }
       }
     },
@@ -2614,6 +3298,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "新しいプレイリストを作成"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Playlist erstellen"
           }
         }
       }
@@ -2638,6 +3328,12 @@
             "state": "translated",
             "value": "削除"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
         }
       }
     },
@@ -2660,6 +3356,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "プレイリストを削除"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlist löschen"
           }
         }
       }
@@ -2684,6 +3386,12 @@
             "state": "translated",
             "value": "削除"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernen"
+          }
         }
       }
     },
@@ -2706,6 +3414,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "欠落状態を更新"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehlenden Status aktualisieren"
           }
         }
       }
@@ -2730,6 +3444,12 @@
             "state": "translated",
             "value": "ファイルの欠落状態を更新"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehlenden Dateistatus aktualisieren"
+          }
         }
       }
     },
@@ -2752,6 +3472,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "デバイス情報を更新"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geräteinformationen aktualisieren"
           }
         }
       }
@@ -2776,6 +3502,12 @@
             "state": "translated",
             "value": "プレイリストに追加"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu Playlist hinzufügen"
+          }
         }
       }
     },
@@ -2798,6 +3530,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "隠しファイルと隠しフォルダを含める"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versteckte Dateien und Ordner einbeziehen"
           }
         }
       }
@@ -2822,6 +3560,12 @@
             "state": "translated",
             "value": "昇順"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufsteigend"
+          }
         }
       }
     },
@@ -2844,6 +3588,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "モノラル"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mono"
           }
         }
       }
@@ -2868,6 +3618,12 @@
             "state": "translated",
             "value": "1曲リピート"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel wiederholen"
+          }
         }
       }
     },
@@ -2890,6 +3646,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "「すべての曲」で曲を選択し、「プレイリストに追加」でここに追加してください。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle unter „Alle Titel“ Titel aus und füge sie über „Zu Playlist hinzufügen“ hier hinzu."
           }
         }
       }
@@ -2914,6 +3676,12 @@
             "state": "translated",
             "value": "すべての曲から選択"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu „Alle Titel“ wechseln"
+          }
         }
       }
     },
@@ -2936,6 +3704,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "曲をダブルクリックすると再生が始まり、再生した曲がここに表示されます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doppelklicke einen Titel, um die Wiedergabe zu starten; wiedergegebene Titel erscheinen hier."
           }
         }
       }
@@ -2960,6 +3734,12 @@
             "state": "translated",
             "value": "曲をダブルクリックして再生を開始"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doppelklicke einen Titel, um die Wiedergabe zu starten"
+          }
         }
       }
     },
@@ -2982,6 +3762,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "曲をダブルクリックして再生を始めると、現在の再生キューがここに表示されます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach einem Doppelklick auf einen Titel erscheint die aktuelle Warteschlange hier."
           }
         }
       }
@@ -3006,6 +3792,12 @@
             "state": "translated",
             "value": "曲をダブルクリックして再生を始めると、ここに再生中の内容が表示されます。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach einem Doppelklick auf einen Titel erscheint hier die Wiedergabe."
+          }
         }
       }
     },
@@ -3028,6 +3820,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "「再生中」をシステムのメディアコントロールに公開"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Jetzt läuft“ in den System-Mediensteuerungen veröffentlichen"
           }
         }
       }
@@ -3052,6 +3850,12 @@
             "state": "translated",
             "value": "サブフォルダが見つかりました"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unterordner gefunden"
+          }
         }
       }
     },
@@ -3074,6 +3878,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "キャンセル"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
           }
         }
       }
@@ -3098,6 +3908,12 @@
             "state": "translated",
             "value": "お気に入りから削除"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus Favoriten entfernen"
+          }
         }
       }
     },
@@ -3120,6 +3936,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ミュート解除"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stummschaltung aufheben"
           }
         }
       }
@@ -3144,6 +3966,12 @@
             "state": "translated",
             "value": "ライブラリの登録とプレイリストの参照のみ削除されます。ディスク上のオーディオファイルは削除されません。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es werden nur Mediathek-Einträge und Playlist-Verweise entfernt; Audiodateien auf dem Datenträger werden nicht gelöscht."
+          }
         }
       }
     },
@@ -3166,6 +3994,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "フォルダを統合"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner zusammenführen"
           }
         }
       }
@@ -3190,6 +4024,12 @@
             "state": "translated",
             "value": "いいえ"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nein"
+          }
         }
       }
     },
@@ -3212,6 +4052,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ドット"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punkte"
           }
         }
       }
@@ -3236,6 +4082,12 @@
             "state": "translated",
             "value": "曲を右クリックして「お気に入り」を選択するか、ツールバーの「その他」にある「選択した曲をお気に入りに追加」を使用してください。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechtsklicke einen Titel und wähle „Favorit“, oder verwende „Ausgewählte Titel favorisieren“ im Menü „Mehr“ der Symbolleiste."
+          }
         }
       }
     },
@@ -3258,6 +4110,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Finderで開く"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Finder öffnen"
           }
         }
       }
@@ -3282,6 +4140,12 @@
             "state": "translated",
             "value": "Finderでライブラリフォルダを開く"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mediathek-Ordner im Finder öffnen"
+          }
         }
       }
     },
@@ -3304,6 +4168,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Finderに表示"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Finder zeigen"
           }
         }
       }
@@ -3328,6 +4198,12 @@
             "state": "translated",
             "value": "リボン"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Band"
+          }
         }
       }
     },
@@ -3350,6 +4226,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "リッジ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grate"
           }
         }
       }
@@ -3374,6 +4256,12 @@
             "state": "translated",
             "value": "チャンネル"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanäle"
+          }
         }
       }
     },
@@ -3397,6 +4285,12 @@
             "state": "translated",
             "value": "複数のアーティスト"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehrere Interpreten"
+          }
         }
       }
     },
@@ -3416,6 +4310,12 @@
           }
         },
         "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "de": {
           "stringUnit": {
             "state": "translated",
             "value": "OK"
@@ -3443,6 +4343,12 @@
             "state": "translated",
             "value": "保存場所"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherort"
+          }
         }
       }
     },
@@ -3465,6 +4371,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "相手が停止したら再生を再開"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach Ende der anderen Wiedergabe fortsetzen"
           }
         }
       }
@@ -3489,6 +4401,12 @@
             "state": "translated",
             "value": "読み込む"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importieren"
+          }
         }
       }
     },
@@ -3511,6 +4429,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "読み込みに失敗しました：%@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import fehlgeschlagen: %@"
           }
         }
       }
@@ -3535,6 +4459,12 @@
             "state": "translated",
             "value": "アルバムタグ付きの音楽を読み込むと、ここにアルバムごとに表示されます。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musik mit Album-Tags wird hier nach Alben gruppiert."
+          }
         }
       }
     },
@@ -3557,6 +4487,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "アーティストタグ付きの音楽を読み込むと、ここにアーティストごとに表示されます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musik mit Interpreten-Tags wird hier nach Interpreten gruppiert."
           }
         }
       }
@@ -3581,6 +4517,12 @@
             "state": "translated",
             "value": "プレイリストを読み込む…"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlist importieren…"
+          }
         }
       }
     },
@@ -3603,6 +4545,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "読み込んだプレイリスト"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importierte Playlist"
           }
         }
       }
@@ -3627,6 +4575,12 @@
             "state": "translated",
             "value": "ミュージックフォルダを読み込む…"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musikordner importieren…"
+          }
         }
       }
     },
@@ -3649,6 +4603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "書き出しに失敗しました：%@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export fehlgeschlagen: %@"
           }
         }
       }
@@ -3673,6 +4633,12 @@
             "state": "translated",
             "value": "プレイリストを書き出す…"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlist exportieren…"
+          }
         }
       }
     },
@@ -3695,6 +4661,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "公開中の曲"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veröffentlichter Titel"
           }
         }
       }
@@ -3755,6 +4727,24 @@
               }
             }
           }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "„%@“ importiert: %lld Titel gefunden"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "„%@“ importiert: %lld Titel gefunden"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -3777,6 +4767,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "「%@」を読み込みました：%lld曲が一致、%lld曲をスキップ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ importiert: %lld Titel gefunden, %lld übersprungen"
           }
         }
       }
@@ -3837,6 +4833,24 @@
               }
             }
           }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "„%@“ exportiert: %lld Titel"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "„%@“ exportiert: %lld Titel"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -3859,6 +4873,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "一時停止中"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausiert"
           }
         }
       }
@@ -3883,6 +4903,12 @@
             "state": "translated",
             "value": "同じ名前のプレイリストが既に存在します"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Playlist mit diesem Namen existiert bereits"
+          }
         }
       }
     },
@@ -3905,6 +4931,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "プレイリストに追加した曲も削除されます！"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel, die zu Playlists hinzugefügt wurden, werden ebenfalls entfernt!"
           }
         }
       }
@@ -3929,6 +4961,12 @@
             "state": "translated",
             "value": "%lld曲を選択"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ausgewählt"
+          }
         }
       }
     },
@@ -3951,6 +4989,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "オンにすると、コントロールセンターとメニューバーに現在の曲が表示され、キーボードのメディアキー（再生/一時停止、前へ、次へ、10秒送り/戻し）をこのAppが操作します。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn aktiviert, zeigen Kontrollzentrum und Menüleiste den aktuellen Titel; die Medientasten der Tastatur (Wiedergabe/Pause, Zurück, Weiter, 10 Sekunden vor/zurück) werden von dieser App übernommen."
           }
         }
       }
@@ -3975,6 +5019,12 @@
             "state": "translated",
             "value": "リピートモード"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederholungsmodus"
+          }
         }
       }
     },
@@ -3997,6 +5047,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "お気に入り"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favoriten"
           }
         }
       }
@@ -4021,6 +5077,12 @@
             "state": "translated",
             "value": "ミュージック"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meine Musik"
+          }
         }
       }
     },
@@ -4043,6 +5105,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "再生画面を開く"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiedergabe öffnen"
           }
         }
       }
@@ -4067,6 +5135,12 @@
             "state": "translated",
             "value": "中断の処理"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unterbrechungsbehandlung"
+          }
         }
       }
     },
@@ -4089,6 +5163,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "中断回数"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unterbrechungen"
           }
         }
       }
@@ -4113,6 +5193,12 @@
             "state": "translated",
             "value": "スキャン"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scannen"
+          }
         }
       }
     },
@@ -4135,6 +5221,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "選択した曲をプレイリストに追加"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgewählte Titel zu Playlist hinzufügen"
           }
         }
       }
@@ -4159,6 +5251,12 @@
             "state": "translated",
             "value": "ミュージックフォルダをウインドウにドラッグするか、下の「ミュージックフォルダを読み込む…」をクリックしてライブラリを作成してください。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziehe einen Musikordner in das Fenster oder klicke unten auf „Musikordner importieren…“, um eine Mediathek anzulegen."
+          }
         }
       }
     },
@@ -4181,6 +5279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "並べ替え"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sortieren"
           }
         }
       }
@@ -4205,6 +5309,12 @@
             "state": "translated",
             "value": "並べ替え：%@"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sortieren: %@"
+          }
         }
       }
     },
@@ -4227,6 +5337,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "曲名 / アーティスト / アルバム"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel / Interpreten / Alben suchen"
           }
         }
       }
@@ -4251,6 +5367,12 @@
             "state": "translated",
             "value": "再生"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiedergabe"
+          }
         }
       }
     },
@@ -4273,6 +5395,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "再生 / 一時停止"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiedergabe / Pause"
           }
         }
       }
@@ -4297,6 +5425,12 @@
             "state": "translated",
             "value": "再生中"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird wiedergegeben"
+          }
         }
       }
     },
@@ -4320,6 +5454,12 @@
             "state": "translated",
             "value": "すべて再生"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle wiedergeben"
+          }
         }
       }
     },
@@ -4342,6 +5482,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "再生キュー"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warteschlange"
           }
         }
       }
@@ -4402,6 +5548,24 @@
               }
             }
           }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Warteschlange (%lld Titel)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Warteschlange (%lld Titel)"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -4424,6 +5588,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "再生キューは空です"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warteschlange ist leer"
           }
         }
       }
@@ -4448,6 +5618,12 @@
             "state": "translated",
             "value": "再生回数"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiedergaben"
+          }
         }
       }
     },
@@ -4470,6 +5646,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "再生状態"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
           }
         }
       }
@@ -4494,6 +5676,12 @@
             "state": "translated",
             "value": "再生画面"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiedergabe"
+          }
         }
       }
     },
@@ -4516,6 +5704,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "お気に入り"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorit"
           }
         }
       }
@@ -4540,6 +5734,12 @@
             "state": "translated",
             "value": "選択した曲をお気に入りに追加"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgewählte Titel favorisieren"
+          }
         }
       }
     },
@@ -4562,6 +5762,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "再生キューを閉じる"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warteschlange ausblenden"
           }
         }
       }
@@ -4586,6 +5792,12 @@
             "state": "translated",
             "value": "見つかりません"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehlt"
+          }
         }
       }
     },
@@ -4608,6 +5820,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "フォルダ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner"
           }
         }
       }
@@ -4632,6 +5850,12 @@
             "state": "translated",
             "value": "このフォルダのオーディオファイルは移動された可能性があります。フォルダを右クリックして「再スキャン」を選択してください。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audiodateien in diesem Ordner wurden möglicherweise verschoben. Rechtsklicke den Ordner und wähle „Neu scannen“."
+          }
         }
       }
     },
@@ -4654,6 +5878,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld曲を追加"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld hinzugefügt"
           }
         }
       }
@@ -4678,6 +5908,12 @@
             "state": "translated",
             "value": "新規プレイリスト"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Playlist"
+          }
         }
       }
     },
@@ -4700,6 +5936,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "新規プレイリスト…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Playlist…"
           }
         }
       }
@@ -4724,6 +5966,12 @@
             "state": "translated",
             "value": "新規プレイリストに追加…"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Playlist mit Auswahl…"
+          }
         }
       }
     },
@@ -4746,6 +5994,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "新しいプレイリスト"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Playlist"
           }
         }
       }
@@ -4770,6 +6024,12 @@
             "state": "translated",
             "value": "ブロック"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blöcke"
+          }
         }
       }
     },
@@ -4792,6 +6052,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "長さ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dauer"
           }
         }
       }
@@ -4816,6 +6082,12 @@
             "state": "translated",
             "value": "はい"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja"
+          }
         }
       }
     },
@@ -4838,6 +6110,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "再生キューの表示 / 非表示"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warteschlange ein-/ausblenden"
           }
         }
       }
@@ -4862,6 +6140,12 @@
             "state": "translated",
             "value": "再生キューを表示"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warteschlange anzeigen"
+          }
         }
       }
     },
@@ -4884,6 +6168,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ファイル情報を表示"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateiinformationen anzeigen"
           }
         }
       }
@@ -4908,6 +6198,12 @@
             "state": "translated",
             "value": "曲"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel"
+          }
         }
       }
     },
@@ -4930,6 +6226,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "その他"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr"
           }
         }
       }
@@ -4954,6 +6256,12 @@
             "state": "translated",
             "value": "その他の操作"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere Aktionen"
+          }
         }
       }
     },
@@ -4976,6 +6284,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "言語を変更した後、反映するにはAppを再起動する必要があります。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach dem Ändern der Sprache muss die App neu gestartet werden."
           }
         }
       }
@@ -5000,6 +6314,12 @@
             "state": "translated",
             "value": "未公開"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht veröffentlicht"
+          }
         }
       }
     },
@@ -5022,6 +6342,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "名前のないプレイリスト"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbenannte Playlist"
           }
         }
       }
@@ -5046,6 +6372,12 @@
             "state": "translated",
             "value": "再生していません"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Wiedergabe"
+          }
         }
       }
     },
@@ -5068,6 +6400,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "不明"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannt"
           }
         }
       }
@@ -5092,6 +6430,12 @@
             "state": "translated",
             "value": "不明なアルバム"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekanntes Album"
+          }
         }
       }
     },
@@ -5114,6 +6458,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "不明なアーティスト"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannter Interpret"
           }
         }
       }
@@ -5138,6 +6488,12 @@
             "state": "translated",
             "value": "アルバム「%@」を表示"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Album „%@“ anzeigen"
+          }
         }
       }
     },
@@ -5160,6 +6516,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "アーティスト「%@」を表示"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interpreten „%@“ anzeigen"
           }
         }
       }
@@ -5184,6 +6546,12 @@
             "state": "translated",
             "value": "バー"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balken"
+          }
         }
       }
     },
@@ -5206,6 +6574,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "タイトル"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel"
           }
         }
       }
@@ -5230,6 +6604,12 @@
             "state": "translated",
             "value": "形式"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format"
+          }
         }
       }
     },
@@ -5252,6 +6632,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "プレイリスト"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlists"
           }
         }
       }
@@ -5276,6 +6662,12 @@
             "state": "translated",
             "value": "プレイリスト名"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlist-Name"
+          }
         }
       }
     },
@@ -5298,6 +6690,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "プレイリストの読み込み / 書き出し"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlist-Import / -Export"
           }
         }
       }
@@ -5322,6 +6720,12 @@
             "state": "translated",
             "value": "このプレイリストは空です"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Playlist ist leer"
+          }
         }
       }
     },
@@ -5344,6 +6748,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "iCloudからダウンロード中"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird von iCloud geladen"
           }
         }
       }
@@ -5368,6 +6778,12 @@
             "state": "translated",
             "value": "追加日"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinzugefügt"
+          }
         }
       }
     },
@@ -5390,6 +6806,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ミュージックフォルダを追加"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musikordner hinzufügen"
           }
         }
       }
@@ -5414,6 +6836,12 @@
             "state": "translated",
             "value": "クリア"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leeren"
+          }
         }
       }
     },
@@ -5436,6 +6864,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "バージョン %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
           }
         }
       }
@@ -5460,6 +6894,12 @@
             "state": "translated",
             "value": "リング"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ring"
+          }
         }
       }
     },
@@ -5482,6 +6922,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "移動"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernen"
           }
         }
       }
@@ -5542,6 +6988,24 @@
               }
             }
           }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Beim Entfernen von „%@“ werden auch die Mediathek-Einträge für %lld Titel darin entfernt (Dateien werden nicht gelöscht)."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Beim Entfernen von „%@“ werden auch die Mediathek-Einträge für %lld Titel darin entfernt (Dateien werden nicht gelöscht)."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -5564,6 +7028,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "あとで"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Später"
           }
         }
       }
@@ -5588,6 +7058,12 @@
             "state": "translated",
             "value": "ステレオ"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stereo"
+          }
         }
       }
     },
@@ -5610,6 +7086,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ステレオ（2）"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stereo (2)"
           }
         }
       }
@@ -5634,6 +7116,12 @@
             "state": "translated",
             "value": "システムのメディアコントロール"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System-Mediensteuerung"
+          }
         }
       }
     },
@@ -5656,6 +7144,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "統計"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistik"
           }
         }
       }
@@ -5680,6 +7174,12 @@
             "state": "translated",
             "value": "アーティスト"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interpret"
+          }
         }
       }
     },
@@ -5702,6 +7202,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "このアーティストの曲は移動または削除された可能性があります。「すべての曲」で他の音楽を確認してください。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel dieses Interpreten wurden möglicherweise verschoben oder gelöscht. Sieh dir unter „Alle Titel“ nach weiterer Musik."
           }
         }
       }
@@ -5726,6 +7232,12 @@
             "state": "translated",
             "value": "デバイスの切り替え（ヘッドフォンの抜去、Bluetooth接続など）はここに自動で反映されます。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Wechseln des Geräts (Kopfhörer trennen, Bluetooth verbinden usw.) werden die Informationen hier automatisch aktualisiert."
+          }
         }
       }
     },
@@ -5748,6 +7260,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "言語"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprache"
           }
         }
       }
@@ -5772,6 +7290,12 @@
             "state": "translated",
             "value": "ライブラリ"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mediathek"
+          }
         }
       }
     },
@@ -5794,6 +7318,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ライブラリは空です"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Mediathek ist leer"
           }
         }
       }
@@ -5818,6 +7348,12 @@
             "state": "translated",
             "value": "システムに従う"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systemsprache folgen"
+          }
         }
       }
     },
@@ -5840,6 +7376,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "出力デバイス"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgabegerät"
           }
         }
       }
@@ -5864,6 +7406,12 @@
             "state": "translated",
             "value": "出力デバイスの変更"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgabegerät wechseln"
+          }
         }
       }
     },
@@ -5886,6 +7434,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "アルバムはまだありません"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Alben"
           }
         }
       }
@@ -5910,6 +7464,12 @@
             "state": "translated",
             "value": "再生履歴はまだありません"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Wiedergaben"
+          }
         }
       }
     },
@@ -5932,6 +7492,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "お気に入りはまだありません"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Favoriten"
           }
         }
       }
@@ -5956,6 +7522,12 @@
             "state": "translated",
             "value": "アーティストはまだありません"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Interpreten"
+          }
         }
       }
     },
@@ -5978,6 +7550,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "このフォルダには曲がありません"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Titel in diesem Ordner"
           }
         }
       }
@@ -6002,6 +7580,12 @@
             "state": "translated",
             "value": "このアーティストの曲はありません"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Titel von diesem Interpreten"
+          }
         }
       }
     },
@@ -6024,6 +7608,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "このアルバムには曲がありません"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Titel in diesem Album"
           }
         }
       }
@@ -6084,6 +7674,24 @@
               }
             }
           }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Im ausgewählten Ordner befindet sich %lld Unterordner mit Musik. Aktiviere „Ordner zusammenführen“, um ihn in den aktuellen Ordner zu übernehmen, oder deaktiviere die Option, um einen eigenen Ordner für den Unterordner zu erstellen."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Im ausgewählten Ordner befinden sich %lld Unterordner mit Musik. Aktiviere „Ordner zusammenführen“, um sie in den aktuellen Ordner zu übernehmen, oder deaktiviere die Option, um für jeden Unterordner einen eigenen Ordner zu erstellen."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -6106,6 +7714,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "左側から項目を選択してください"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle links einen Eintrag aus"
           }
         }
       }
@@ -6130,6 +7744,12 @@
             "state": "translated",
             "value": "読み込むミュージックフォルダを選択"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu importierenden Musikordner auswählen"
+          }
         }
       }
     },
@@ -6152,6 +7772,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "一般"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allgemein"
           }
         }
       }
@@ -6176,6 +7802,12 @@
             "state": "translated",
             "value": "サンプルレート"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abtastrate"
+          }
         }
       }
     },
@@ -6198,6 +7830,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "名前を変更…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umbenennen…"
           }
         }
       }
@@ -6222,6 +7860,12 @@
             "state": "translated",
             "value": "プレイリストの名前を変更"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlist umbenennen"
+          }
         }
       }
     },
@@ -6244,6 +7888,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "再起動"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu starten"
           }
         }
       }
@@ -6268,6 +7918,12 @@
             "state": "translated",
             "value": "再スキャン"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu scannen"
+          }
         }
       }
     },
@@ -6290,6 +7946,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "すべてのフォルダを再スキャン"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Ordner neu scannen"
           }
         }
       }
@@ -6314,6 +7976,12 @@
             "state": "translated",
             "value": "ミラー"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiegel"
+          }
         }
       }
     },
@@ -6336,6 +8004,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "降順"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Absteigend"
           }
         }
       }
@@ -6360,6 +8034,12 @@
             "state": "translated",
             "value": "シャッフル"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zufällige Wiedergabe"
+          }
         }
       }
     },
@@ -6382,6 +8062,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "シャッフルの切り替え"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zufällige Wiedergabe umschalten"
           }
         }
       }
@@ -6406,6 +8092,12 @@
             "state": "translated",
             "value": "再起動が必要です"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neustart erforderlich"
+          }
         }
       }
     },
@@ -6428,6 +8120,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ミュート"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stummschalten"
           }
         }
       }
@@ -6452,6 +8150,12 @@
             "state": "translated",
             "value": "ミュージックフォルダ"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musikordner"
+          }
         }
       }
     },
@@ -6475,6 +8179,12 @@
             "state": "translated",
             "value": "オーディオ"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio"
+          }
         }
       }
     },
@@ -6497,6 +8207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "スペクトラムスタイル"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spektrumstil"
           }
         }
       }

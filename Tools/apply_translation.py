@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RESOURCES = ROOT / "WhaleSong" / "Resources"
 
 
-def apply(path: Path, translations: dict, locale: str) -> None:
+def apply(path: Path, translations: dict, plurals: dict, locale: str) -> None:
     catalog = json.loads(path.read_text(encoding="utf-8"))
     missing = []
     for key, entry in catalog["strings"].items():
@@ -31,11 +31,14 @@ def apply(path: Path, translations: dict, locale: str) -> None:
         en = locs.get("en", {})
         if "variations" in en:
             plural = en["variations"].get("plural", {})
+            values = plurals.get(key)
+            if values is None:
+                values = {category: value for category in plural}
             locs[locale] = {
                 "variations": {
                     "plural": {
                         category: {
-                            "stringUnit": {"state": "translated", "value": value}
+                            "stringUnit": {"state": "translated", "value": values[category]}
                         }
                         for category in plural
                     }
@@ -54,8 +57,8 @@ def main() -> None:
     args = parser.parse_args()
     data = json.loads(args.translation.read_text(encoding="utf-8"))
     locale = data["locale"]
-    apply(RESOURCES / "Localizable.xcstrings", data.get("strings", {}), locale)
-    apply(RESOURCES / "InfoPlist.xcstrings", data.get("info", {}), locale)
+    apply(RESOURCES / "Localizable.xcstrings", data.get("strings", {}), data.get("plurals", {}), locale)
+    apply(RESOURCES / "InfoPlist.xcstrings", data.get("info", {}), {}, locale)
     print(f"已写入 {locale}: {len(data.get('strings', {}))} 条界面文案 / {len(data.get('info', {}))} 条 plist 文案")
 
 

@@ -28,6 +28,12 @@
             "state": "translated",
             "value": "Whale Song"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whale Song"
+          }
         }
       }
     },
@@ -54,6 +60,12 @@
           }
         },
         "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whale Song"
+          }
+        },
+        "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Whale Song"
@@ -88,6 +100,12 @@
             "state": "translated",
             "value": "Bluetoothオーディオデバイスがヘッドフォンかスピーカーかを判定し、ヘッドフォンが外れたときに再生を一時停止するために使用します。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird verwendet, um festzustellen, ob ein Bluetooth-Audiogerät ein Kopfhörer oder ein Lautsprecher ist, damit die Wiedergabe beim Trennen der Kopfhörer pausiert wird."
+          }
         }
       }
     },
@@ -116,6 +134,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ローカル音楽プレイヤー"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein lokaler Musikplayer"
           }
         }
       }
