@@ -3,12 +3,21 @@ import SwiftUI
 
 /// 「我的音乐 → 艺术家」：按艺术家聚合资料库曲目，点击进入该艺术家的曲目列表
 struct ArtistBrowserView: View {
-    @Query(sort: \Track.artist) private var tracks: [Track]
+    @Query private var tracks: [Track]
     @Environment(\.playbackOverlayVisible) private var playbackOverlayVisible
     let onOpenArtist: (String) -> Void
 
     @State private var search = ""
     @AppStorage("browser.artists.ascending") private var ascending = true
+
+    init(onOpenArtist: @escaping (String) -> Void) {
+        self.onOpenArtist = onOpenArtist
+        var descriptor = FetchDescriptor<Track>(
+            sortBy: [SortDescriptor(\Track.artist)]
+        )
+        descriptor.propertiesToFetch = [\.uid, \.artist]
+        _tracks = Query(descriptor)
+    }
 
     private struct ArtistItem: Identifiable {
         let name: String

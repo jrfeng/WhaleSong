@@ -3,12 +3,21 @@ import SwiftUI
 
 /// 「我的音乐 → 专辑」：按专辑聚合资料库曲目，点封面进入该专辑的曲目列表
 struct AlbumBrowserView: View {
-    @Query(sort: \Track.album) private var tracks: [Track]
+    @Query private var tracks: [Track]
     @Environment(\.playbackOverlayVisible) private var playbackOverlayVisible
     let onOpenAlbum: (String) -> Void
 
     @State private var search = ""
     @AppStorage("browser.albums.ascending") private var ascending = true
+
+    init(onOpenAlbum: @escaping (String) -> Void) {
+        self.onOpenAlbum = onOpenAlbum
+        var descriptor = FetchDescriptor<Track>(
+            sortBy: [SortDescriptor(\Track.album)]
+        )
+        descriptor.propertiesToFetch = [\.uid, \.album, \.artist, \.artworkData]
+        _tracks = Query(descriptor)
+    }
 
     private struct AlbumItem: Identifiable {
         let name: String
