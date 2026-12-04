@@ -274,7 +274,11 @@
     "没有找到结果": "No se encontraron resultados",
     "没有与「%@」匹配的歌曲。": "Ninguna canción coincide con «%@».",
     "导出我的收藏…": "Exportar favoritos…",
-    "导入到我的收藏…": "Importar en favoritos…"
+    "导入到我的收藏…": "Importar en favoritos…",
+    "暂停": "Pausar",
+    "上一曲": "Pista anterior",
+    "下一曲": "Pista siguiente",
+    "顺序播放": "En orden"
   },
   "plurals": {
     "%lld 声道": {
