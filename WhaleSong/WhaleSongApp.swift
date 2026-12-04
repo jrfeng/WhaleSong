@@ -25,10 +25,12 @@ struct WhaleSongApp: App {
         }
 
         let context = container.mainContext
-        let controller = PlayerController(context: context)
-        controller.restoreLastSession()
+        // 先完成卷路径重映射，再恢复播放会话；否则外置盘/网络卷刚挂载时
+        // 仍会用旧路径判断当前曲目，导致当前曲目丢失。
         let libraryImporter = LibraryImporter(context: context)
         libraryImporter.refreshMissingStatus()
+        let controller = PlayerController(context: context)
+        controller.restoreLastSession()
         let nowPlayingController = NowPlayingController(player: controller, context: context)
         let sessionController = AudioSessionController(player: controller)
 

@@ -395,7 +395,7 @@ final class PlayerControllerTests: XCTestCase {
         XCTAssertTrue(player.isPlaying)
     }
 
-    func testQueueIsPersistedAndRestored() throws {
+    func testQueueIsPersistedAndRestored() async throws {
         let t1 = try makeTrack(name: "one.wav", seconds: 2)
         let t2 = try makeTrack(name: "two.wav", seconds: 1)
         let player = PlayerController(context: context, defaults: defaults)
@@ -404,12 +404,18 @@ final class PlayerControllerTests: XCTestCase {
         XCTAssertEqual(defaults.stringArray(forKey: "player.queue.trackIDs"),
                        [t1.uid.uuidString, t2.uid.uuidString])
 
+        player.seek(1.0)
+        let seeked = await waitUntil { abs(player.currentTime - 1.0) < 0.2 }
+        XCTAssertTrue(seeked)
+        player.pause()
+
         let relaunched = PlayerController(context: context, defaults: defaults)
         relaunched.restoreLastSession()
         XCTAssertEqual(relaunched.queue.map { $0.uid }, [t1.uid, t2.uid])
         XCTAssertEqual(relaunched.currentTrack?.uid, t1.uid)
         XCTAssertFalse(relaunched.isPlaying, "冷启动恢复不应自动播放")
         XCTAssertTrue(relaunched.duration > 0)
+        XCTAssertEqual(relaunched.currentTime, 1.0, accuracy: 0.2, "应恢复上次播放位置")
     }
 
     func testRemoveFromQueueAdvancesCurrentTrack() throws {
