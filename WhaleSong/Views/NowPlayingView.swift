@@ -460,7 +460,15 @@ struct NowPlayingView: View {
                     get: { player.currentTime },
                     set: { player.seek($0) }
                 ),
-                in: 0...max(player.duration, 1)
+                in: 0...max(player.duration, 1),
+                onEditingChanged: { editing in
+                    // 拖拽期间不要隐藏控制区；松手后重新开始 5 秒计时。
+                    if editing {
+                        controlsHideTask?.cancel()
+                    } else {
+                        revealControls()
+                    }
+                }
             )
 
             Text(TimeFormatting.string(player.duration))
