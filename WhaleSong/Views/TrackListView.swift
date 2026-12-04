@@ -26,6 +26,7 @@ struct TrackListView: View {
     @State private var usesPlaylistOrder = false
     @State private var selectedIDs: Set<UUID> = []
     @State private var showDeleteConfirm = false
+    @State private var contextDeleteTargets: [Track] = []
     @State private var showNewPlaylistFromSelection = false
     @State private var newPlaylistName = ""
     @State private var repairMessage: String?
@@ -188,6 +189,15 @@ struct TrackListView: View {
         } message: {
             Text("只会删除资料库中的记录与歌单里的引用，磁盘上的音频文件不会被删除。")
         }
+        .alert("从资料库删除 \(contextDeleteTargets.count) 首曲目？", isPresented: Binding(
+            get: { !contextDeleteTargets.isEmpty },
+            set: { if !$0 { contextDeleteTargets = [] } }
+        )) {
+            Button("删除记录", role: .destructive) { deleteContextTargets() }
+            Button("取消", role: .cancel) { contextDeleteTargets = [] }
+        } message: {
+            Text("只会删除资料库中的记录与歌单里的引用，磁盘上的音频文件不会被删除。")
+        }
         .onAppear { loadSortPreference() }
         .onChange(of: selection) { _, _ in loadSortPreference() }
         .onChange(of: visibleTracks.map(\.uid)) { _, ids in
@@ -293,8 +303,9 @@ struct TrackListView: View {
                         }
                         Divider()
                         Button("从资料库删除", role: .destructive) {
-                            LibraryActions.deleteTracks([track], context: context)
-                            selectedIDs.remove(track.uid)
+                            contextDeleteTargets = selectedIDs.contains(track.uid)
+                                ? selectedTracks
+                                : [track]
                         }
                     }
             }
@@ -624,10 +635,22 @@ struct TrackListView: View {
     }
 
     private func deleteSelected() {
-        let removed = Set(selectedTracks.map(\.uid))
-        LibraryActions.deleteTracks(selectedTracks, context: context)
-        player.dropTracks(withIDs: removed)
+        deleteTracks(selectedTracks)
         selectedIDs = []
+    }
+
+    private func deleteContextTargets() {
+        let targets = contextDeleteTargets
+        contextDeleteTargets = []
+        deleteTracks(targets)
+    }
+
+    private func deleteTracks(_ targets: [Track]) {
+        guard !targets.isEmpty else { return }
+        let removed = Set(targets.map(\.uid))
+        LibraryActions.deleteTracks(targets, context: context)
+        player.dropTracks(withIDs: removed)
+        selectedIDs.subtract(removed)
     }
 }
 
