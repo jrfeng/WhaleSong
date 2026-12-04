@@ -272,7 +272,9 @@
     "「%@」不存在或未挂载。请检查网络卷或磁盘后重试。": "„%@“ ist nicht vorhanden oder nicht eingebunden. Überprüfe das Netzwerkvolume oder den Datenträger und versuche es erneut.",
     "提示": "Hinweis",
     "没有找到结果": "Keine Ergebnisse",
-    "没有与「%@」匹配的歌曲。": "Keine Titel gefunden für „%@“."
+    "没有与「%@」匹配的歌曲。": "Keine Titel gefunden für „%@“.",
+    "导出我的收藏…": "Favoriten exportieren…",
+    "导入到我的收藏…": "In Favoriten importieren…"
   },
   "plurals": {
     "%lld 声道": {

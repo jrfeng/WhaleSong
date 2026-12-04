@@ -111,4 +111,19 @@ final class PlaylistTransferTests: XCTestCase {
         )
         XCTAssertThrowsError(try PlaylistTransfer.importPlaylist(data: try encode(archive), context: context))
     }
+
+    func testImportFavoritesMarksMatchedTracksWithoutCreatingPlaylist() throws {
+        let t1 = insertTrack("晴天", path: "/tmp/qingtian.mp3")
+        let t2 = insertTrack("七里香", path: "/tmp/qilixiang.mp3")
+        let data = try PlaylistTransfer.exportData(name: "我的收藏", tracks: [t1, t2])
+
+        let result = try PlaylistTransfer.importFavorites(data: data, context: context)
+
+        XCTAssertEqual(result.matched, 2)
+        XCTAssertEqual(result.unmatched, 0)
+        XCTAssertTrue(t1.isFavorite)
+        XCTAssertTrue(t2.isFavorite)
+        XCTAssertTrue((try context.fetch(FetchDescriptor<Playlist>())).isEmpty)
+    }
+
 }

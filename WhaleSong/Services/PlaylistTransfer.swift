@@ -39,13 +39,23 @@ enum PlaylistTransfer {
         }
     }
 
+    struct FavoritesImportResult {
+        let name: String
+        let matched: Int
+        let unmatched: Int
+    }
+
     // MARK: - 导出
 
     static func exportData(playlist: Playlist, tracks: [Track]) throws -> Data {
+        try exportData(name: playlist.name, tracks: tracks)
+    }
+
+    static func exportData(name: String, tracks: [Track]) throws -> Data {
         let archive = Archive(
             format: formatIdentifier,
             version: currentVersion,
-            name: playlist.name,
+            name: name,
             exportedAt: .now,
             tracks: tracks.map { track in
                 Entry(
@@ -67,14 +77,47 @@ enum PlaylistTransfer {
 
     @MainActor
     static func importPlaylist(data: Data, context: ModelContext) throws -> ImportResult {
+        let archive = try decodeArchive(data)
+        let matchedTracks = matchTracks(in: archive, context: context)
+
+        let playlist = try LibraryActions.createPlaylist(
+            name: uniqueName(archive.name, context: context),
+            trackIDs: matchedTracks.map(\.uid),
+            context: context
+        )
+        return ImportResult(
+            playlist: playlist,
+            matched: matchedTracks.count,
+            unmatched: archive.tracks.count - matchedTracks.count
+        )
+    }
+
+    @MainActor
+    static func importFavorites(data: Data, context: ModelContext) throws -> FavoritesImportResult {
+        let archive = try decodeArchive(data)
+        let matchedTracks = matchTracks(in: archive, context: context)
+        for track in matchedTracks { track.isFavorite = true }
+        try? context.save()
+        return FavoritesImportResult(
+            name: archive.name,
+            matched: matchedTracks.count,
+            unmatched: archive.tracks.count - matchedTracks.count
+        )
+    }
+
+    private static func decodeArchive(_ data: Data) throws -> Archive {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         let archive = try decoder.decode(Archive.self, from: data)
         guard archive.format == formatIdentifier else {
             throw TransferError.invalidFormat
         }
+        return archive
+    }
 
-        let allTracks = try context.fetch(FetchDescriptor<Track>())
+    @MainActor
+    private static func matchTracks(in archive: Archive, context: ModelContext) -> [Track] {
+        let allTracks = (try? context.fetch(FetchDescriptor<Track>())) ?? []
         var byPath: [String: Track] = [:]
         var byName: [String: [Track]] = [:]
         var byMetadata: [String: [Track]] = [:]
@@ -84,26 +127,17 @@ enum PlaylistTransfer {
             byMetadata[metadataKey(title: track.title, artist: track.artist, album: track.album), default: []].append(track)
         }
 
-        var matchedIDs: [UUID] = []
+        var matched: [Track] = []
+        var seen: Set<UUID> = []
         for entry in archive.tracks {
             let match = byPath[canonicalPath(entry.filePath)]
                 ?? byName[entry.fileName]?.first
                 ?? byMetadata[metadataKey(title: entry.title, artist: entry.artist, album: entry.album)]?.first
-            if let match, !matchedIDs.contains(match.uid) {
-                matchedIDs.append(match.uid)
+            if let match, seen.insert(match.uid).inserted {
+                matched.append(match)
             }
         }
-
-        let playlist = try LibraryActions.createPlaylist(
-            name: uniqueName(archive.name, context: context),
-            trackIDs: matchedIDs,
-            context: context
-        )
-        return ImportResult(
-            playlist: playlist,
-            matched: matchedIDs.count,
-            unmatched: archive.tracks.count - matchedIDs.count
-        )
+        return matched
     }
 
     // MARK: - 辅助

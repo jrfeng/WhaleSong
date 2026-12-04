@@ -119,6 +119,7 @@ struct SidebarView: View {
     @Binding var selection: SidebarSelection?
     @Query private var playlists: [Playlist]
     @Query private var folders: [LibraryFolder]
+    @Query private var tracks: [Track]
     @Environment(\.modelContext) private var context
     @Environment(LibraryImporter.self) private var importer
     @Environment(PlayerController.self) private var player
@@ -131,8 +132,46 @@ struct SidebarView: View {
     @State private var playlistToDelete: Playlist?
     @State private var transferMessage: String?
     @State private var repairMessage: String?
+    @State private var favoritesMessage: String?
     @State private var folderFailureTitle = ""
     @State private var folderFailureMessage: String?
+
+    private func exportFavorites() {
+        let name = String(localized: "我的收藏")
+        let favorites = tracks.filter(\.isFavorite)
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.json]
+        panel.nameFieldStringValue = "\(name).json"
+        panel.canCreateDirectories = true
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+
+        do {
+            let data = try PlaylistTransfer.exportData(name: name, tracks: favorites)
+            try data.write(to: url, options: .atomic)
+            favoritesMessage = String(localized: "已导出「\(name)」：\(favorites.count) 首")
+        } catch {
+            favoritesMessage = String(localized: "导出失败：\(error.localizedDescription)")
+        }
+    }
+
+    private func importFavorites() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.json]
+        panel.allowsMultipleSelection = false
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+
+        do {
+            let data = try Data(contentsOf: url)
+            let result = try PlaylistTransfer.importFavorites(data: data, context: context)
+            selection = .library(.favorites)
+            let name = String(localized: "我的收藏")
+            favoritesMessage = result.unmatched > 0
+                ? String(localized: "已导入「\(name)」：匹配 \(result.matched) 首，跳过 \(result.unmatched) 首")
+                : String(localized: "已导入「\(name)」：匹配 \(result.matched) 首")
+        } catch {
+            favoritesMessage = String(localized: "导入失败：\(error.localizedDescription)")
+        }
+    }
 
     @discardableResult
     private func requireFolder(_ folder: LibraryFolder) -> Bool {
@@ -164,8 +203,17 @@ struct SidebarView: View {
     private var librarySection: some View {
         Section("我的音乐") {
             ForEach(Self.libraryOrder) { filter in
-                Label(filter.label, systemImage: filter.symbol)
-                    .tag(SidebarSelection.library(filter))
+                if filter == .favorites {
+                    Label(filter.label, systemImage: filter.symbol)
+                        .tag(SidebarSelection.library(filter))
+                        .contextMenu {
+                            Button("导出我的收藏…") { exportFavorites() }
+                            Button("导入到我的收藏…") { importFavorites() }
+                        }
+                } else {
+                    Label(filter.label, systemImage: filter.symbol)
+                        .tag(SidebarSelection.library(filter))
+                }
             }
         }
     }
@@ -374,6 +422,14 @@ struct SidebarView: View {
             Button("好") { transferMessage = nil }
         } message: {
             Text(transferMessage ?? "")
+        }
+        .alert("我的收藏", isPresented: Binding(
+            get: { favoritesMessage != nil },
+            set: { if !$0 { favoritesMessage = nil } }
+        )) {
+            Button("好") { favoritesMessage = nil }
+        } message: {
+            Text(favoritesMessage ?? "")
         }
         .alert("修复歌曲元数据", isPresented: Binding(
             get: { repairMessage != nil },
