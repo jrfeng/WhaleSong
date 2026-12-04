@@ -276,7 +276,9 @@ struct TrackListView: View {
                             }
                         }
                         Button(track.isFavorite ? "取消收藏" : "收藏") {
-                            track.isFavorite.toggle()
+                            let targets = selectedIDs.contains(track.uid) ? selectedTracks : [track]
+                            let shouldFavorite = !track.isFavorite
+                            for target in targets { target.isFavorite = shouldFavorite }
                             try? context.save()
                         }
                         Button("修复歌曲元数据", systemImage: "text.badge.checkmark") {
