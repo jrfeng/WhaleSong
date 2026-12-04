@@ -135,9 +135,9 @@ struct SidebarView: View {
     @State private var folderFailureMessage: String?
 
     @discardableResult
-    private func requireFolder(_ folder: LibraryFolder, title: String) -> Bool {
+    private func requireFolder(_ folder: LibraryFolder) -> Bool {
         guard folder.exists else {
-            folderFailureTitle = title
+            folderFailureTitle = String(localized: "提示")
             folderFailureMessage = String(localized: "「\(folder.name)」不存在或未挂载。请检查网络卷或磁盘后重试。")
             return false
         }
@@ -145,14 +145,14 @@ struct SidebarView: View {
     }
 
     private func rescan(_ folder: LibraryFolder) {
-        guard requireFolder(folder, title: String(localized: "无法重新扫描")) else { return }
+        guard requireFolder(folder) else { return }
         Task {
             await importer.rescan(folder: folder)
         }
     }
 
     private func openInFinder(_ folder: LibraryFolder) {
-        guard requireFolder(folder, title: String(localized: "文件不存在或无法读取")) else { return }
+        guard requireFolder(folder) else { return }
         NSWorkspace.shared.open(folder.url)
     }
 
@@ -243,11 +243,11 @@ struct SidebarView: View {
                     folder: folder,
                     onRescan: rescan,
                     onRefreshMissing: { folder in
-                        guard requireFolder(folder, title: String(localized: "文件不存在或无法读取")) else { return }
+                        guard requireFolder(folder) else { return }
                         importer.refreshMissingStatus()
                     },
                     onRepairMetadata: { folder in
-                        guard requireFolder(folder, title: String(localized: "文件不存在或无法读取")) else { return }
+                        guard requireFolder(folder) else { return }
                         let count = LibraryActions.repairMetadata(in: folder, context: context)
                         repairMessage = count > 0
                             ? String(localized: "已修复 \(count) 首歌曲的元数据。")

@@ -41,7 +41,7 @@ struct SettingsView: View {
                 .tabItem { Label("关于", systemImage: "info.circle") }
         }
         .frame(width: 620, height: 560)
-        .alert("无法重新扫描", isPresented: Binding(
+        .alert("提示", isPresented: Binding(
             get: { rescanFailureMessage != nil },
             set: { if !$0 { rescanFailureMessage = nil } }
         )) {
