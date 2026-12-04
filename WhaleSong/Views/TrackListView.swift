@@ -41,7 +41,25 @@ struct TrackListView: View {
         self.selection = selection
         self.onOpenPlaylist = onOpenPlaylist
         self.onBack = onBack
-        _tracks = Query(sort: \Track.addedAt)
+        switch selection {
+        case .album(let name):
+            _tracks = Query(
+                filter: #Predicate<Track> { $0.album == name },
+                sort: \Track.addedAt
+            )
+        case .artist(let name):
+            _tracks = Query(
+                filter: #Predicate<Track> { $0.artist == name },
+                sort: \Track.addedAt
+            )
+        case .library(.favorites):
+            _tracks = Query(
+                filter: #Predicate<Track> { $0.isFavorite },
+                sort: \Track.addedAt
+            )
+        default:
+            _tracks = Query(sort: \Track.addedAt)
+        }
         _playlists = Query(sort: \Playlist.name)
         _folders = Query(sort: \LibraryFolder.name)
         if case .playlist = selection {
@@ -61,12 +79,11 @@ struct TrackListView: View {
 
     private var baseTracks: [Track] {
         switch selection {
+        case .library(.favorites), .album, .artist:
+            // @Query 已经按 favorite / album / artist 过滤，无需再遍历。
+            return tracks
         case .library(let filter):
             return tracks.filter { filter.matches($0) }
-        case .album(let name):
-            return tracks.filter { $0.album == name }
-        case .artist(let name):
-            return tracks.filter { $0.artist == name }
         case .playlist(let playlistID):
             guard let playlist = playlists.first(where: { $0.uid == playlistID }) else { return [] }
             let byID = Dictionary(uniqueKeysWithValues: tracks.map { ($0.uid, $0) })
