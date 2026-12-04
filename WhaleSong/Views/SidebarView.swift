@@ -424,8 +424,6 @@ struct SidebarView: View {
             ListBottomSpacer()
         }
         .listStyle(.sidebar)
-
-        .listSectionSeparator(.hidden)
         .navigationTitle("Whale Song")
         .navigationSplitViewColumnWidth(min: 200, ideal: 240, max: 300)
         // 窗口在 Mission Control 中反复失去/恢复 key 时，侧栏行会跟着做隐式动画，
