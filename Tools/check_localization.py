@@ -23,7 +23,7 @@ LOCALIZABLE = RESOURCES / "Localizable.xcstrings"
 INFOPLIST = RESOURCES / "InfoPlist.xcstrings"
 
 SOURCE_LANGUAGE = "zh-Hans"
-TARGET_LANGUAGES = ("en", "zh-Hant", "ja", "de", "fr")
+TARGET_LANGUAGES = ("en", "zh-Hant", "ja", "de", "fr", "es")
 
 # 运行时才查找、编译器无法静态提取的 key（条件表达式里的文案）
 MANUAL_KEYS = {

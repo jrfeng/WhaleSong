@@ -375,6 +375,7 @@
 				"ja",
 				"de",
 				"fr",
+				"es",
 				Base,
 			);
 			mainGroup = B9340614599AB78F485950C7;

@@ -40,6 +40,12 @@
             "state": "translated",
             "value": "Whale Song"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whale Song"
+          }
         }
       }
     },
@@ -78,6 +84,12 @@
           }
         },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whale Song"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Whale Song"
@@ -124,6 +136,12 @@
             "state": "translated",
             "value": "Permet de déterminer si un appareil audio Bluetooth est un casque ou une enceinte, afin de mettre la lecture en pause lorsque le casque est déconnecté."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se usa para determinar si un dispositivo de audio Bluetooth es un auricular o un altavoz, de modo que la reproducción se pause al desconectar los auriculares."
+          }
         }
       }
     },
@@ -164,6 +182,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un lecteur de musique local"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un reproductor de música local"
           }
         }
       }

@@ -52,8 +52,8 @@
 
 ### 11. 本地化
 - String Catalog（`Localizable.xcstrings`、`InfoPlist.xcstrings`）+ `String(localized:)`。
-- 源语言 `zh-Hans`，目标语言 `en`、`zh-Hant`、`ja`、`de`、`fr`；中文原文直接当 key（不用语义 key）。
-- 设置 →「通用」提供 跟随系统 / 中文（简体）/ 繁體中文 / 日本語 / Deutsch / Français / English，写 `app.language` + `AppleLanguages`，**重启生效**，不做热切换（Foundation 在启动时定语言，swizzle `Bundle` 代价大且脆）。
+- 源语言 `zh-Hans`，目标语言 `en`、`zh-Hant`、`ja`、`de`、`fr`、`es`；中文原文直接当 key（不用语义 key）。
+- 设置 →「通用」提供 跟随系统 / 中文（简体）/ 繁體中文 / 日本語 / Deutsch / Français / Español / English，写 `app.language` + `AppleLanguages`，**重启生效**，不做热切换（Foundation 在启动时定语言，swizzle `Bundle` 代价大且脆）。
 - 维护方式：手工维护 catalog + `Tools/check_localization.py` 对账，不依赖 Xcode GUI 自动提取（`xcodebuild` 不回写）。
 
 ### 15. 播放界面控制区自动隐藏

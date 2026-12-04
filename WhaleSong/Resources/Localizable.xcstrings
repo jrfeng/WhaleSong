@@ -33,6 +33,12 @@
             "state": "translated",
             "value": "Lire les morceaux sélectionnés"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducir canciones seleccionadas"
+          }
         }
       }
     },
@@ -67,6 +73,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La liste provient d’AVFoundation et est actualisée automatiquement après une mise à jour du système."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La lista procede de AVFoundation y se actualiza automáticamente tras una actualización del sistema."
           }
         }
       }
@@ -103,6 +115,12 @@
             "state": "translated",
             "value": "Actualiser"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar"
+          }
         }
       }
     },
@@ -137,6 +155,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Formats audio pris en charge"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formatos de audio compatibles"
           }
         }
       }
@@ -173,6 +197,12 @@
             "state": "translated",
             "value": "Importer une playlist"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar lista de reproducción"
+          }
         }
       }
     },
@@ -207,6 +237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguno"
           }
         }
       }
@@ -243,6 +279,12 @@
             "state": "translated",
             "value": "Aucun titre dans les métadonnées"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin título en los metadatos"
+          }
         }
       }
     },
@@ -277,6 +319,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Titre des métadonnées"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Título de los metadatos"
           }
         }
       }
@@ -313,6 +361,12 @@
             "state": "translated",
             "value": "Nom du fichier"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre del archivo"
+          }
         }
       }
     },
@@ -347,6 +401,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le fichier n’existe pas ou ne peut pas être lu"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo no existe o no se puede leer"
           }
         }
       }
@@ -383,6 +443,12 @@
             "state": "translated",
             "value": "Échec de la lecture"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error al leer"
+          }
         }
       }
     },
@@ -417,6 +483,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recharger le titre des métadonnées"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a cargar el título de los metadatos"
           }
         }
       }
@@ -453,6 +525,12 @@
             "state": "translated",
             "value": "Titre du nom du fichier"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Título del nombre del archivo"
+          }
         }
       }
     },
@@ -487,6 +565,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Utiliser"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar"
           }
         }
       }
@@ -523,6 +607,12 @@
             "state": "translated",
             "value": "Lecture…"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leyendo…"
+          }
         }
       }
     },
@@ -557,6 +647,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Titre du morceau"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Título de la canción"
           }
         }
       }
@@ -593,6 +689,12 @@
             "state": "translated",
             "value": "Titre dans les métadonnées"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Título en los metadatos"
+          }
         }
       }
     },
@@ -627,6 +729,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Utiliser le nom du fichier comme titre"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar el nombre del archivo como título"
           }
         }
       }
@@ -663,6 +771,12 @@
             "state": "translated",
             "value": "Aucun titre trouvé dans les métadonnées."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontró ningún título en los metadatos."
+          }
         }
       }
     },
@@ -697,6 +811,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Réparer les métadonnées corrompues du morceau actuel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reparar los metadatos corruptos de la canción actual"
           }
         }
       }
@@ -733,6 +853,12 @@
             "state": "translated",
             "value": "Réparer les métadonnées du morceau"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reparar metadatos de la canción"
+          }
         }
       }
     },
@@ -767,6 +893,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Métadonnées de %lld morceaux réparées."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se repararon los metadatos de %lld canciones."
           }
         }
       }
@@ -803,6 +935,12 @@
             "state": "translated",
             "value": "Aucune métadonnée corrompue réparable trouvée."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontraron metadatos corruptos reparables."
+          }
         }
       }
     },
@@ -837,6 +975,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retour"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrás"
           }
         }
       }
@@ -873,6 +1017,12 @@
             "state": "translated",
             "value": "Retour aux albums"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a álbumes"
+          }
         }
       }
     },
@@ -907,6 +1057,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retour aux artistes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a artistas"
           }
         }
       }
@@ -943,6 +1099,12 @@
             "state": "translated",
             "value": "Rechercher des albums"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar álbumes"
+          }
         }
       }
     },
@@ -977,6 +1139,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rechercher des artistes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar artistas"
           }
         }
       }
@@ -1013,6 +1181,12 @@
             "state": "translated",
             "value": "Le volume contenant « %@ » n’est pas monté et est temporairement inaccessible"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El volumen que contiene «%@» no está montado y no está disponible temporalmente"
+          }
         }
       }
     },
@@ -1047,6 +1221,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vérifier à nouveau"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobar de nuevo"
           }
         }
       }
@@ -1083,6 +1263,12 @@
             "state": "translated",
             "value": "Mettre en pause à la déconnexion du casque"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar al desconectar los auriculares"
+          }
         }
       }
     },
@@ -1117,6 +1303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Casque"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auriculares"
           }
         }
       }
@@ -1153,6 +1345,12 @@
             "state": "translated",
             "value": "Détecte uniquement le débranchement d’un casque 3,5 mm et la déconnexion d’un casque Bluetooth ; les enceintes Bluetooth ne déclenchent pas cette action. La détection s’arrête lorsque cette option est désactivée."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo detecta la desconexión de auriculares de 3,5 mm y de auriculares Bluetooth; los altavoces Bluetooth no lo activan. La detección se detiene al desactivar esta opción."
+          }
         }
       }
     },
@@ -1184,6 +1382,12 @@
           }
         },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ · %@"
@@ -1223,6 +1427,12 @@
             "state": "translated",
             "value": "Une playlist supprimée ne peut pas être restaurée. Supprimer la playlist « %@ » ?"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una lista de reproducción eliminada no se puede recuperar. ¿Eliminar la lista «%@»?"
+          }
         }
       }
     },
@@ -1257,6 +1467,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Morceau introuvable"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canción no encontrada"
           }
         }
       }
@@ -1293,6 +1509,12 @@
             "state": "translated",
             "value": "Ce morceau a peut-être été retiré de la bibliothèque."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es posible que esta canción se haya eliminado de la biblioteca."
+          }
         }
       }
     },
@@ -1327,6 +1549,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Masquer la file d’attente"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar cola"
           }
         }
       }
@@ -1363,6 +1591,12 @@
             "state": "translated",
             "value": "Date de modification"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha de modificación"
+          }
         }
       }
     },
@@ -1397,6 +1631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Date de création"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha de creación"
           }
         }
       }
@@ -1433,6 +1673,12 @@
             "state": "translated",
             "value": "Fichier"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivo"
+          }
         }
       }
     },
@@ -1467,6 +1713,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le fichier est introuvable ou a été déplacé"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo no existe o se ha movido"
           }
         }
       }
@@ -1503,6 +1755,12 @@
             "state": "translated",
             "value": "Infos du fichier"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Información del archivo"
+          }
         }
       }
     },
@@ -1537,6 +1795,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Taille du fichier"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamaño del archivo"
           }
         }
       }
@@ -1573,6 +1837,12 @@
             "state": "translated",
             "value": "Débit binaire"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasa de bits"
+          }
         }
       }
     },
@@ -1607,6 +1877,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajouté à la bibliothèque"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadido a la biblioteca"
           }
         }
       }
@@ -1643,6 +1919,12 @@
             "state": "translated",
             "value": "Chemin"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruta"
+          }
         }
       }
     },
@@ -1677,6 +1959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Localiser"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Localizar"
           }
         }
       }
@@ -1713,6 +2001,12 @@
             "state": "translated",
             "value": "Localiser la lecture en cours"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Localizar la reproducción actual"
+          }
         }
       }
     },
@@ -1747,6 +2041,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lire ensuite"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducir a continuación"
           }
         }
       }
@@ -1783,6 +2083,12 @@
             "state": "translated",
             "value": "Ordre par défaut"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orden predeterminado"
+          }
         }
       }
     },
@@ -1817,6 +2123,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Espace réservé pour la pochette"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcador de carátula"
           }
         }
       }
@@ -1853,6 +2165,12 @@
             "state": "translated",
             "value": "Sans pochette"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin carátula"
+          }
         }
       }
     },
@@ -1887,6 +2205,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les morceaux sans pochette intégrée utilisent l’espace réservé sélectionné. Le mode Initiale utilise la première lettre du titre du morceau."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las canciones sin carátula integrada usan el marcador seleccionado. El modo Inicial usa la primera letra del título de la canción."
           }
         }
       }
@@ -1923,6 +2247,12 @@
             "state": "translated",
             "value": "Aperçu"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista previa"
+          }
         }
       }
     },
@@ -1957,6 +2287,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Initiale + Dégradé"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicial + Degradado"
           }
         }
       }
@@ -1993,6 +2329,12 @@
             "state": "translated",
             "value": "Image par défaut"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagen predeterminada"
+          }
         }
       }
     },
@@ -2024,6 +2366,12 @@
           }
         },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · "
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": " · "
@@ -2063,6 +2411,12 @@
             "state": "translated",
             "value": "· Double-cliquez sur un morceau pour lire la liste actuelle."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· Haz doble clic en una canción para reproducir la lista actual."
+          }
         }
       }
     },
@@ -2097,6 +2451,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "· Cliquez avec le bouton droit sur un morceau pour l’ajouter aux favoris, à une playlist, l’afficher dans le Finder ou le supprimer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· Haz clic derecho en una canción para marcarla como favorita, añadirla a una lista, mostrarla en el Finder o eliminarla."
           }
         }
       }
@@ -2133,6 +2493,12 @@
             "state": "translated",
             "value": "· Faites glisser un dossier de musique dans la fenêtre pour l’importer (les sous-dossiers sont analysés)."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· Arrastra una carpeta de música a la ventana para importarla (se analizan las subcarpetas)."
+          }
         }
       }
     },
@@ -2168,6 +2534,12 @@
             "state": "translated",
             "value": "· Prend en charge mp3 / m4a / aac / flac / alac / wav / aiff / caf / mp4 et d’autres formats décodables par AVFoundation."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· Compatible con mp3 / m4a / aac / flac / alac / wav / aiff / caf / mp4 y otros formatos que AVFoundation pueda decodificar."
+          }
         }
       }
     },
@@ -2202,6 +2574,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "· Cliquez sur la pochette dans la barre du lecteur pour ouvrir la lecture en cours ; fermez-la avec le bouton en haut ou Échap."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· Haz clic en la carátula de la barra del reproductor para abrir la reproducción; ciérrala con el botón superior o Esc."
           }
         }
       }
@@ -2294,6 +2672,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld canaux"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld canal"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld canales"
                 }
               }
             }
@@ -2393,6 +2789,24 @@
               }
             }
           }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld vez"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld veces"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2488,6 +2902,24 @@
               }
             }
           }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld canción"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld canciones"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2519,6 +2951,12 @@
           }
         },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld/%lld"
@@ -2558,6 +2996,12 @@
             "state": "translated",
             "value": "AVAudioSession n’est disponible que sous iOS ; cette app utilise donc Core Audio pour surveiller le périphérique de sortie et l’activité audio des autres processus, afin d’offrir le même comportement de pause/reprise lors d’une interruption."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AVAudioSession solo está disponible en iOS, por lo que esta app usa Core Audio para supervisar el dispositivo de salida y la actividad de audio de otros procesos, y así ofrecer el mismo comportamiento de pausa/reanudación ante interrupciones."
+          }
         }
       }
     },
@@ -2592,6 +3036,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fichier iCloud"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivo de iCloud"
           }
         }
       }
@@ -2628,6 +3078,12 @@
             "state": "translated",
             "value": "Téléchargé depuis iCloud"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargado de iCloud"
+          }
         }
       }
     },
@@ -2662,6 +3118,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lecteur de musique local pour macOS"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproductor de música local para macOS"
           }
         }
       }
@@ -2704,6 +3166,12 @@
             "state": "translated",
             "value": "Albums"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Álbumes"
+          }
         }
       }
     },
@@ -2745,6 +3213,12 @@
             "state": "translated",
             "value": "Artistes"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artistas"
+          }
         }
       }
     },
@@ -2776,6 +3250,12 @@
           }
         },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whale Song"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Whale Song"
@@ -2815,6 +3295,12 @@
             "state": "translated",
             "value": "Importer les sous-dossiers"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar subcarpetas"
+          }
         }
       }
     },
@@ -2849,6 +3335,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Précédent"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anterior"
           }
         }
       }
@@ -2885,6 +3377,12 @@
             "state": "translated",
             "value": "Suivant"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiente"
+          }
         }
       }
     },
@@ -2919,6 +3417,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucune répétition"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin repetición"
           }
         }
       }
@@ -2955,6 +3459,12 @@
             "state": "translated",
             "value": "Ce n’est pas un fichier JSON de playlist Whale Song valide."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No es un archivo JSON de lista de reproducción de Whale Song válido."
+          }
         }
       }
     },
@@ -2989,6 +3499,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Album"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Álbum"
           }
         }
       }
@@ -3025,6 +3541,12 @@
             "state": "translated",
             "value": "Les morceaux de cet album ont peut-être été déplacés ou supprimés. Consultez « Tous les morceaux » pour découvrir d’autre musique."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es posible que las canciones de este álbum se hayan movido o eliminado. Consulta «Todas las canciones» para ver más música."
+          }
         }
       }
     },
@@ -3059,6 +3581,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fichiers manquants"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos faltantes"
           }
         }
       }
@@ -3095,6 +3623,12 @@
             "state": "translated",
             "value": "Vous pouvez aussi cliquer avec le bouton droit dans la lecture en cours pour changer de style de spectre."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También puedes hacer clic derecho en la pantalla de reproducción para cambiar el estilo del espectro."
+          }
         }
       }
     },
@@ -3129,6 +3663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Importer uniquement le dossier actuel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar solo la carpeta actual"
           }
         }
       }
@@ -3165,6 +3705,12 @@
             "state": "translated",
             "value": "Importer une playlist depuis un fichier JSON"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar una lista de reproducción desde un archivo JSON"
+          }
         }
       }
     },
@@ -3199,6 +3745,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choisissez une liste dans « Ma musique » ou dans une playlist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una lista en «Mi música» o en una lista de reproducción."
           }
         }
       }
@@ -3235,6 +3787,12 @@
             "state": "translated",
             "value": "Retirer de la playlist"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar de la lista de reproducción"
+          }
         }
       }
     },
@@ -3270,6 +3828,12 @@
             "state": "translated",
             "value": "Retirer de la file d’attente"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar de la cola"
+          }
         }
       }
     },
@@ -3304,6 +3868,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retirer de la bibliothèque"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar de la biblioteca"
           }
         }
       }
@@ -3400,6 +3970,24 @@
               }
             }
           }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "¿Eliminar %lld canción de la biblioteca?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "¿Eliminar %lld canciones de la biblioteca?"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -3434,6 +4022,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retirer de la bibliothèque…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar de la biblioteca…"
           }
         }
       }
@@ -3470,6 +4064,12 @@
             "state": "translated",
             "value": "Retirer de la bibliothèque…"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar de la biblioteca…"
+          }
         }
       }
     },
@@ -3504,6 +4104,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retirer le dossier de la bibliothèque"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar carpeta de la biblioteca"
           }
         }
       }
@@ -3540,6 +4146,12 @@
             "state": "translated",
             "value": "Astuces"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugerencias"
+          }
         }
       }
     },
@@ -3574,6 +4186,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enregistrer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar"
           }
         }
       }
@@ -3610,6 +4228,12 @@
             "state": "translated",
             "value": "Tous les morceaux"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas las canciones"
+          }
         }
       }
     },
@@ -3644,6 +4268,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "À propos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acerca de"
           }
         }
       }
@@ -3680,6 +4310,12 @@
             "state": "translated",
             "value": "Fermer"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar"
+          }
         }
       }
     },
@@ -3714,6 +4350,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fermer la lecture en cours"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar la reproducción"
           }
         }
       }
@@ -3750,6 +4392,12 @@
             "state": "translated",
             "value": "Mettre en pause quand d’autres apps lisent de l’audio"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar cuando otras apps reproduzcan audio"
+          }
         }
       }
     },
@@ -3784,6 +4432,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une autre app lit de l’audio"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otra app está reproduciendo audio"
           }
         }
       }
@@ -3820,6 +4474,12 @@
             "state": "translated",
             "value": "Les plus écoutés"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más reproducidas"
+          }
         }
       }
     },
@@ -3854,6 +4514,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajoutés récemment"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadidos recientemente"
           }
         }
       }
@@ -3890,6 +4556,12 @@
             "state": "translated",
             "value": "Changer le mode de répétition"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar el modo de repetición"
+          }
         }
       }
     },
@@ -3924,6 +4596,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tout répéter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repetir todo"
           }
         }
       }
@@ -3960,6 +4638,12 @@
             "state": "translated",
             "value": "Créer"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear"
+          }
         }
       }
     },
@@ -3994,6 +4678,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Créer une nouvelle playlist"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear una lista de reproducción"
           }
         }
       }
@@ -4030,6 +4720,12 @@
             "state": "translated",
             "value": "Supprimer"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar"
+          }
         }
       }
     },
@@ -4064,6 +4760,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer la playlist"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar lista de reproducción"
           }
         }
       }
@@ -4100,6 +4802,12 @@
             "state": "translated",
             "value": "Retirer"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar"
+          }
         }
       }
     },
@@ -4134,6 +4842,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actualiser les fichiers manquants"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar archivos faltantes"
           }
         }
       }
@@ -4170,6 +4884,12 @@
             "state": "translated",
             "value": "Actualiser l’état des fichiers manquants"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar el estado de archivos faltantes"
+          }
         }
       }
     },
@@ -4204,6 +4924,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actualiser les infos du périphérique"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar información del dispositivo"
           }
         }
       }
@@ -4240,6 +4966,12 @@
             "state": "translated",
             "value": "Ajouter à une playlist"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir a lista de reproducción"
+          }
         }
       }
     },
@@ -4274,6 +5006,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inclure les fichiers et dossiers masqués"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluir archivos y carpetas ocultos"
           }
         }
       }
@@ -4310,6 +5048,12 @@
             "state": "translated",
             "value": "Croissant"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascendente"
+          }
         }
       }
     },
@@ -4341,6 +5085,12 @@
           }
         },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mono"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Mono"
@@ -4380,6 +5130,12 @@
             "state": "translated",
             "value": "Répéter le morceau"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repetir canción"
+          }
         }
       }
     },
@@ -4414,6 +5170,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sélectionnez des morceaux dans « Tous les morceaux », puis utilisez « Ajouter à une playlist » pour les ajouter ici."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona canciones en «Todas las canciones» y usa «Añadir a lista de reproducción» para añadirlas aquí."
           }
         }
       }
@@ -4450,6 +5212,12 @@
             "state": "translated",
             "value": "Choisir dans tous les morceaux"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir en todas las canciones"
+          }
         }
       }
     },
@@ -4484,6 +5252,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Double-cliquez sur un morceau pour lancer la lecture ; les morceaux lus apparaissent ici."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz doble clic en una canción para empezar a reproducir; las canciones reproducidas aparecerán aquí."
           }
         }
       }
@@ -4520,6 +5294,12 @@
             "state": "translated",
             "value": "Double-cliquez sur un morceau pour lancer la lecture"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz doble clic en una canción para empezar a reproducir"
+          }
         }
       }
     },
@@ -4554,6 +5334,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Après un double-clic sur un morceau, la file d’attente actuelle apparaît ici."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Después de hacer doble clic en una canción, la cola actual aparecerá aquí."
           }
         }
       }
@@ -4590,6 +5376,12 @@
             "state": "translated",
             "value": "Après un double-clic sur un morceau, la lecture en cours apparaît ici."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Después de hacer doble clic en una canción, la reproducción aparecerá aquí."
+          }
         }
       }
     },
@@ -4624,6 +5416,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Publier « Lecture en cours » dans les commandes multimédias du système"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Publicar «Reproduciendo» en los controles multimedia del sistema"
           }
         }
       }
@@ -4660,6 +5458,12 @@
             "state": "translated",
             "value": "Sous-dossiers détectés"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subcarpetas encontradas"
+          }
         }
       }
     },
@@ -4694,6 +5498,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Annuler"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
           }
         }
       }
@@ -4730,6 +5540,12 @@
             "state": "translated",
             "value": "Retirer des favoris"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar de favoritos"
+          }
         }
       }
     },
@@ -4764,6 +5580,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Activer le son"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activar sonido"
           }
         }
       }
@@ -4800,6 +5622,12 @@
             "state": "translated",
             "value": "Seules les entrées de la bibliothèque et les références des playlists sont supprimées ; les fichiers audio sur le disque ne sont pas supprimés."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se eliminan las entradas de la biblioteca y las referencias de las listas; los archivos de audio del disco no se eliminan."
+          }
         }
       }
     },
@@ -4834,6 +5662,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fusionner les dossiers"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combinar carpetas"
           }
         }
       }
@@ -4870,6 +5704,12 @@
             "state": "translated",
             "value": "Non"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
+          }
         }
       }
     },
@@ -4904,6 +5744,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Points"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puntos"
           }
         }
       }
@@ -4940,6 +5786,12 @@
             "state": "translated",
             "value": "Cliquez avec le bouton droit sur un morceau et choisissez « Favori », ou utilisez « Ajouter les morceaux sélectionnés aux favoris » dans le menu « Plus » de la barre d’outils."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic derecho en una canción y elige «Favorita», o usa «Marcar canciones seleccionadas como favoritas» en el menú «Más» de la barra de herramientas."
+          }
         }
       }
     },
@@ -4974,6 +5826,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir dans le Finder"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir en Finder"
           }
         }
       }
@@ -5010,6 +5868,12 @@
             "state": "translated",
             "value": "Ouvrir le dossier de la bibliothèque dans le Finder"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir la carpeta de la biblioteca en Finder"
+          }
         }
       }
     },
@@ -5044,6 +5908,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afficher dans le Finder"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar en Finder"
           }
         }
       }
@@ -5080,6 +5950,12 @@
             "state": "translated",
             "value": "Ruban"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinta"
+          }
         }
       }
     },
@@ -5114,6 +5990,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Crêtes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crestas"
           }
         }
       }
@@ -5150,6 +6032,12 @@
             "state": "translated",
             "value": "Canaux"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canales"
+          }
         }
       }
     },
@@ -5185,6 +6073,12 @@
             "state": "translated",
             "value": "Plusieurs artistes"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varios artistas"
+          }
         }
       }
     },
@@ -5216,6 +6110,12 @@
           }
         },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "OK"
@@ -5255,6 +6155,12 @@
             "state": "translated",
             "value": "Emplacement de stockage"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ubicación de almacenamiento"
+          }
         }
       }
     },
@@ -5289,6 +6195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reprendre après l’arrêt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reanudar cuando terminen"
           }
         }
       }
@@ -5325,6 +6237,12 @@
             "state": "translated",
             "value": "Importer"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar"
+          }
         }
       }
     },
@@ -5359,6 +6277,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Échec de l’importation : %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error al importar: %@"
           }
         }
       }
@@ -5395,6 +6319,12 @@
             "state": "translated",
             "value": "La musique avec des tags d’album est regroupée ici par album."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La música con etiquetas de álbum se agrupa aquí por álbum."
+          }
         }
       }
     },
@@ -5429,6 +6359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La musique avec des tags d’artiste est regroupée ici par artiste."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La música con etiquetas de artista se agrupa aquí por artista."
           }
         }
       }
@@ -5465,6 +6401,12 @@
             "state": "translated",
             "value": "Importer une playlist…"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar lista de reproducción…"
+          }
         }
       }
     },
@@ -5499,6 +6441,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Playlist importée"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lista de reproducción importada"
           }
         }
       }
@@ -5535,6 +6483,12 @@
             "state": "translated",
             "value": "Importer un dossier de musique…"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar carpeta de música…"
+          }
         }
       }
     },
@@ -5569,6 +6523,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Échec de l’exportation : %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error al exportar: %@"
           }
         }
       }
@@ -5605,6 +6565,12 @@
             "state": "translated",
             "value": "Exporter la playlist…"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar lista de reproducción…"
+          }
         }
       }
     },
@@ -5639,6 +6605,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Morceau publié"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canción publicada"
           }
         }
       }
@@ -5735,6 +6707,24 @@
               }
             }
           }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "«%@» importada: %lld canción encontrada"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "«%@» importada: %lld canciones encontradas"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -5769,6 +6759,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "« %@ » importée : %lld morceaux trouvés, %lld ignorés"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» importada: %lld canciones encontradas, %lld omitidas"
           }
         }
       }
@@ -5865,6 +6861,24 @@
               }
             }
           }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "«%@» exportada: %lld canción"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "«%@» exportada: %lld canciones"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -5899,6 +6913,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En pause"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pausa"
           }
         }
       }
@@ -5935,6 +6955,12 @@
             "state": "translated",
             "value": "Une playlist portant ce nom existe déjà"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya existe una lista de reproducción con ese nombre"
+          }
         }
       }
     },
@@ -5969,6 +6995,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les morceaux ajoutés aux playlists seront aussi supprimés !"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las canciones añadidas a listas de reproducción también se eliminarán."
           }
         }
       }
@@ -6005,6 +7037,12 @@
             "state": "translated",
             "value": "%lld sélectionné(s)"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld seleccionada(s)"
+          }
         }
       }
     },
@@ -6039,6 +7077,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lorsque cette option est activée, le Centre de contrôle et la barre des menus affichent le morceau actuel, et les touches multimédias du clavier (lecture/pause, précédent, suivant, avance/recul de 10 secondes) sont gérées par cette app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando está activado, el Centro de control y la barra de menús muestran la canción actual, y esta app gestiona las teclas multimedia del teclado (reproducir/pausar, anterior, siguiente, avanzar/retroceder 10 segundos)."
           }
         }
       }
@@ -6075,6 +7119,12 @@
             "state": "translated",
             "value": "Mode de répétition"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo de repetición"
+          }
         }
       }
     },
@@ -6109,6 +7159,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Favoris"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favoritos"
           }
         }
       }
@@ -6145,6 +7201,12 @@
             "state": "translated",
             "value": "Ma musique"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi música"
+          }
         }
       }
     },
@@ -6179,6 +7241,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir la lecture en cours"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir la reproducción"
           }
         }
       }
@@ -6215,6 +7283,12 @@
             "state": "translated",
             "value": "Gestion des interruptions"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestión de interrupciones"
+          }
         }
       }
     },
@@ -6249,6 +7323,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Interruptions"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interrupciones"
           }
         }
       }
@@ -6285,6 +7365,12 @@
             "state": "translated",
             "value": "Analyser"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escanear"
+          }
         }
       }
     },
@@ -6319,6 +7405,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajouter les morceaux sélectionnés à une playlist"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir las canciones seleccionadas a una lista de reproducción"
           }
         }
       }
@@ -6355,6 +7447,12 @@
             "state": "translated",
             "value": "Faites glisser un dossier de musique dans la fenêtre ou cliquez sur « Importer un dossier de musique… » ci-dessous pour créer une bibliothèque."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrastra una carpeta de música a la ventana o haz clic en «Importar carpeta de música…» para crear una biblioteca."
+          }
         }
       }
     },
@@ -6389,6 +7487,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trier"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenar"
           }
         }
       }
@@ -6425,6 +7529,12 @@
             "state": "translated",
             "value": "Trier : %@"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenar: %@"
+          }
         }
       }
     },
@@ -6459,6 +7569,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rechercher titres / artistes / albums"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar títulos / artistas / álbumes"
           }
         }
       }
@@ -6495,6 +7611,12 @@
             "state": "translated",
             "value": "Lire"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducir"
+          }
         }
       }
     },
@@ -6529,6 +7651,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lecture / Pause"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducir / Pausar"
           }
         }
       }
@@ -6565,6 +7693,12 @@
             "state": "translated",
             "value": "En lecture"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproduciendo"
+          }
         }
       }
     },
@@ -6600,6 +7734,12 @@
             "state": "translated",
             "value": "Tout lire"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducir todo"
+          }
         }
       }
     },
@@ -6634,6 +7774,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "File d’attente"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cola"
           }
         }
       }
@@ -6730,6 +7876,24 @@
               }
             }
           }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Cola (%lld canción)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Cola (%lld canciones)"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -6764,6 +7928,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La file d’attente est vide"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cola está vacía"
           }
         }
       }
@@ -6800,6 +7970,12 @@
             "state": "translated",
             "value": "Nombre de lectures"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducciones"
+          }
         }
       }
     },
@@ -6834,6 +8010,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "État"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estado"
           }
         }
       }
@@ -6870,6 +8052,12 @@
             "state": "translated",
             "value": "Lecture en cours"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducción"
+          }
         }
       }
     },
@@ -6904,6 +8092,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Favori"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorita"
           }
         }
       }
@@ -6940,6 +8134,12 @@
             "state": "translated",
             "value": "Ajouter les morceaux sélectionnés aux favoris"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcar canciones seleccionadas como favoritas"
+          }
         }
       }
     },
@@ -6974,6 +8174,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Masquer la file d’attente"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar cola"
           }
         }
       }
@@ -7010,6 +8216,12 @@
             "state": "translated",
             "value": "Manquant"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta"
+          }
         }
       }
     },
@@ -7044,6 +8256,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dossiers"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpetas"
           }
         }
       }
@@ -7080,6 +8298,12 @@
             "state": "translated",
             "value": "Les fichiers audio de ce dossier ont peut-être été déplacés. Cliquez avec le bouton droit sur le dossier et choisissez « Analyser à nouveau »."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es posible que los archivos de audio de esta carpeta se hayan movido. Haz clic derecho en la carpeta y elige «Volver a escanear»."
+          }
         }
       }
     },
@@ -7114,6 +8338,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld ajouté(s)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld añadida(s)"
           }
         }
       }
@@ -7150,6 +8380,12 @@
             "state": "translated",
             "value": "Nouvelle playlist"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nueva lista de reproducción"
+          }
         }
       }
     },
@@ -7184,6 +8420,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nouvelle playlist…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nueva lista de reproducción…"
           }
         }
       }
@@ -7220,6 +8462,12 @@
             "state": "translated",
             "value": "Nouvelle playlist avec la sélection…"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nueva lista de reproducción con la selección…"
+          }
         }
       }
     },
@@ -7254,6 +8502,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nouvelle playlist"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nueva lista de reproducción"
           }
         }
       }
@@ -7290,6 +8544,12 @@
             "state": "translated",
             "value": "Blocs"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloques"
+          }
         }
       }
     },
@@ -7324,6 +8584,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Durée"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duración"
           }
         }
       }
@@ -7360,6 +8626,12 @@
             "state": "translated",
             "value": "Oui"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sí"
+          }
         }
       }
     },
@@ -7394,6 +8666,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afficher / masquer la file d’attente"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar / ocultar cola"
           }
         }
       }
@@ -7430,6 +8708,12 @@
             "state": "translated",
             "value": "Afficher la file d’attente"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar cola"
+          }
         }
       }
     },
@@ -7464,6 +8748,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afficher les infos du fichier"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar información del archivo"
           }
         }
       }
@@ -7500,6 +8790,12 @@
             "state": "translated",
             "value": "Morceaux"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canciones"
+          }
         }
       }
     },
@@ -7534,6 +8830,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más"
           }
         }
       }
@@ -7570,6 +8872,12 @@
             "state": "translated",
             "value": "Plus d’actions"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más acciones"
+          }
         }
       }
     },
@@ -7604,6 +8912,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Après avoir changé de langue, l’app doit être redémarrée pour que le changement prenne effet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Después de cambiar el idioma, la app debe reiniciarse para que el cambio surta efecto."
           }
         }
       }
@@ -7640,6 +8954,12 @@
             "state": "translated",
             "value": "Non publié"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No publicada"
+          }
         }
       }
     },
@@ -7674,6 +8994,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Playlist sans titre"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lista de reproducción sin título"
           }
         }
       }
@@ -7710,6 +9036,12 @@
             "state": "translated",
             "value": "Aucune lecture"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin reproducción"
+          }
         }
       }
     },
@@ -7744,6 +9076,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inconnu"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconocido"
           }
         }
       }
@@ -7780,6 +9118,12 @@
             "state": "translated",
             "value": "Album inconnu"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Álbum desconocido"
+          }
         }
       }
     },
@@ -7814,6 +9158,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Artiste inconnu"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artista desconocido"
           }
         }
       }
@@ -7850,6 +9200,12 @@
             "state": "translated",
             "value": "Afficher l’album « %@ »"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver álbum «%@»"
+          }
         }
       }
     },
@@ -7884,6 +9240,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afficher l’artiste « %@ »"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver artista «%@»"
           }
         }
       }
@@ -7920,6 +9282,12 @@
             "state": "translated",
             "value": "Barres"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barras"
+          }
         }
       }
     },
@@ -7954,6 +9322,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Titre"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Título"
           }
         }
       }
@@ -7990,6 +9364,12 @@
             "state": "translated",
             "value": "Format"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formato"
+          }
         }
       }
     },
@@ -8024,6 +9404,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Playlists"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listas de reproducción"
           }
         }
       }
@@ -8060,6 +9446,12 @@
             "state": "translated",
             "value": "Nom de la playlist"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre de la lista de reproducción"
+          }
         }
       }
     },
@@ -8094,6 +9486,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Import / export de playlists"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar / exportar listas de reproducción"
           }
         }
       }
@@ -8130,6 +9528,12 @@
             "state": "translated",
             "value": "Cette playlist est vide"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta lista de reproducción está vacía"
+          }
         }
       }
     },
@@ -8164,6 +9568,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Téléchargement depuis iCloud"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargando de iCloud"
           }
         }
       }
@@ -8200,6 +9610,12 @@
             "state": "translated",
             "value": "Date d’ajout"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha de añadido"
+          }
         }
       }
     },
@@ -8234,6 +9650,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajouter un dossier de musique"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir carpeta de música"
           }
         }
       }
@@ -8270,6 +9692,12 @@
             "state": "translated",
             "value": "Vider"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaciar"
+          }
         }
       }
     },
@@ -8304,6 +9732,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Version %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión %@"
           }
         }
       }
@@ -8340,6 +9774,12 @@
             "state": "translated",
             "value": "Anneau"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anillo"
+          }
         }
       }
     },
@@ -8374,6 +9814,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retirer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar"
           }
         }
       }
@@ -8470,6 +9916,24 @@
               }
             }
           }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Al eliminar «%@» también se eliminará la entrada de la biblioteca de %lld canción que contiene (los archivos no se eliminan)."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Al eliminar «%@» también se eliminarán las entradas de la biblioteca de %lld canciones que contiene (los archivos no se eliminan)."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -8504,6 +9968,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plus tard"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más tarde"
           }
         }
       }
@@ -8540,6 +10010,12 @@
             "state": "translated",
             "value": "Stéréo"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estéreo"
+          }
         }
       }
     },
@@ -8574,6 +10050,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stéréo (2)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estéreo (2)"
           }
         }
       }
@@ -8610,6 +10092,12 @@
             "state": "translated",
             "value": "Commandes multimédias du système"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controles multimedia del sistema"
+          }
         }
       }
     },
@@ -8644,6 +10132,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Statistiques"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estadísticas"
           }
         }
       }
@@ -8680,6 +10174,12 @@
             "state": "translated",
             "value": "Artiste"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artista"
+          }
         }
       }
     },
@@ -8714,6 +10214,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les morceaux de cet artiste ont peut-être été déplacés ou supprimés. Consultez « Tous les morceaux » pour découvrir d’autre musique."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es posible que las canciones de este artista se hayan movido o eliminado. Consulta «Todas las canciones» para ver más música."
           }
         }
       }
@@ -8750,6 +10256,12 @@
             "state": "translated",
             "value": "Le changement de périphérique (débranchement du casque, connexion Bluetooth, etc.) met automatiquement à jour ces informations."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al cambiar de dispositivo (desconectar auriculares, conectar Bluetooth, etc.) esta información se actualiza automáticamente."
+          }
         }
       }
     },
@@ -8784,6 +10296,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Langue"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idioma"
           }
         }
       }
@@ -8820,6 +10338,12 @@
             "state": "translated",
             "value": "Bibliothèque"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biblioteca"
+          }
         }
       }
     },
@@ -8854,6 +10378,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Votre bibliothèque est vide"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu biblioteca está vacía"
           }
         }
       }
@@ -8890,6 +10420,12 @@
             "state": "translated",
             "value": "Suivre le système"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguir el sistema"
+          }
         }
       }
     },
@@ -8924,6 +10460,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Périphérique de sortie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispositivo de salida"
           }
         }
       }
@@ -8960,6 +10502,12 @@
             "state": "translated",
             "value": "Changement de périphérique de sortie"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambio de dispositivo de salida"
+          }
         }
       }
     },
@@ -8994,6 +10542,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun album pour l’instant"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay álbumes"
           }
         }
       }
@@ -9030,6 +10584,12 @@
             "state": "translated",
             "value": "Aucune lecture pour l’instant"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay reproducciones"
+          }
         }
       }
     },
@@ -9064,6 +10624,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun favori pour l’instant"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay favoritos"
           }
         }
       }
@@ -9100,6 +10666,12 @@
             "state": "translated",
             "value": "Aucun artiste pour l’instant"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay artistas"
+          }
         }
       }
     },
@@ -9134,6 +10706,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun morceau dans ce dossier"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay canciones en esta carpeta"
           }
         }
       }
@@ -9170,6 +10748,12 @@
             "state": "translated",
             "value": "Aucun morceau de cet artiste"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay canciones de este artista"
+          }
         }
       }
     },
@@ -9204,6 +10788,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun morceau dans cet album"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay canciones en este álbum"
           }
         }
       }
@@ -9300,6 +10890,24 @@
               }
             }
           }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La carpeta seleccionada contiene %lld subcarpeta con música. Marca «Combinar carpetas» para combinarla en la carpeta actual, o desmarca la opción para crear una carpeta por subcarpeta."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La carpeta seleccionada contiene %lld subcarpetas con música. Marca «Combinar carpetas» para combinarlas en la carpeta actual, o desmarca la opción para crear una carpeta por subcarpeta."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -9334,6 +10942,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sélectionnez un élément à gauche"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona algo a la izquierda"
           }
         }
       }
@@ -9370,6 +10984,12 @@
             "state": "translated",
             "value": "Choisir le dossier de musique à importer"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige la carpeta de música para importar"
+          }
         }
       }
     },
@@ -9404,6 +11024,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Général"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "General"
           }
         }
       }
@@ -9440,6 +11066,12 @@
             "state": "translated",
             "value": "Fréquence d’échantillonnage"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frecuencia de muestreo"
+          }
         }
       }
     },
@@ -9474,6 +11106,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Renommer…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar nombre…"
           }
         }
       }
@@ -9510,6 +11148,12 @@
             "state": "translated",
             "value": "Renommer la playlist"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar nombre de la lista de reproducción"
+          }
         }
       }
     },
@@ -9544,6 +11188,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Redémarrer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reiniciar"
           }
         }
       }
@@ -9580,6 +11230,12 @@
             "state": "translated",
             "value": "Analyser à nouveau"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a escanear"
+          }
         }
       }
     },
@@ -9614,6 +11270,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Analyser à nouveau tous les dossiers"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a escanear todas las carpetas"
           }
         }
       }
@@ -9650,6 +11312,12 @@
             "state": "translated",
             "value": "Miroir"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espejo"
+          }
         }
       }
     },
@@ -9684,6 +11352,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Décroissant"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descendente"
           }
         }
       }
@@ -9720,6 +11394,12 @@
             "state": "translated",
             "value": "Lecture aléatoire"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducción aleatoria"
+          }
         }
       }
     },
@@ -9754,6 +11434,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Activer/désactiver la lecture aléatoire"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activar/desactivar reproducción aleatoria"
           }
         }
       }
@@ -9790,6 +11476,12 @@
             "state": "translated",
             "value": "Redémarrage nécessaire"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reinicio necesario"
+          }
         }
       }
     },
@@ -9824,6 +11516,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couper le son"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silenciar"
           }
         }
       }
@@ -9860,6 +11558,12 @@
             "state": "translated",
             "value": "Dossier de musique"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpeta de música"
+          }
         }
       }
     },
@@ -9891,6 +11595,12 @@
           }
         },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Audio"
@@ -9929,6 +11639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Style du spectre"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estilo del espectro"
           }
         }
       }
