@@ -68,7 +68,11 @@ final class PlayerController {
     func play(list: [Track], startAt index: Int) {
         syncMissingStatus(in: list)
         let playable = list.filter { $0.exists }
-        guard !playable.isEmpty else { return }
+        guard !playable.isEmpty else {
+            // 整张列表都不可用时不要保留上一首继续播放，也不要进入递归切歌。
+            stopForNoPlayableTracks()
+            return
+        }
         let safeIndex = min(max(index, 0), playable.count - 1)
         queuedNextTrackID = nil
         queue = playable
@@ -118,34 +122,16 @@ final class PlayerController {
             self.queuedNextTrackID = nil
             if let index = queue.firstIndex(where: { $0.uid == queuedNextTrackID }) {
                 queueIndex = index
-                loadCurrent()
-                playCurrent()
-                return
+                if queue[index].exists {
+                    loadCurrent()
+                    playCurrent()
+                    return
+                }
+                syncMissingStatus(in: [queue[index]])
             }
         }
 
-        if isShuffled {
-            queueIndex = randomIndex(excluding: queueIndex)
-            loadCurrent()
-            playCurrent()
-            return
-        }
-        if queueIndex + 1 < queue.count {
-            queueIndex += 1
-        } else if repeatMode != .none {
-            queueIndex = 0
-        } else {
-            // 列表播放结束
-            player.pause()
-            player.seek(to: .zero)
-            isPlaying = false
-            updateSpectrumActivity()
-            currentTime = 0
-            notifyPlaybackObserver()
-            return
-        }
-        loadCurrent()
-        playCurrent()
+        advanceToPlayable(direction: .forward, allowWrap: repeatMode != .none, stopIfNone: true)
     }
 
     /// 「下一首播放」：把曲目插到当前曲目后面，并保证下一次切歌先播它
@@ -174,22 +160,7 @@ final class PlayerController {
 
     func playPrevious() {
         guard !queue.isEmpty else { return }
-        if isShuffled {
-            queueIndex = randomIndex(excluding: queueIndex)
-            loadCurrent()
-            playCurrent()
-            return
-        }
-        if queueIndex > 0 {
-            queueIndex -= 1
-        } else if repeatMode == .all {
-            queueIndex = queue.count - 1
-        } else {
-            // 已经是第一首且不循环：保持当前播放，不要重播
-            return
-        }
-        loadCurrent()
-        playCurrent()
+        advanceToPlayable(direction: .backward, allowWrap: repeatMode == .all, stopIfNone: false)
     }
 
     func seek(_ seconds: Double) {
@@ -499,11 +470,94 @@ final class PlayerController {
         spectrumTap?.setActive(wantsSpectrumAnalysis && isPlaying)
     }
 
+    private enum QueueDirection {
+        case forward
+        case backward
+    }
+
+    /// 顺序/随机找下一首真正存在的曲目；找不到时按调用方要求停止播放。
+    /// 所有缺失曲目会先被同步标记，避免在 queue 里空转。
+    private func advanceToPlayable(
+        direction: QueueDirection,
+        allowWrap: Bool,
+        stopIfNone: Bool
+    ) {
+        guard !queue.isEmpty else {
+            if stopIfNone { stopForNoPlayableTracks() }
+            return
+        }
+
+        syncMissingStatus(in: queue)
+
+        let candidates: [Int]
+        if isShuffled {
+            var shuffled = Array(queue.indices).shuffled()
+            if shuffled.count > 1 {
+                shuffled.removeAll { $0 == queueIndex }
+            }
+            candidates = shuffled
+        } else {
+            var indices: [Int] = []
+            switch direction {
+            case .forward:
+                if queueIndex + 1 < queue.count {
+                    indices.append(contentsOf: (queueIndex + 1)..<queue.count)
+                }
+                if allowWrap, queueIndex > 0 {
+                    indices.append(contentsOf: 0..<queueIndex)
+                }
+            case .backward:
+                if queueIndex > 0 {
+                    indices.append(contentsOf: (0..<queueIndex).reversed())
+                }
+                if allowWrap, queueIndex + 1 < queue.count {
+                    indices.append(contentsOf: ((queueIndex + 1)..<queue.count).reversed())
+                }
+            }
+            if allowWrap, queue.indices.contains(queueIndex) {
+                indices.append(queueIndex) // 单曲循环/仅当前可用时允许重播
+            }
+            candidates = indices
+        }
+
+        for index in candidates {
+            let track = queue[index]
+            guard track.exists else {
+                syncMissingStatus(in: [track])
+                continue
+            }
+            queueIndex = index
+            loadCurrent()
+            playCurrent()
+            return
+        }
+
+        let currentMissing = currentTrack.map { !$0.exists } ?? true
+        if stopIfNone || currentMissing {
+            stopForNoPlayableTracks()
+        }
+    }
+
+    /// 队列里没有任何可用文件：停止并清空当前播放，避免递归切歌或界面卡死。
+    private func stopForNoPlayableTracks() {
+        player.pause()
+        player.replaceCurrentItem(with: nil)
+        discardSpectrumTap()
+        isPlaying = false
+        isPreparingTrack = false
+        currentTrack = nil
+        currentTime = 0
+        duration = 0
+        updateSpectrumActivity()
+        persistQueue()
+        notifyPlaybackObserver()
+    }
+
     private func playCurrent() {
         guard let track = currentTrack else { return }
         syncMissingStatus(in: [track])
         guard track.exists else {
-            playNext()
+            advanceToPlayable(direction: .forward, allowWrap: repeatMode != .none, stopIfNone: true)
             return
         }
         track.playCount += 1

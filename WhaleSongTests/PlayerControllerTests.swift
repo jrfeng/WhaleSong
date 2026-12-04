@@ -482,4 +482,22 @@ final class PlayerControllerTests: XCTestCase {
         XCTAssertEqual(player.currentTrack?.uid, track.uid)
     }
 
+
+    func testAllMissingQueueStopsInsteadOfRecursing() throws {
+        let t1 = try makeTrack(name: "gone-one.wav", seconds: 1)
+        let t2 = try makeTrack(name: "gone-two.wav", seconds: 1)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.play(list: [t1, t2], startAt: 0)
+
+        try FileManager.default.removeItem(at: t1.fileURL)
+        try FileManager.default.removeItem(at: t2.fileURL)
+        player.repeatMode = .all
+
+        player.playNext()
+
+        XCTAssertNil(player.currentTrack, "全部丢失后应停止播放，而不是在队列里无限递归")
+        XCTAssertFalse(player.isPlaying)
+        XCTAssertTrue(t1.isMissing)
+        XCTAssertTrue(t2.isMissing)
+    }
 }
