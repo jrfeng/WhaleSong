@@ -1,3 +1,4 @@
+import AppKit
 import SwiftData
 import SwiftUI
 
@@ -27,6 +28,11 @@ struct ContentView: View {
             }
             window.titleVisibility = .hidden
             window.subtitle = ""
+            // 搜索框仍在编辑时直接移除工具栏，AppKit 会在 endEditing
+            // 过程中抛 NSRangeException；先结束编辑再隐藏工具栏。
+            if window.firstResponder is NSTextView {
+                window.makeFirstResponder(nil)
+            }
             window.toolbar?.isVisible = false
         } else {
             if let saved = savedChrome {
