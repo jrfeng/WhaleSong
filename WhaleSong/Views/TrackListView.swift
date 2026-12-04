@@ -544,7 +544,7 @@ struct TrackListView: View {
 
                 Divider()
 
-                Button(action: { importer.refreshMissingStatus() }) {
+                Button(action: { Task { await importer.refreshMissingStatus() } }) {
                     Label("刷新丢失状态", systemImage: "arrow.clockwise")
                 }
             } label: {

@@ -156,7 +156,7 @@ struct ContentView: View {
         }
         .task {
             // 首次界面出现后再做全库丢失扫描和封面补齐，避免阻塞启动首帧。
-            importer.refreshMissingStatus()
+            await importer.refreshMissingStatus()
             await importer.backfillArtworkFromFileIcons()
         }
         .onAppear {

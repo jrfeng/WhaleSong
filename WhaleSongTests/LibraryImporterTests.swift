@@ -367,13 +367,13 @@ final class LibraryImporterTests: XCTestCase {
         _ = await importer.importFolders([dir], includeSubfolders: true)
 
         try FileManager.default.removeItem(at: url)
-        importer.refreshMissingStatus()
+        await importer.refreshMissingStatus()
 
         let track = fetchTracks(context)[0]
         XCTAssertTrue(track.isMissing, "文件被删除后应标记为丢失")
     }
 
-    func testOfflineNetworkVolumeDoesNotMarkMissing() throws {
+    func testOfflineNetworkVolumeDoesNotMarkMissing() async throws {
         let container = try makeContainer()
         let context = container.mainContext
         let folder = LibraryFolder(
@@ -388,15 +388,15 @@ final class LibraryImporterTests: XCTestCase {
         context.insert(track)
 
         let importer = LibraryImporter(context: context)
-        importer.refreshMissingStatus()
+        await importer.refreshMissingStatus()
         XCTAssertFalse(track.isMissing, "网络卷未挂载时不应标记为丢失")
 
         folder.isVolumeMounted = true
-        importer.refreshMissingStatus()
+        await importer.refreshMissingStatus()
         XCTAssertTrue(track.isMissing, "卷已挂载但文件不存在时应标记为丢失")
     }
 
-    func testLegacyVolumeFolderIsTreatedAsUnmounted() throws {
+    func testLegacyVolumeFolderIsTreatedAsUnmounted() async throws {
         let container = try makeContainer()
         let context = container.mainContext
         let folder = LibraryFolder(path: "/Volumes/LegacyNAS/Music", name: "LegacyNAS")
@@ -406,7 +406,7 @@ final class LibraryImporterTests: XCTestCase {
         context.insert(track)
 
         let importer = LibraryImporter(context: context)
-        importer.refreshMissingStatus()
+        await importer.refreshMissingStatus()
 
         XCTAssertTrue(folder.isNetworkVolume, "旧版 /Volumes 路径应识别为卷")
         XCTAssertFalse(folder.isVolumeMounted)
@@ -447,7 +447,7 @@ final class LibraryImporterTests: XCTestCase {
 
         let away = try TestAudioFiles.makeTempDir().appendingPathComponent("returns.wav")
         try FileManager.default.moveItem(at: file, to: away)
-        importer.refreshMissingStatus()
+        await importer.refreshMissingStatus()
         XCTAssertTrue(track.isMissing)
 
         try FileManager.default.moveItem(at: away, to: file)
@@ -468,7 +468,7 @@ final class LibraryImporterTests: XCTestCase {
 
         let away = try TestAudioFiles.makeTempDir().appendingPathComponent("again.wav")
         try FileManager.default.moveItem(at: file, to: away)
-        importer.refreshMissingStatus()
+        await importer.refreshMissingStatus()
         LibraryActions.deleteTracks([track], context: context)
         XCTAssertTrue(fetchTracks(context).isEmpty)
 

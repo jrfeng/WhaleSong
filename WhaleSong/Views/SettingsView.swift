@@ -162,7 +162,7 @@ struct SettingsView: View {
                 }
                 .disabled(folders.isEmpty || importer.isImporting)
                 Button("刷新文件丢失状态") {
-                    importer.refreshMissingStatus()
+                    Task { await importer.refreshMissingStatus() }
                 }
             } header: {
                 Text("扫描")

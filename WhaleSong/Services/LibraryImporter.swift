@@ -89,7 +89,7 @@ final class LibraryImporter {
             let token = center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
                 Task { @MainActor in
                     self?.resolveVolumes()
-                    self?.refreshMissingStatus()
+                    await self?.refreshMissingStatus()
                 }
             }
             volumeObserverTokens.append(token)
@@ -377,19 +377,36 @@ final class LibraryImporter {
         if changed { try? context.save() }
     }
 
-    func refreshMissingStatus() {
+    func refreshMissingStatus() async {
         let tracks = (try? context.fetch(FetchDescriptor<Track>())) ?? []
-        for track in tracks {
-            if track.exists {
-                track.isMissing = false
-            } else if let folder = track.folder, folder.isNetworkVolume, !folder.isVolumeMounted {
-                // 网络卷暂时没挂上，不是文件丢失
-                continue
-            } else {
-                track.isMissing = true
+        let checks = tracks.map { track in
+            MissingStatusCheck(
+                uid: track.uid,
+                path: track.filePath,
+                skip: track.folder.map { $0.isNetworkVolume && !$0.isVolumeMounted } ?? false
+            )
+        }
+
+        // 文件存在性检查可能有几千次系统调用，放到后台执行；主线程只负责写回变化。
+        let resolved = await Task.detached(priority: .utility) {
+            var result: [UUID: Bool] = [:]
+            for check in checks where !check.skip {
+                result[check.uid] = !FileManager.default.fileExists(atPath: check.path)
             }
+            return result
+        }.value
+
+        for track in tracks where track.modelContext != nil {
+            guard let missing = resolved[track.uid] else { continue }
+            track.isMissing = missing
         }
         try? context.save()
+    }
+
+    private struct MissingStatusCheck: Sendable {
+        let uid: UUID
+        let path: String
+        let skip: Bool
     }
 
     /// 弹出文件夹选择面板并导入

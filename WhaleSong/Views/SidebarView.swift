@@ -292,7 +292,7 @@ struct SidebarView: View {
                     onRescan: rescan,
                     onRefreshMissing: { folder in
                         guard requireFolder(folder) else { return }
-                        importer.refreshMissingStatus()
+                        Task { await importer.refreshMissingStatus() }
                     },
                     onRepairMetadata: { folder in
                         guard requireFolder(folder) else { return }
