@@ -501,4 +501,20 @@ final class PlayerControllerTests: XCTestCase {
         XCTAssertTrue(t1.isMissing)
         XCTAssertTrue(t2.isMissing)
     }
+
+    func testRemovingCurrentFileDuringPlaybackStopsCleanly() async throws {
+        let track = try makeTrack(name: "usb-gone.wav", seconds: 2)
+        let player = PlayerController(context: context, defaults: defaults)
+        player.play(list: [track], startAt: 0)
+        XCTAssertTrue(player.isPlaying)
+
+        try FileManager.default.removeItem(at: track.fileURL)
+
+        let stopped = await waitUntil({
+            player.currentTrack == nil && !player.isPlaying
+        }, timeout: 3.5)
+        XCTAssertTrue(stopped, "播放中文件被移除后应自动停止，而不是一直卡在播放状态")
+        XCTAssertTrue(track.isMissing)
+    }
+
 }

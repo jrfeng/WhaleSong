@@ -27,6 +27,8 @@ final class PlayerController {
     private(set) var spectrumTap: AudioSpectrumTap?
     private var wantsSpectrumAnalysis = false
     private var timeObserverToken: Any?
+    private var itemFailureObserver: NSObjectProtocol?
+    private var lastExistenceCheck = Date.distantPast
     private var isSeeking = false
     /// 「下一首播放」指定的一次性曲目
     private var queuedNextTrackID: UUID?
@@ -329,6 +331,7 @@ final class PlayerController {
         currentTrack = nil
         isPreparingTrack = false
         player.replaceCurrentItem(with: nil)
+        clearItemFailureObserver()
         discardSpectrumTap()
         player.pause()
         isPlaying = false
@@ -432,6 +435,7 @@ final class PlayerController {
     private func startPlayback(url: URL) {
         let item = makeItem(for: url)
         player.replaceCurrentItem(with: item)
+        installItemFailureObserver(for: item)
         player.volume = Float(volume)
         player.isMuted = isMuted
 
@@ -538,6 +542,7 @@ final class PlayerController {
     private func stopForNoPlayableTracks() {
         player.pause()
         player.replaceCurrentItem(with: nil)
+        clearItemFailureObserver()
         discardSpectrumTap()
         isPlaying = false
         isPreparingTrack = false
@@ -547,6 +552,36 @@ final class PlayerController {
         updateSpectrumActivity()
         persistQueue()
         notifyPlaybackObserver()
+    }
+
+    /// U 盘/外置盘被拔出时 AVPlayer 会报 item 播放失败；这里立即校正并切歌或停止。
+    private func installItemFailureObserver(for item: AVPlayerItem) {
+        clearItemFailureObserver()
+        itemFailureObserver = NotificationCenter.default.addObserver(
+            forName: .AVPlayerItemFailedToPlayToEndTime,
+            object: item,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in
+                self?.handleCurrentTrackUnavailable()
+            }
+        }
+    }
+
+    private func clearItemFailureObserver() {
+        itemFailureObserver.map { NotificationCenter.default.removeObserver($0) }
+        itemFailureObserver = nil
+    }
+
+    private func handleCurrentTrackUnavailable() {
+        guard let track = currentTrack else { return }
+        // 网络卷暂时离线按“不可达”处理，不标记丢失。
+        if let folder = track.folder, folder.isNetworkVolume, !folder.isVolumeMounted {
+            return
+        }
+        syncMissingStatus(in: [track])
+        guard !track.exists else { return }
+        advanceToPlayable(direction: .forward, allowWrap: repeatMode != .none, stopIfNone: true)
     }
 
     private func playCurrent() {
@@ -571,6 +606,17 @@ final class PlayerController {
             let seconds = time.isValid && time.seconds.isFinite ? max(time.seconds, 0) : nil
             Task { @MainActor in
                 guard let self, !self.isSeeking else { return }
+                if self.isPlaying, let track = self.currentTrack {
+                    let now = Date()
+                    if now.timeIntervalSince(self.lastExistenceCheck) >= 1.0 {
+                        self.lastExistenceCheck = now
+                        if !track.exists,
+                           !(track.folder?.isNetworkVolume == true && track.folder?.isVolumeMounted == false) {
+                            self.handleCurrentTrackUnavailable()
+                            return
+                        }
+                    }
+                }
                 if let seconds {
                     self.currentTime = seconds
                     self.notifyPlaybackObserver()
