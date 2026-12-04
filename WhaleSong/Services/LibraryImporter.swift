@@ -370,9 +370,11 @@ final class LibraryImporter {
     /// 有些下载器（如 QQ 音乐）把封面写进文件的资源分支图标里。
     /// 启动时对还没有封面的曲目做一次补齐，只读 xattr，开销很小。
     func backfillArtworkFromFileIcons() async {
-        let pending = (try? context.fetch(FetchDescriptor<Track>(
+        var descriptor = FetchDescriptor<Track>(
             predicate: #Predicate<Track> { $0.artworkData == nil && !$0.isMissing }
-        ))) ?? []
+        )
+        descriptor.propertiesToFetch = [\.uid, \.filePath, \.isMissing, \.artworkData]
+        let pending = (try? context.fetch(descriptor)) ?? []
         guard !pending.isEmpty else { return }
 
         var changed = false
