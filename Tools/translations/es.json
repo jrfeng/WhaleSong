@@ -268,7 +268,9 @@
     "静音": "Silenciar",
     "音乐文件夹": "Carpeta de música",
     "音频": "Audio",
-    "频谱样式": "Estilo del espectro"
+    "频谱样式": "Estilo del espectro",
+    "无法重新扫描": "No se puede volver a escanear",
+    "「%@」不存在或未挂载。请检查网络卷或磁盘后重试。": "«%@» no existe o no está montado. Comprueba el volumen de red o el disco e inténtalo de nuevo."
   },
   "plurals": {
     "%lld 声道": {

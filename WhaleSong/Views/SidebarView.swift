@@ -131,8 +131,13 @@ struct SidebarView: View {
     @State private var playlistToDelete: Playlist?
     @State private var transferMessage: String?
     @State private var repairMessage: String?
+    @State private var rescanFailureMessage: String?
 
     private func rescan(_ folder: LibraryFolder) {
+        guard folder.exists else {
+            rescanFailureMessage = String(localized: "「\(folder.name)」不存在或未挂载。请检查网络卷或磁盘后重试。")
+            return
+        }
         Task {
             await importer.rescan(folder: folder)
         }
@@ -364,6 +369,14 @@ struct SidebarView: View {
             Button("好") { repairMessage = nil }
         } message: {
             Text(repairMessage ?? "")
+        }
+        .alert("无法重新扫描", isPresented: Binding(
+            get: { rescanFailureMessage != nil },
+            set: { if !$0 { rescanFailureMessage = nil } }
+        )) {
+            Button("好") { rescanFailureMessage = nil }
+        } message: {
+            Text(rescanFailureMessage ?? "")
         }
         .onReceive(NotificationCenter.default.publisher(for: .newPlaylistRequested)) { _ in
             showNewPlaylist = true

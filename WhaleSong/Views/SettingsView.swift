@@ -20,6 +20,7 @@ struct SettingsView: View {
     @AppStorage("settings.selectedTab") private var selectedTab = SettingsTab.general.rawValue
     @State private var showRestartAlert = false
     @State private var supportedFormats = AudioFormatSupport.supportedExtensions.sorted()
+    @State private var rescanFailureMessage: String?
 
     var body: some View {
         TabView(selection: Binding(
@@ -40,6 +41,14 @@ struct SettingsView: View {
                 .tabItem { Label("关于", systemImage: "info.circle") }
         }
         .frame(width: 620, height: 560)
+        .alert("无法重新扫描", isPresented: Binding(
+            get: { rescanFailureMessage != nil },
+            set: { if !$0 { rescanFailureMessage = nil } }
+        )) {
+            Button("好") { rescanFailureMessage = nil }
+        } message: {
+            Text(rescanFailureMessage ?? "")
+        }
     }
 
     // MARK: - 通用
@@ -138,8 +147,15 @@ struct SettingsView: View {
             Section {
                 Toggle("包含隐藏文件与隐藏目录", isOn: Binding(get: { importer.includeHiddenFiles }, set: { importer.includeHiddenFiles = $0 }))
                 Button("重新扫描全部文件夹") {
+                    let available = folders.filter(\.exists)
+                    let unavailable = folders.filter { !$0.exists }
+                    if !unavailable.isEmpty {
+                        let names = unavailable.map(\.name).joined(separator: "、")
+                        rescanFailureMessage = String(localized: "「\(names)」不存在或未挂载。请检查网络卷或磁盘后重试。")
+                    }
+                    guard !available.isEmpty else { return }
                     Task {
-                        for folder in folders {
+                        for folder in available {
                             await importer.rescan(folder: folder)
                         }
                     }

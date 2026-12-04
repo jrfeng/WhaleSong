@@ -1,6 +1,100 @@
 {
   "sourceLanguage": "zh-Hans",
   "strings": {
+    "无法重新扫描": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot Rescan"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法重新掃描"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再スキャンできません"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneutes Scannen nicht möglich"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’analyser à nouveau"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede volver a escanear"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 스캔할 수 없음"
+          }
+        }
+      }
+    },
+    "「%@」不存在或未挂载。请检查网络卷或磁盘后重试。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” doesn’t exist or isn’t mounted. Check the network volume or disk and try again."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」不存在或未掛載。請檢查網路卷或磁碟後再試。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」が存在しないか、マウントされていません。ネットワークボリュームまたはディスクを確認してから再試行してください。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist nicht vorhanden oder nicht eingebunden. Überprüfe das Netzwerkvolume oder den Datenträger und versuche es erneut."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » n’existe pas ou n’est pas monté. Vérifiez le volume réseau ou le disque, puis réessayez."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» no existe o no está montado. Comprueba el volumen de red o el disco e inténtalo de nuevo."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@»이(가) 없거나 마운트되지 않았습니다. 네트워크 볼륨 또는 디스크를 확인한 후 다시 시도하세요."
+          }
+        }
+      }
+    },
     "播放选中歌曲": {
       "extractionState": "manual",
       "localizations": {

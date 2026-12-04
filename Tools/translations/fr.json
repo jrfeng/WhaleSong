@@ -268,7 +268,9 @@
     "静音": "Couper le son",
     "音乐文件夹": "Dossier de musique",
     "音频": "Audio",
-    "频谱样式": "Style du spectre"
+    "频谱样式": "Style du spectre",
+    "无法重新扫描": "Impossible d’analyser à nouveau",
+    "「%@」不存在或未挂载。请检查网络卷或磁盘后重试。": "« %@ » n’existe pas ou n’est pas monté. Vérifiez le volume réseau ou le disque, puis réessayez."
   },
   "plurals": {
     "%lld 声道": {
