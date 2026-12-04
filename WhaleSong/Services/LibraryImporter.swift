@@ -29,6 +29,7 @@ final class LibraryImporter {
     private var volumeObserverTokens: [NSObjectProtocol] = []
 
     private let context: ModelContext
+    private let statusScanner: LibraryStatusScanner
 
     /// 单次导入期间的临时状态
     private var importIndex: [String: PersistentIdentifier] = [:]
@@ -37,6 +38,7 @@ final class LibraryImporter {
 
     init(context: ModelContext, includeHiddenFiles: Bool = false) {
         self.context = context
+        self.statusScanner = LibraryStatusScanner(modelContainer: context.container)
         self.includeHiddenFiles = includeHiddenFiles
         installVolumeObservers()
         resolveVolumes()
@@ -381,35 +383,22 @@ final class LibraryImporter {
     }
 
     func refreshMissingStatus() async {
-        let tracks = (try? context.fetch(FetchDescriptor<Track>())) ?? []
-        let checks = tracks.map { track in
-            MissingStatusCheck(
-                uid: track.uid,
-                path: track.filePath,
-                skip: track.folder.map { $0.isNetworkVolume && !$0.isVolumeMounted } ?? false
-            )
-        }
+        // 先把主上下文的未保存改动落盘，后台 ModelActor 才能看到最新数据。
+        try? context.save()
+        let changes = (try? await statusScanner.scan()) ?? []
+        guard !changes.isEmpty else { return }
 
-        // 文件存在性检查可能有几千次系统调用，放到后台执行；主线程只负责写回变化。
-        let resolved = await Task.detached(priority: .utility) {
-            var result: [UUID: Bool] = [:]
-            for check in checks where !check.skip {
-                result[check.uid] = !FileManager.default.fileExists(atPath: check.path)
-            }
-            return result
-        }.value
-
+        let status = Dictionary(uniqueKeysWithValues: changes.map { ($0.uid, $0.isMissing) })
+        let ids = Array(status.keys)
+        let descriptor = FetchDescriptor<Track>(
+            predicate: #Predicate<Track> { ids.contains($0.uid) }
+        )
+        let tracks = (try? context.fetch(descriptor)) ?? []
         for track in tracks where track.modelContext != nil {
-            guard let missing = resolved[track.uid] else { continue }
+            guard let missing = status[track.uid] else { continue }
             track.isMissing = missing
         }
         try? context.save()
-    }
-
-    private struct MissingStatusCheck: Sendable {
-        let uid: UUID
-        let path: String
-        let skip: Bool
     }
 
     /// 弹出文件夹选择面板并导入
@@ -530,4 +519,32 @@ final class LibraryImporter {
     private func canonicalPath(_ path: String) -> String {
         URL(fileURLWithPath: path).resolvingSymlinksInPath().path
     }
+}
+
+
+/// 在独立 ModelContext 中检查全部曲目的文件存在性，避免主线程做全库 fetch 和文件 I/O。
+@ModelActor
+private actor LibraryStatusScanner {
+    func scan() throws -> [MissingStatusChange] {
+        modelContext.rollback()
+        var descriptor = FetchDescriptor<Track>()
+        descriptor.propertiesToFetch = [\.uid, \.filePath, \.isMissing, \.folder]
+        let tracks = try modelContext.fetch(descriptor)
+        var changes: [MissingStatusChange] = []
+        for track in tracks {
+            if let folder = track.folder, folder.isNetworkVolume, !folder.isVolumeMounted {
+                continue
+            }
+            let isMissing = !FileManager.default.fileExists(atPath: track.filePath)
+            if track.isMissing != isMissing {
+                changes.append(MissingStatusChange(uid: track.uid, isMissing: isMissing))
+            }
+        }
+        return changes
+    }
+}
+
+private struct MissingStatusChange: Sendable {
+    let uid: UUID
+    let isMissing: Bool
 }
