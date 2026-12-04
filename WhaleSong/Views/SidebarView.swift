@@ -161,16 +161,18 @@ struct SidebarView: View {
         panel.allowsMultipleSelection = false
         guard panel.runModal() == .OK, let url = panel.url else { return }
 
-        do {
-            let data = try Data(contentsOf: url)
-            let result = try PlaylistTransfer.importFavorites(data: data, context: context)
-            selection = .library(.favorites)
-            let name = String(localized: "我的收藏")
-            favoritesMessage = result.unmatched > 0
-                ? String(localized: "已导入「\(name)」：匹配 \(result.matched) 首，跳过 \(result.unmatched) 首")
-                : String(localized: "已导入「\(name)」：匹配 \(result.matched) 首")
-        } catch {
-            favoritesMessage = String(localized: "导入失败：\(error.localizedDescription)")
+        Task {
+            do {
+                let data = try Data(contentsOf: url)
+                let result = try await PlaylistTransfer.importFavorites(data: data, context: context)
+                selection = .library(.favorites)
+                let name = String(localized: "我的收藏")
+                favoritesMessage = result.unmatched > 0
+                    ? String(localized: "已导入「\(name)」：匹配 \(result.matched) 首，跳过 \(result.unmatched) 首")
+                    : String(localized: "已导入「\(name)」：匹配 \(result.matched) 首")
+            } catch {
+                favoritesMessage = String(localized: "导入失败：\(error.localizedDescription)")
+            }
         }
     }
 
@@ -348,15 +350,17 @@ struct SidebarView: View {
         panel.allowsMultipleSelection = false
         guard panel.runModal() == .OK, let url = panel.url else { return }
 
-        do {
-            let data = try Data(contentsOf: url)
-            let result = try PlaylistTransfer.importPlaylist(data: data, context: context)
-            selection = .playlist(result.playlist.uid)
-            transferMessage = result.unmatched > 0
-                ? String(localized: "已导入「\(result.playlist.name)」：匹配 \(result.matched) 首，跳过 \(result.unmatched) 首")
-                : String(localized: "已导入「\(result.playlist.name)」：匹配 \(result.matched) 首")
-        } catch {
-            transferMessage = String(localized: "导入失败：\(error.localizedDescription)")
+        Task {
+            do {
+                let data = try Data(contentsOf: url)
+                let result = try await PlaylistTransfer.importPlaylist(data: data, context: context)
+                selection = .playlist(result.playlist.uid)
+                transferMessage = result.unmatched > 0
+                    ? String(localized: "已导入「\(result.playlist.name)」：匹配 \(result.matched) 首，跳过 \(result.unmatched) 首")
+                    : String(localized: "已导入「\(result.playlist.name)」：匹配 \(result.matched) 首")
+            } catch {
+                transferMessage = String(localized: "导入失败：\(error.localizedDescription)")
+            }
         }
     }
 

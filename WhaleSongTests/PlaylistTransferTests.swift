@@ -49,7 +49,7 @@ final class PlaylistTransferTests: XCTestCase {
         XCTAssertEqual(entries.first?["filePath"] as? String, "/tmp/qingtian.mp3")
     }
 
-    func testImportMatchesByPathAndCountsUnmatched() throws {
+    func testImportMatchesByPathAndCountsUnmatched() async throws {
         let track = insertTrack("晴天", path: "/tmp/qingtian.mp3")
         let archive = PlaylistTransfer.Archive(
             format: PlaylistTransfer.formatIdentifier,
@@ -62,14 +62,14 @@ final class PlaylistTransferTests: XCTestCase {
             ]
         )
 
-        let result = try PlaylistTransfer.importPlaylist(data: try encode(archive), context: context)
+        let result = try await PlaylistTransfer.importPlaylist(data: try encode(archive), context: context)
         XCTAssertEqual(result.playlist.name, "导入的歌单")
         XCTAssertEqual(result.matched, 1)
         XCTAssertEqual(result.unmatched, 1)
         XCTAssertEqual(result.playlist.trackIDs, [track.uid])
     }
 
-    func testImportMatchesByFileNameWhenPathDiffers() throws {
+    func testImportMatchesByFileNameWhenPathDiffers() async throws {
         let track = insertTrack("晴天", path: "/Users/a/Music/qingtian.mp3")
         let archive = PlaylistTransfer.Archive(
             format: PlaylistTransfer.formatIdentifier,
@@ -81,12 +81,12 @@ final class PlaylistTransferTests: XCTestCase {
             ]
         )
 
-        let result = try PlaylistTransfer.importPlaylist(data: try encode(archive), context: context)
+        let result = try await PlaylistTransfer.importPlaylist(data: try encode(archive), context: context)
         XCTAssertEqual(result.matched, 1)
         XCTAssertEqual(result.playlist.trackIDs, [track.uid])
     }
 
-    func testImportDuplicateNameGetsSuffix() throws {
+    func testImportDuplicateNameGetsSuffix() async throws {
         _ = try! LibraryActions.createPlaylist(name: "收藏夹", context: context)
         let archive = PlaylistTransfer.Archive(
             format: PlaylistTransfer.formatIdentifier,
@@ -96,12 +96,12 @@ final class PlaylistTransferTests: XCTestCase {
             tracks: []
         )
 
-        let result = try PlaylistTransfer.importPlaylist(data: try encode(archive), context: context)
+        let result = try await PlaylistTransfer.importPlaylist(data: try encode(archive), context: context)
         XCTAssertEqual(result.playlist.name, "收藏夹 2")
         XCTAssertEqual(result.matched, 0)
     }
 
-    func testImportRejectsInvalidFormat() throws {
+    func testImportRejectsInvalidFormat() async throws {
         let archive = PlaylistTransfer.Archive(
             format: "SomeOtherApp",
             version: 1,
@@ -109,15 +109,18 @@ final class PlaylistTransferTests: XCTestCase {
             exportedAt: .now,
             tracks: []
         )
-        XCTAssertThrowsError(try PlaylistTransfer.importPlaylist(data: try encode(archive), context: context))
+        do {
+            _ = try await PlaylistTransfer.importPlaylist(data: try encode(archive), context: context)
+            XCTFail("应拒绝无效格式")
+        } catch {}
     }
 
-    func testImportFavoritesMarksMatchedTracksWithoutCreatingPlaylist() throws {
+    func testImportFavoritesMarksMatchedTracksWithoutCreatingPlaylist() async throws {
         let t1 = insertTrack("晴天", path: "/tmp/qingtian.mp3")
         let t2 = insertTrack("七里香", path: "/tmp/qilixiang.mp3")
         let data = try PlaylistTransfer.exportData(name: "我的收藏", tracks: [t1, t2])
 
-        let result = try PlaylistTransfer.importFavorites(data: data, context: context)
+        let result = try await PlaylistTransfer.importFavorites(data: data, context: context)
 
         XCTAssertEqual(result.matched, 2)
         XCTAssertEqual(result.unmatched, 0)

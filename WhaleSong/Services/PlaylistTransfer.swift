@@ -7,7 +7,7 @@ enum PlaylistTransfer {
     static let formatIdentifier = "WhaleSongPlaylist"
     static let currentVersion = 1
 
-    struct Archive: Codable {
+    struct Archive: Codable, Sendable {
         var format: String
         var version: Int
         var name: String
@@ -15,7 +15,7 @@ enum PlaylistTransfer {
         var tracks: [Entry]
     }
 
-    struct Entry: Codable {
+    struct Entry: Codable, Sendable {
         var title: String
         var artist: String
         var album: String
@@ -76,32 +76,40 @@ enum PlaylistTransfer {
     // MARK: - 导入
 
     @MainActor
-    static func importPlaylist(data: Data, context: ModelContext) throws -> ImportResult {
+    static func importPlaylist(data: Data, context: ModelContext) async throws -> ImportResult {
         let archive = try decodeArchive(data)
-        let matchedTracks = matchTracks(in: archive, context: context)
+        if context.hasChanges { try? context.save() }
+        let matcher = PlaylistTrackMatcher(modelContainer: context.container)
+        let matchedIDs = try await matcher.match(archive)
 
         let playlist = try LibraryActions.createPlaylist(
             name: uniqueName(archive.name, context: context),
-            trackIDs: matchedTracks.map(\.uid),
+            trackIDs: matchedIDs,
             context: context
         )
         return ImportResult(
             playlist: playlist,
-            matched: matchedTracks.count,
-            unmatched: archive.tracks.count - matchedTracks.count
+            matched: matchedIDs.count,
+            unmatched: archive.tracks.count - matchedIDs.count
         )
     }
 
     @MainActor
-    static func importFavorites(data: Data, context: ModelContext) throws -> FavoritesImportResult {
+    static func importFavorites(data: Data, context: ModelContext) async throws -> FavoritesImportResult {
         let archive = try decodeArchive(data)
-        let matchedTracks = matchTracks(in: archive, context: context)
+        if context.hasChanges { try? context.save() }
+        let matcher = PlaylistTrackMatcher(modelContainer: context.container)
+        let matchedIDs = try await matcher.match(archive)
+        let idSet = Set(matchedIDs)
+        let matchedTracks = (try? context.fetch(FetchDescriptor<Track>(
+            predicate: #Predicate<Track> { idSet.contains($0.uid) }
+        ))) ?? []
         for track in matchedTracks { track.isFavorite = true }
         try? context.save()
         return FavoritesImportResult(
             name: archive.name,
-            matched: matchedTracks.count,
-            unmatched: archive.tracks.count - matchedTracks.count
+            matched: matchedIDs.count,
+            unmatched: archive.tracks.count - matchedIDs.count
         )
     }
 
@@ -115,38 +123,11 @@ enum PlaylistTransfer {
         return archive
     }
 
-    @MainActor
-    private static func matchTracks(in archive: Archive, context: ModelContext) -> [Track] {
-        let allTracks = (try? context.fetch(FetchDescriptor<Track>())) ?? []
-        var byPath: [String: Track] = [:]
-        var byName: [String: [Track]] = [:]
-        var byMetadata: [String: [Track]] = [:]
-        for track in allTracks {
-            byPath[canonicalPath(track.filePath)] = track
-            byName[track.fileName, default: []].append(track)
-            byMetadata[metadataKey(title: track.title, artist: track.artist, album: track.album), default: []].append(track)
-        }
-
-        var matched: [Track] = []
-        var seen: Set<UUID> = []
-        for entry in archive.tracks {
-            let match = byPath[canonicalPath(entry.filePath)]
-                ?? byName[entry.fileName]?.first
-                ?? byMetadata[metadataKey(title: entry.title, artist: entry.artist, album: entry.album)]?.first
-            if let match, seen.insert(match.uid).inserted {
-                matched.append(match)
-            }
-        }
-        return matched
-    }
-
-    // MARK: - 辅助
-
-    private static func canonicalPath(_ path: String) -> String {
+    nonisolated fileprivate static func canonicalPath(_ path: String) -> String {
         URL(fileURLWithPath: path).standardizedFileURL.path
     }
 
-    private static func metadataKey(title: String, artist: String, album: String) -> String {
+    nonisolated fileprivate static func metadataKey(title: String, artist: String, album: String) -> String {
         [title, artist, album].joined(separator: "\u{1F}")
     }
 
@@ -158,5 +139,35 @@ enum PlaylistTransfer {
         var index = 2
         while existing.contains("\(name) \(index)") { index += 1 }
         return "\(name) \(index)"
+    }
+}
+
+
+@ModelActor
+private actor PlaylistTrackMatcher {
+    func match(_ archive: PlaylistTransfer.Archive) throws -> [UUID] {
+        var descriptor = FetchDescriptor<Track>()
+        descriptor.propertiesToFetch = [\.uid, \.filePath, \.title, \.artist, \.album]
+        let allTracks = try modelContext.fetch(descriptor)
+        var byPath: [String: Track] = [:]
+        var byName: [String: [Track]] = [:]
+        var byMetadata: [String: [Track]] = [:]
+        for track in allTracks {
+            byPath[PlaylistTransfer.canonicalPath(track.filePath)] = track
+            byName[track.fileName, default: []].append(track)
+            byMetadata[PlaylistTransfer.metadataKey(title: track.title, artist: track.artist, album: track.album), default: []].append(track)
+        }
+
+        var matchedIDs: [UUID] = []
+        var seen: Set<UUID> = []
+        for entry in archive.tracks {
+            let match = byPath[PlaylistTransfer.canonicalPath(entry.filePath)]
+                ?? byName[entry.fileName]?.first
+                ?? byMetadata[PlaylistTransfer.metadataKey(title: entry.title, artist: entry.artist, album: entry.album)]?.first
+            if let match, seen.insert(match.uid).inserted {
+                matchedIDs.append(match.uid)
+            }
+        }
+        return matchedIDs
     }
 }
