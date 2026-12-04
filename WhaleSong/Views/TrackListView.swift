@@ -265,11 +265,13 @@ struct TrackListView: View {
                             guard let index = visibleTracks.firstIndex(where: { $0.uid == track.uid }) else { return }
                             player.play(list: visibleTracks, startAt: index)
                         }
+                        .disabled(track.isMissing)
                         Button("下一首播放") { player.playNext(track) }
+                            .disabled(track.isMissing)
                         Button("播放选中歌曲") {
-                            let targets = selectedIDs.contains(track.uid) ? selectedTracks : [track]
-                            player.play(list: targets, startAt: 0)
+                            player.play(list: playableContextTargets(for: track), startAt: 0)
                         }
+                        .disabled(playableContextTargets(for: track).isEmpty)
                         Menu("加入歌单") {
                             let targets = contextTargets(for: track)
                             ForEach(playlists) { playlist in
@@ -296,6 +298,7 @@ struct TrackListView: View {
                                 LibraryActions.repairMetadata(targets, context: context)
                             )
                         }
+                        .disabled(track.isMissing)
                         Divider()
                         Button("显示文件信息") {
                             fileInfoSelection.trackID = track.uid
@@ -304,6 +307,7 @@ struct TrackListView: View {
                         Button("在访达中显示") {
                             NSWorkspace.shared.selectFile(track.filePath, inFileViewerRootedAtPath: "")
                         }
+                        .disabled(track.isMissing)
                         if currentPlaylist != nil {
                             Button("从当前歌单移除") {
                                 guard let playlist = currentPlaylist else { return }
@@ -616,6 +620,10 @@ struct TrackListView: View {
 
     private func contextTargets(for track: Track) -> [Track] {
         selectedIDs.contains(track.uid) ? selectedTracks : [track]
+    }
+
+    private func playableContextTargets(for track: Track) -> [Track] {
+        contextTargets(for: track).filter { !$0.isMissing }
     }
 
     private var effectiveNewPlaylistName: String {
