@@ -326,16 +326,10 @@ final class LibraryImporter {
         }
         await flushPendingTracks(&pending, folder: folder)
 
-        // 文件回来后也要把丢失状态清掉；网络卷暂时离线不算丢失。
-        for track in folder.tracks {
-            if track.exists {
-                track.isMissing = false
-            } else if folder.isNetworkVolume && !folder.isVolumeMounted {
-                continue
-            } else {
-                track.isMissing = true
-            }
-        }
+        // 文件回来后也要把丢失状态清掉；文件检查放到后台 actor。
+        if context.hasChanges { try? context.save() }
+        let changes = (try? await statusScanner.scan(folderID: folder.uid)) ?? []
+        applyMissingChanges(changes)
 
         folder.lastScanAt = .now
         try? context.save()
@@ -372,8 +366,11 @@ final class LibraryImporter {
         // 先把主上下文的未保存改动落盘，后台 ModelActor 才能看到最新数据。
         if context.hasChanges { try? context.save() }
         let changes = (try? await statusScanner.scan()) ?? []
-        guard !changes.isEmpty else { return }
+        applyMissingChanges(changes)
+    }
 
+    private func applyMissingChanges(_ changes: [MissingStatusChange]) {
+        guard !changes.isEmpty else { return }
         let status = Dictionary(uniqueKeysWithValues: changes.map { ($0.uid, $0.isMissing) })
         let ids = Array(status.keys)
         let descriptor = FetchDescriptor<Track>(
@@ -597,9 +594,16 @@ final class LibraryImporter {
 /// 在独立 ModelContext 中检查全部曲目的文件存在性，避免主线程做全库 fetch 和文件 I/O。
 @ModelActor
 private actor LibraryStatusScanner {
-    func scan() throws -> [MissingStatusChange] {
+    func scan(folderID: UUID? = nil) throws -> [MissingStatusChange] {
         modelContext.rollback()
-        var descriptor = FetchDescriptor<Track>()
+        var descriptor: FetchDescriptor<Track>
+        if let folderID {
+            descriptor = FetchDescriptor<Track>(
+                predicate: #Predicate<Track> { $0.folder?.uid == folderID }
+            )
+        } else {
+            descriptor = FetchDescriptor<Track>()
+        }
         descriptor.propertiesToFetch = [\.uid, \.filePath, \.isMissing, \.folder]
         let tracks = try modelContext.fetch(descriptor)
         var changes: [MissingStatusChange] = []
