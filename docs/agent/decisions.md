@@ -176,6 +176,12 @@
 - 选择记在 `LibraryFolder.includesSubfolders`（默认 true），重新扫描沿用同一选择。
 - 用 `NSAlert` + accessory view 直接在 `LibraryImporter` 里询问，因为导入入口有工具栏、菜单、拖拽三处。
 
+### 35. 列表暂不分页
+- 当前资料库规模下，不优先做「全部曲目」/歌单分页。
+- 分页不是只改 `List`：还会牵涉搜索下推、本地化排序一致性、跨页选中、播放全部/随机播放的完整列表语义、offset 分页在增删时的重复/漏项。
+- 若未来要做，先按 [performance.md](performance.md) 的列表分页方案评估，使用游标分页、数据库 predicate 和轻量 DTO，不要只做 UI 分页。
+- 当前仍保留全量 `@Query` 的「全部曲目」/歌单页，属于已知剩余项。
+
 ## 二、被否决 / 已撤销的方向（不要再提）
 
 | 方向 | 原因 |

@@ -13,6 +13,7 @@
 6. [docs/agent/testing.md](docs/agent/testing.md) —— 测试套件地图
 7. [docs/agent/localization.md](docs/agent/localization.md) —— 本地化：String Catalog、写作规则、校验
 8. [docs/agent/decisions.md](docs/agent/decisions.md) —— 已定的设计决策与被否决的方向（避免重复踩坑）
+9. [docs/agent/performance.md](docs/agent/performance.md) —— 主线程、SwiftData 查询/写入、导入与列表性能边界
 
 ## 2. 项目一句话
 
@@ -77,6 +78,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 - [ ] 没有引入全局 `.animation` / 根视图固定尺寸（会复现侧栏抖动）
 - [ ] 用户可见文案走 `String(localized:)`，并更新 `Localizable.xcstrings`
 - [ ] 只提交本次改动，不夹带无关文件（例如别人正在改的 `InfoPlist.xcstrings`）
+- [ ] 数据读取/导入/列表性能改动是否符合 [performance.md](docs/agent/performance.md)
 - [ ] 发版时 `Info.plist` 与两份 README 的 `version` 徽章已同步更新
 
 ## 6. 目录速查
