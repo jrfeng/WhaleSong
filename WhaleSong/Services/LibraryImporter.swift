@@ -28,6 +28,9 @@ final class LibraryImporter {
     private var cancelRequested = false
     private var volumeObserverTokens: [NSObjectProtocol] = []
 
+    /// 导入过程中定期落盘的批次；太小会频繁 fsync，太大则崩溃时丢失更多进度。
+    private static let importSaveBatchSize = 100
+
     private let context: ModelContext
     private let statusScanner: LibraryStatusScanner
 
@@ -272,7 +275,7 @@ final class LibraryImporter {
                 progress.added += 1
             }
 
-            if progress.scanned % 40 == 0 {
+            if progress.scanned % Self.importSaveBatchSize == 0 {
                 try? context.save()
             }
         }
@@ -339,7 +342,7 @@ final class LibraryImporter {
             pathIndex[key] = track
             added += 1
             progress.added += 1
-            if progress.scanned % 40 == 0 { try? context.save() }
+            if progress.scanned % Self.importSaveBatchSize == 0 { try? context.save() }
         }
 
         // 文件回来后也要把丢失状态清掉；网络卷暂时离线不算丢失。
@@ -384,7 +387,7 @@ final class LibraryImporter {
 
     func refreshMissingStatus() async {
         // 先把主上下文的未保存改动落盘，后台 ModelActor 才能看到最新数据。
-        try? context.save()
+        if context.hasChanges { try? context.save() }
         let changes = (try? await statusScanner.scan()) ?? []
         guard !changes.isEmpty else { return }
 
