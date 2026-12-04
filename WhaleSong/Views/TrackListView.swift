@@ -486,10 +486,6 @@ struct TrackListView: View {
 
                 Divider()
 
-                Button(action: { importer.presentOpenPanel() }) {
-                    Label("导入音乐文件夹…", systemImage: "folder.badge.plus")
-                }
-
                 Button(action: { importer.refreshMissingStatus() }) {
                     Label("刷新丢失状态", systemImage: "arrow.clockwise")
                 }
