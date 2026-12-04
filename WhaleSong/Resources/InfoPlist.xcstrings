@@ -46,6 +46,12 @@
             "state": "translated",
             "value": "Whale Song"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whale Song"
+          }
         }
       }
     },
@@ -90,6 +96,12 @@
           }
         },
         "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whale Song"
+          }
+        },
+        "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "Whale Song"
@@ -142,6 +154,12 @@
             "state": "translated",
             "value": "Se usa para determinar si un dispositivo de audio Bluetooth es un auricular o un altavoz, de modo que la reproducción se pause al desconectar los auriculares."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth 오디오 기기가 헤드폰인지 스피커인지 판별하여 헤드폰 연결이 끊길 때 재생을 일시 정지하는 데 사용합니다."
+          }
         }
       }
     },
@@ -188,6 +206,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un reproductor de música local"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로컬 음악 플레이어"
           }
         }
       }

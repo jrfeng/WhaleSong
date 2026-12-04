@@ -39,6 +39,12 @@
             "state": "translated",
             "value": "Reproducir canciones seleccionadas"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 곡 재생"
+          }
         }
       }
     },
@@ -79,6 +85,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La lista procede de AVFoundation y se actualiza automáticamente tras una actualización del sistema."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목록은 시스템 AVFoundation에서 가져오며 시스템 업데이트 후 자동으로 갱신됩니다."
           }
         }
       }
@@ -121,6 +133,12 @@
             "state": "translated",
             "value": "Actualizar"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새로고침"
+          }
         }
       }
     },
@@ -161,6 +179,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Formatos de audio compatibles"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지원되는 오디오 형식"
           }
         }
       }
@@ -203,6 +227,12 @@
             "state": "translated",
             "value": "Importar lista de reproducción"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생목록 가져오기"
+          }
         }
       }
     },
@@ -243,6 +273,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ninguno"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "없음"
           }
         }
       }
@@ -285,6 +321,12 @@
             "state": "translated",
             "value": "Sin título en los metadatos"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메타데이터 제목 없음"
+          }
         }
       }
     },
@@ -325,6 +367,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Título de los metadatos"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메타데이터 제목"
           }
         }
       }
@@ -367,6 +415,12 @@
             "state": "translated",
             "value": "Nombre del archivo"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일 이름"
+          }
         }
       }
     },
@@ -407,6 +461,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "El archivo no existe o no se puede leer"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일이 없거나 읽을 수 없습니다"
           }
         }
       }
@@ -449,6 +509,12 @@
             "state": "translated",
             "value": "Error al leer"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "읽기 실패"
+          }
         }
       }
     },
@@ -489,6 +555,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Volver a cargar el título de los metadatos"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메타데이터 제목 다시 읽기"
           }
         }
       }
@@ -531,6 +603,12 @@
             "state": "translated",
             "value": "Título del nombre del archivo"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일 이름 제목"
+          }
         }
       }
     },
@@ -571,6 +649,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Usar"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용"
           }
         }
       }
@@ -613,6 +697,12 @@
             "state": "translated",
             "value": "Leyendo…"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "읽는 중…"
+          }
         }
       }
     },
@@ -653,6 +743,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Título de la canción"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "곡 제목"
           }
         }
       }
@@ -695,6 +791,12 @@
             "state": "translated",
             "value": "Título en los metadatos"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메타데이터의 제목"
+          }
         }
       }
     },
@@ -735,6 +837,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Usar el nombre del archivo como título"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일 이름을 제목으로 사용"
           }
         }
       }
@@ -777,6 +885,12 @@
             "state": "translated",
             "value": "No se encontró ningún título en los metadatos."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메타데이터에서 제목을 찾을 수 없습니다."
+          }
         }
       }
     },
@@ -817,6 +931,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reparar los metadatos corruptos de la canción actual"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 곡의 깨진 메타데이터 복구"
           }
         }
       }
@@ -859,6 +979,12 @@
             "state": "translated",
             "value": "Reparar metadatos de la canción"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "곡 메타데이터 복구"
+          }
         }
       }
     },
@@ -899,6 +1025,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Se repararon los metadatos de %lld canciones."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld곡의 메타데이터를 복구했습니다."
           }
         }
       }
@@ -941,6 +1073,12 @@
             "state": "translated",
             "value": "No se encontraron metadatos corruptos reparables."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복구할 수 있는 깨진 메타데이터가 없습니다."
+          }
         }
       }
     },
@@ -981,6 +1119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Atrás"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "뒤로"
           }
         }
       }
@@ -1023,6 +1167,12 @@
             "state": "translated",
             "value": "Volver a álbumes"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앨범으로 돌아가기"
+          }
         }
       }
     },
@@ -1063,6 +1213,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Volver a artistas"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아티스트로 돌아가기"
           }
         }
       }
@@ -1105,6 +1261,12 @@
             "state": "translated",
             "value": "Buscar álbumes"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앨범 검색"
+          }
         }
       }
     },
@@ -1145,6 +1307,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscar artistas"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아티스트 검색"
           }
         }
       }
@@ -1187,6 +1355,12 @@
             "state": "translated",
             "value": "El volumen que contiene «%@» no está montado y no está disponible temporalmente"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@»이(가) 있는 볼륨이 마운트되지 않아 일시적으로 접근할 수 없습니다"
+          }
         }
       }
     },
@@ -1227,6 +1401,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comprobar de nuevo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 확인"
           }
         }
       }
@@ -1269,6 +1449,12 @@
             "state": "translated",
             "value": "Pausar al desconectar los auriculares"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "헤드폰 연결이 끊기면 일시 정지"
+          }
         }
       }
     },
@@ -1309,6 +1495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Auriculares"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "헤드폰"
           }
         }
       }
@@ -1351,6 +1543,12 @@
             "state": "translated",
             "value": "Solo detecta la desconexión de auriculares de 3,5 mm y de auriculares Bluetooth; los altavoces Bluetooth no lo activan. La detección se detiene al desactivar esta opción."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3.5mm 헤드폰 분리와 Bluetooth 헤드셋 연결 해제만 감지합니다. Bluetooth 스피커는 감지하지 않습니다. 끄면 더 이상 감지하지 않습니다."
+          }
         }
       }
     },
@@ -1388,6 +1586,12 @@
           }
         },
         "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        },
+        "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ · %@"
@@ -1433,6 +1637,12 @@
             "state": "translated",
             "value": "Una lista de reproducción eliminada no se puede recuperar. ¿Eliminar la lista «%@»?"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제한 재생목록은 복구할 수 없습니다. «%@» 재생목록을 삭제할까요?"
+          }
         }
       }
     },
@@ -1473,6 +1683,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Canción no encontrada"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "곡을 찾을 수 없음"
           }
         }
       }
@@ -1515,6 +1731,12 @@
             "state": "translated",
             "value": "Es posible que esta canción se haya eliminado de la biblioteca."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 곡은 보관함에서 제거되었을 수 있습니다."
+          }
         }
       }
     },
@@ -1555,6 +1777,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ocultar cola"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 대기열 가리기"
           }
         }
       }
@@ -1597,6 +1825,12 @@
             "state": "translated",
             "value": "Fecha de modificación"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수정일"
+          }
         }
       }
     },
@@ -1637,6 +1871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fecha de creación"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "생성일"
           }
         }
       }
@@ -1679,6 +1919,12 @@
             "state": "translated",
             "value": "Archivo"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일"
+          }
         }
       }
     },
@@ -1719,6 +1965,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "El archivo no existe o se ha movido"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일이 없거나 이동되었습니다"
           }
         }
       }
@@ -1761,6 +2013,12 @@
             "state": "translated",
             "value": "Información del archivo"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일 정보"
+          }
         }
       }
     },
@@ -1801,6 +2059,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tamaño del archivo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일 크기"
           }
         }
       }
@@ -1843,6 +2107,12 @@
             "state": "translated",
             "value": "Tasa de bits"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "비트레이트"
+          }
         }
       }
     },
@@ -1883,6 +2153,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Añadido a la biblioteca"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보관함에 추가됨"
           }
         }
       }
@@ -1925,6 +2201,12 @@
             "state": "translated",
             "value": "Ruta"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "경로"
+          }
         }
       }
     },
@@ -1965,6 +2247,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Localizar"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "찾기"
           }
         }
       }
@@ -2007,6 +2295,12 @@
             "state": "translated",
             "value": "Localizar la reproducción actual"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 재생 중인 곡 찾기"
+          }
         }
       }
     },
@@ -2047,6 +2341,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reproducir a continuación"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음에 재생"
           }
         }
       }
@@ -2089,6 +2389,12 @@
             "state": "translated",
             "value": "Orden predeterminado"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본 순서"
+          }
         }
       }
     },
@@ -2129,6 +2435,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Marcador de carátula"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앨범 아트 자리표시자"
           }
         }
       }
@@ -2171,6 +2483,12 @@
             "state": "translated",
             "value": "Sin carátula"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앨범 아트 없음"
+          }
         }
       }
     },
@@ -2211,6 +2529,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Las canciones sin carátula integrada usan el marcador seleccionado. El modo Inicial usa la primera letra del título de la canción."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내장 앨범 아트가 없는 곡에는 선택한 자리표시자를 사용합니다. 이니셜 모드는 곡 제목의 첫 글자를 사용합니다."
           }
         }
       }
@@ -2253,6 +2577,12 @@
             "state": "translated",
             "value": "Vista previa"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "미리보기"
+          }
         }
       }
     },
@@ -2293,6 +2623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inicial + Degradado"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이니셜 + 그라데이션"
           }
         }
       }
@@ -2335,6 +2671,12 @@
             "state": "translated",
             "value": "Imagen predeterminada"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본 이미지"
+          }
         }
       }
     },
@@ -2372,6 +2714,12 @@
           }
         },
         "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · "
+          }
+        },
+        "ko": {
           "stringUnit": {
             "state": "translated",
             "value": " · "
@@ -2417,6 +2765,12 @@
             "state": "translated",
             "value": "· Haz doble clic en una canción para reproducir la lista actual."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· 곡을 이중 클릭하면 현재 목록을 재생합니다."
+          }
         }
       }
     },
@@ -2457,6 +2811,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "· Haz clic derecho en una canción para marcarla como favorita, añadirla a una lista, mostrarla en el Finder o eliminarla."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· 곡을 오른쪽 클릭하면 즐겨찾기에 추가하거나 재생목록에 추가하고, Finder에서 보거나 삭제할 수 있습니다."
           }
         }
       }
@@ -2499,6 +2859,12 @@
             "state": "translated",
             "value": "· Arrastra una carpeta de música a la ventana para importarla (se analizan las subcarpetas)."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· 음악 폴더를 윈도우로 드래그하면 가져올 수 있습니다(하위 폴더도 스캔)."
+          }
         }
       }
     },
@@ -2540,6 +2906,12 @@
             "state": "translated",
             "value": "· Compatible con mp3 / m4a / aac / flac / alac / wav / aiff / caf / mp4 y otros formatos que AVFoundation pueda decodificar."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· mp3 / m4a / aac / flac / alac / wav / aiff / caf / mp4 등 AVFoundation에서 디코딩할 수 있는 형식을 지원합니다."
+          }
         }
       }
     },
@@ -2580,6 +2952,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "· Haz clic en la carátula de la barra del reproductor para abrir la reproducción; ciérrala con el botón superior o Esc."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· 플레이어 바의 앨범 아트를 클릭하면 재생 화면이 열립니다. 상단 중앙의 버튼 또는 Esc로 닫습니다."
           }
         }
       }
@@ -2690,6 +3068,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld canales"
+                }
+              }
+            }
+          }
+        },
+        "ko": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld채널"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld채널"
                 }
               }
             }
@@ -2807,6 +3203,24 @@
               }
             }
           }
+        },
+        "ko": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld회"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld회"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2920,6 +3334,24 @@
               }
             }
           }
+        },
+        "ko": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld곡"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld곡"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2957,6 +3389,12 @@
           }
         },
         "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld"
+          }
+        },
+        "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld/%lld"
@@ -3002,6 +3440,12 @@
             "state": "translated",
             "value": "AVAudioSession solo está disponible en iOS, por lo que esta app usa Core Audio para supervisar el dispositivo de salida y la actividad de audio de otros procesos, y así ofrecer el mismo comportamiento de pausa/reanudación ante interrupciones."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AVAudioSession은 iOS에서만 사용할 수 있으므로, 이 앱은 Core Audio로 출력 장치와 다른 프로세스의 오디오 활동을 모니터링하여 동일한 중단 시 일시 정지/재개 동작을 구현합니다."
+          }
         }
       }
     },
@@ -3042,6 +3486,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Archivo de iCloud"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 파일"
           }
         }
       }
@@ -3084,6 +3534,12 @@
             "state": "translated",
             "value": "Descargado de iCloud"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud에서 다운로드됨"
+          }
         }
       }
     },
@@ -3124,6 +3580,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reproductor de música local para macOS"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS용 로컬 음악 플레이어"
           }
         }
       }
@@ -3172,6 +3634,12 @@
             "state": "translated",
             "value": "Álbumes"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앨범"
+          }
         }
       }
     },
@@ -3219,6 +3687,12 @@
             "state": "translated",
             "value": "Artistas"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아티스트"
+          }
         }
       }
     },
@@ -3256,6 +3730,12 @@
           }
         },
         "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whale Song"
+          }
+        },
+        "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "Whale Song"
@@ -3301,6 +3781,12 @@
             "state": "translated",
             "value": "Importar subcarpetas"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하위 폴더도 가져오기"
+          }
         }
       }
     },
@@ -3341,6 +3827,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anterior"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전"
           }
         }
       }
@@ -3383,6 +3875,12 @@
             "state": "translated",
             "value": "Siguiente"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음"
+          }
         }
       }
     },
@@ -3423,6 +3921,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sin repetición"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "반복 안 함"
           }
         }
       }
@@ -3465,6 +3969,12 @@
             "state": "translated",
             "value": "No es un archivo JSON de lista de reproducción de Whale Song válido."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "올바른 Whale Song 재생목록 JSON 파일이 아닙니다."
+          }
         }
       }
     },
@@ -3505,6 +4015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Álbum"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앨범"
           }
         }
       }
@@ -3547,6 +4063,12 @@
             "state": "translated",
             "value": "Es posible que las canciones de este álbum se hayan movido o eliminado. Consulta «Todas las canciones» para ver más música."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 앨범의 곡이 이동되었거나 삭제되었을 수 있습니다. «모든 곡»에서 다른 음악을 확인하세요."
+          }
         }
       }
     },
@@ -3587,6 +4109,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Archivos faltantes"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "없는 파일"
           }
         }
       }
@@ -3629,6 +4157,12 @@
             "state": "translated",
             "value": "También puedes hacer clic derecho en la pantalla de reproducción para cambiar el estilo del espectro."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 화면에서 오른쪽 클릭으로 스펙트럼 스타일을 변경할 수도 있습니다."
+          }
         }
       }
     },
@@ -3669,6 +4203,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Importar solo la carpeta actual"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 폴더만 가져오기"
           }
         }
       }
@@ -3711,6 +4251,12 @@
             "state": "translated",
             "value": "Importar una lista de reproducción desde un archivo JSON"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JSON 파일에서 재생목록 가져오기"
+          }
         }
       }
     },
@@ -3751,6 +4297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elige una lista en «Mi música» o en una lista de reproducción."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«내 음악» 또는 재생목록에서 표시할 목록을 선택하세요."
           }
         }
       }
@@ -3793,6 +4345,12 @@
             "state": "translated",
             "value": "Quitar de la lista de reproducción"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생목록에서 제거"
+          }
         }
       }
     },
@@ -3834,6 +4392,12 @@
             "state": "translated",
             "value": "Quitar de la cola"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 대기열에서 제거"
+          }
         }
       }
     },
@@ -3874,6 +4438,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eliminar de la biblioteca"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보관함에서 삭제"
           }
         }
       }
@@ -3988,6 +4558,24 @@
               }
             }
           }
+        },
+        "ko": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "보관함에서 %lld곡을 삭제할까요?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "보관함에서 %lld곡을 삭제할까요?"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -4028,6 +4616,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eliminar de la biblioteca…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보관함에서 삭제…"
           }
         }
       }
@@ -4070,6 +4664,12 @@
             "state": "translated",
             "value": "Eliminar de la biblioteca…"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보관함에서 제거…"
+          }
         }
       }
     },
@@ -4110,6 +4710,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eliminar carpeta de la biblioteca"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보관함에서 폴더 제거"
           }
         }
       }
@@ -4152,6 +4758,12 @@
             "state": "translated",
             "value": "Sugerencias"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "도움말"
+          }
         }
       }
     },
@@ -4192,6 +4804,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Guardar"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장"
           }
         }
       }
@@ -4234,6 +4852,12 @@
             "state": "translated",
             "value": "Todas las canciones"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 곡"
+          }
         }
       }
     },
@@ -4274,6 +4898,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Acerca de"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정보"
           }
         }
       }
@@ -4316,6 +4946,12 @@
             "state": "translated",
             "value": "Cerrar"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "닫기"
+          }
         }
       }
     },
@@ -4356,6 +4992,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cerrar la reproducción"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 화면 닫기"
           }
         }
       }
@@ -4398,6 +5040,12 @@
             "state": "translated",
             "value": "Pausar cuando otras apps reproduzcan audio"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 앱이 오디오를 재생하면 일시 정지"
+          }
         }
       }
     },
@@ -4438,6 +5086,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Otra app está reproduciendo audio"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 앱이 오디오를 재생 중"
           }
         }
       }
@@ -4480,6 +5134,12 @@
             "state": "translated",
             "value": "Más reproducidas"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가장 많이 재생"
+          }
         }
       }
     },
@@ -4520,6 +5180,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Añadidos recientemente"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최근 추가된 항목"
           }
         }
       }
@@ -4562,6 +5228,12 @@
             "state": "translated",
             "value": "Cambiar el modo de repetición"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "반복 모드 전환"
+          }
         }
       }
     },
@@ -4602,6 +5274,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Repetir todo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전체 반복"
           }
         }
       }
@@ -4644,6 +5322,12 @@
             "state": "translated",
             "value": "Crear"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "생성"
+          }
         }
       }
     },
@@ -4684,6 +5368,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Crear una lista de reproducción"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 재생목록 생성"
           }
         }
       }
@@ -4726,6 +5416,12 @@
             "state": "translated",
             "value": "Eliminar"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제"
+          }
         }
       }
     },
@@ -4766,6 +5462,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eliminar lista de reproducción"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생목록 삭제"
           }
         }
       }
@@ -4808,6 +5510,12 @@
             "state": "translated",
             "value": "Eliminar"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제"
+          }
         }
       }
     },
@@ -4848,6 +5556,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actualizar archivos faltantes"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "없는 파일 상태 새로고침"
           }
         }
       }
@@ -4890,6 +5604,12 @@
             "state": "translated",
             "value": "Actualizar el estado de archivos faltantes"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일 누락 상태 새로고침"
+          }
         }
       }
     },
@@ -4930,6 +5650,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actualizar información del dispositivo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "장치 정보 새로고침"
           }
         }
       }
@@ -4972,6 +5698,12 @@
             "state": "translated",
             "value": "Añadir a lista de reproducción"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생목록에 추가"
+          }
         }
       }
     },
@@ -5012,6 +5744,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Incluir archivos y carpetas ocultos"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "숨김 파일 및 폴더 포함"
           }
         }
       }
@@ -5054,6 +5792,12 @@
             "state": "translated",
             "value": "Ascendente"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오름차순"
+          }
         }
       }
     },
@@ -5094,6 +5838,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mono"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모노"
           }
         }
       }
@@ -5136,6 +5886,12 @@
             "state": "translated",
             "value": "Repetir canción"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 곡 반복"
+          }
         }
       }
     },
@@ -5176,6 +5932,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Selecciona canciones en «Todas las canciones» y usa «Añadir a lista de reproducción» para añadirlas aquí."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«모든 곡»에서 곡을 선택한 다음 «재생목록에 추가»로 여기에 추가하세요."
           }
         }
       }
@@ -5218,6 +5980,12 @@
             "state": "translated",
             "value": "Elegir en todas las canciones"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 곡에서 선택"
+          }
         }
       }
     },
@@ -5258,6 +6026,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Haz doble clic en una canción para empezar a reproducir; las canciones reproducidas aparecerán aquí."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "곡을 이중 클릭하면 재생이 시작되며, 재생한 곡이 여기에 표시됩니다."
           }
         }
       }
@@ -5300,6 +6074,12 @@
             "state": "translated",
             "value": "Haz doble clic en una canción para empezar a reproducir"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "곡을 이중 클릭하여 재생 시작"
+          }
         }
       }
     },
@@ -5340,6 +6120,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Después de hacer doble clic en una canción, la cola actual aparecerá aquí."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "곡을 이중 클릭하여 재생을 시작하면 현재 재생 대기열이 여기에 표시됩니다."
           }
         }
       }
@@ -5382,6 +6168,12 @@
             "state": "translated",
             "value": "Después de hacer doble clic en una canción, la reproducción aparecerá aquí."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "곡을 이중 클릭하여 재생을 시작하면 여기에 재생 중인 내용이 표시됩니다."
+          }
         }
       }
     },
@@ -5422,6 +6214,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Publicar «Reproduciendo» en los controles multimedia del sistema"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«재생 중»을 시스템 미디어 제어에 게시"
           }
         }
       }
@@ -5464,6 +6262,12 @@
             "state": "translated",
             "value": "Subcarpetas encontradas"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하위 폴더 발견"
+          }
         }
       }
     },
@@ -5504,6 +6308,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancelar"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "취소"
           }
         }
       }
@@ -5546,6 +6356,12 @@
             "state": "translated",
             "value": "Quitar de favoritos"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "즐겨찾기에서 제거"
+          }
         }
       }
     },
@@ -5586,6 +6402,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Activar sonido"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "음소거 해제"
           }
         }
       }
@@ -5628,6 +6450,12 @@
             "state": "translated",
             "value": "Solo se eliminan las entradas de la biblioteca y las referencias de las listas; los archivos de audio del disco no se eliminan."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보관함 항목과 재생목록 참조만 삭제되며 디스크의 오디오 파일은 삭제되지 않습니다."
+          }
         }
       }
     },
@@ -5668,6 +6496,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Combinar carpetas"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폴더 병합"
           }
         }
       }
@@ -5710,6 +6544,12 @@
             "state": "translated",
             "value": "No"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아니요"
+          }
         }
       }
     },
@@ -5750,6 +6590,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Puntos"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "점"
           }
         }
       }
@@ -5792,6 +6638,12 @@
             "state": "translated",
             "value": "Haz clic derecho en una canción y elige «Favorita», o usa «Marcar canciones seleccionadas como favoritas» en el menú «Más» de la barra de herramientas."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "곡을 오른쪽 클릭하여 «즐겨찾기»를 선택하거나 도구 막대의 «더 보기»에 있는 «선택한 곡 즐겨찾기»를 사용하세요."
+          }
         }
       }
     },
@@ -5832,6 +6684,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abrir en Finder"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder에서 열기"
           }
         }
       }
@@ -5874,6 +6732,12 @@
             "state": "translated",
             "value": "Abrir la carpeta de la biblioteca en Finder"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder에서 보관함 폴더 열기"
+          }
         }
       }
     },
@@ -5914,6 +6778,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar en Finder"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder에서 보기"
           }
         }
       }
@@ -5956,6 +6826,12 @@
             "state": "translated",
             "value": "Cinta"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "리본"
+          }
         }
       }
     },
@@ -5996,6 +6872,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Crestas"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "능선"
           }
         }
       }
@@ -6038,6 +6920,12 @@
             "state": "translated",
             "value": "Canales"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "채널"
+          }
         }
       }
     },
@@ -6078,6 +6966,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Varios artistas"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여러 아티스트"
           }
         }
       }
@@ -6120,6 +7014,12 @@
             "state": "translated",
             "value": "OK"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확인"
+          }
         }
       }
     },
@@ -6160,6 +7060,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ubicación de almacenamiento"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장 위치"
           }
         }
       }
@@ -6202,6 +7108,12 @@
             "state": "translated",
             "value": "Reanudar cuando terminen"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대방이 멈추면 다시 재생"
+          }
         }
       }
     },
@@ -6242,6 +7154,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Importar"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가져오기"
           }
         }
       }
@@ -6284,6 +7202,12 @@
             "state": "translated",
             "value": "Error al importar: %@"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가져오기 실패: %@"
+          }
         }
       }
     },
@@ -6324,6 +7248,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La música con etiquetas de álbum se agrupa aquí por álbum."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앨범 태그가 있는 음악을 가져오면 여기에 앨범별로 묶여 표시됩니다."
           }
         }
       }
@@ -6366,6 +7296,12 @@
             "state": "translated",
             "value": "La música con etiquetas de artista se agrupa aquí por artista."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아티스트 태그가 있는 음악을 가져오면 여기에 아티스트별로 묶여 표시됩니다."
+          }
         }
       }
     },
@@ -6406,6 +7342,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Importar lista de reproducción…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생목록 가져오기…"
           }
         }
       }
@@ -6448,6 +7390,12 @@
             "state": "translated",
             "value": "Lista de reproducción importada"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가져온 재생목록"
+          }
         }
       }
     },
@@ -6488,6 +7436,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Importar carpeta de música…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "음악 폴더 가져오기…"
           }
         }
       }
@@ -6530,6 +7484,12 @@
             "state": "translated",
             "value": "Error al exportar: %@"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내보내기 실패: %@"
+          }
         }
       }
     },
@@ -6571,6 +7531,12 @@
             "state": "translated",
             "value": "Exportar lista de reproducción…"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생목록 내보내기…"
+          }
         }
       }
     },
@@ -6611,6 +7577,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Canción publicada"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "게시된 곡"
           }
         }
       }
@@ -6725,6 +7697,24 @@
               }
             }
           }
+        },
+        "ko": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "«%@» 가져옴: %lld곡 일치"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "«%@» 가져옴: %lld곡 일치"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -6765,6 +7755,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "«%@» importada: %lld canciones encontradas, %lld omitidas"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» 가져옴: %lld곡 일치, %lld곡 건너뜀"
           }
         }
       }
@@ -6879,6 +7875,24 @@
               }
             }
           }
+        },
+        "ko": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "«%@» 내보냄: %lld곡"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "«%@» 내보냄: %lld곡"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -6919,6 +7933,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En pausa"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일시 정지"
           }
         }
       }
@@ -6961,6 +7981,12 @@
             "state": "translated",
             "value": "Ya existe una lista de reproducción con ese nombre"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "같은 이름의 재생목록이 이미 있습니다"
+          }
         }
       }
     },
@@ -7001,6 +8027,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Las canciones añadidas a listas de reproducción también se eliminarán."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생목록에 추가한 곡도 제거됩니다!"
           }
         }
       }
@@ -7043,6 +8075,12 @@
             "state": "translated",
             "value": "%lld seleccionada(s)"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld곡 선택"
+          }
         }
       }
     },
@@ -7083,6 +8121,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cuando está activado, el Centro de control y la barra de menús muestran la canción actual, y esta app gestiona las teclas multimedia del teclado (reproducir/pausar, anterior, siguiente, avanzar/retroceder 10 segundos)."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "켜면 제어 센터와 메뉴 막대에 현재 곡이 표시되며, 키보드 미디어 키(재생/일시 정지, 이전, 다음, 10초 앞/뒤로)를 이 앱이 처리합니다."
           }
         }
       }
@@ -7125,6 +8169,12 @@
             "state": "translated",
             "value": "Modo de repetición"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "반복 모드"
+          }
         }
       }
     },
@@ -7165,6 +8215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Favoritos"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "즐겨찾기"
           }
         }
       }
@@ -7207,6 +8263,12 @@
             "state": "translated",
             "value": "Mi música"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 음악"
+          }
         }
       }
     },
@@ -7247,6 +8309,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abrir la reproducción"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 화면 열기"
           }
         }
       }
@@ -7289,6 +8357,12 @@
             "state": "translated",
             "value": "Gestión de interrupciones"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "중단 처리"
+          }
         }
       }
     },
@@ -7329,6 +8403,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Interrupciones"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "중단 횟수"
           }
         }
       }
@@ -7371,6 +8451,12 @@
             "state": "translated",
             "value": "Escanear"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스캔"
+          }
         }
       }
     },
@@ -7411,6 +8497,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Añadir las canciones seleccionadas a una lista de reproducción"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 곡을 재생목록에 추가"
           }
         }
       }
@@ -7453,6 +8545,12 @@
             "state": "translated",
             "value": "Arrastra una carpeta de música a la ventana o haz clic en «Importar carpeta de música…» para crear una biblioteca."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "음악 폴더를 윈도우로 드래그하거나 아래의 «음악 폴더 가져오기…»를 클릭하여 보관함을 만드세요."
+          }
         }
       }
     },
@@ -7493,6 +8591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ordenar"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정렬"
           }
         }
       }
@@ -7535,6 +8639,12 @@
             "state": "translated",
             "value": "Ordenar: %@"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정렬: %@"
+          }
         }
       }
     },
@@ -7575,6 +8685,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscar títulos / artistas / álbumes"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제목 / 아티스트 / 앨범 검색"
           }
         }
       }
@@ -7617,6 +8733,12 @@
             "state": "translated",
             "value": "Reproducir"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생"
+          }
         }
       }
     },
@@ -7657,6 +8779,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reproducir / Pausar"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 / 일시 정지"
           }
         }
       }
@@ -7699,6 +8827,12 @@
             "state": "translated",
             "value": "Reproduciendo"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 중"
+          }
         }
       }
     },
@@ -7740,6 +8874,12 @@
             "state": "translated",
             "value": "Reproducir todo"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전체 재생"
+          }
         }
       }
     },
@@ -7780,6 +8920,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cola"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 대기열"
           }
         }
       }
@@ -7894,6 +9040,24 @@
               }
             }
           }
+        },
+        "ko": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "재생 대기열(%lld곡)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "재생 대기열(%lld곡)"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -7934,6 +9098,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La cola está vacía"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 대기열이 비어 있음"
           }
         }
       }
@@ -7976,6 +9146,12 @@
             "state": "translated",
             "value": "Reproducciones"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 횟수"
+          }
         }
       }
     },
@@ -8016,6 +9192,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Estado"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 상태"
           }
         }
       }
@@ -8058,6 +9240,12 @@
             "state": "translated",
             "value": "Reproducción"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 화면"
+          }
         }
       }
     },
@@ -8098,6 +9286,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Favorita"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "즐겨찾기"
           }
         }
       }
@@ -8140,6 +9334,12 @@
             "state": "translated",
             "value": "Marcar canciones seleccionadas como favoritas"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 곡 즐겨찾기"
+          }
         }
       }
     },
@@ -8180,6 +9380,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ocultar cola"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 대기열 닫기"
           }
         }
       }
@@ -8222,6 +9428,12 @@
             "state": "translated",
             "value": "Falta"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "없음"
+          }
         }
       }
     },
@@ -8262,6 +9474,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carpetas"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폴더"
           }
         }
       }
@@ -8304,6 +9522,12 @@
             "state": "translated",
             "value": "Es posible que los archivos de audio de esta carpeta se hayan movido. Haz clic derecho en la carpeta y elige «Volver a escanear»."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 폴더의 오디오 파일이 이동되었을 수 있습니다. 폴더를 오른쪽 클릭하고 «다시 스캔»을 선택하세요."
+          }
         }
       }
     },
@@ -8344,6 +9568,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld añadida(s)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld곡 추가됨"
           }
         }
       }
@@ -8386,6 +9616,12 @@
             "state": "translated",
             "value": "Nueva lista de reproducción"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 재생목록"
+          }
         }
       }
     },
@@ -8426,6 +9662,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nueva lista de reproducción…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 재생목록…"
           }
         }
       }
@@ -8468,6 +9710,12 @@
             "state": "translated",
             "value": "Nueva lista de reproducción con la selección…"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택 항목으로 새 재생목록…"
+          }
         }
       }
     },
@@ -8508,6 +9756,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nueva lista de reproducción"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 재생목록"
           }
         }
       }
@@ -8550,6 +9804,12 @@
             "state": "translated",
             "value": "Bloques"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "블록"
+          }
         }
       }
     },
@@ -8590,6 +9850,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Duración"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "길이"
           }
         }
       }
@@ -8632,6 +9898,12 @@
             "state": "translated",
             "value": "Sí"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예"
+          }
         }
       }
     },
@@ -8672,6 +9944,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar / ocultar cola"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 대기열 표시 / 가리기"
           }
         }
       }
@@ -8714,6 +9992,12 @@
             "state": "translated",
             "value": "Mostrar cola"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 대기열 표시"
+          }
         }
       }
     },
@@ -8754,6 +10038,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar información del archivo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일 정보 표시"
           }
         }
       }
@@ -8796,6 +10086,12 @@
             "state": "translated",
             "value": "Canciones"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "곡"
+          }
         }
       }
     },
@@ -8836,6 +10132,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Más"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "더 보기"
           }
         }
       }
@@ -8878,6 +10180,12 @@
             "state": "translated",
             "value": "Más acciones"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "추가 작업"
+          }
         }
       }
     },
@@ -8918,6 +10226,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Después de cambiar el idioma, la app debe reiniciarse para que el cambio surta efecto."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "언어를 변경한 후 적용하려면 앱을 다시 시작해야 합니다."
           }
         }
       }
@@ -8960,6 +10274,12 @@
             "state": "translated",
             "value": "No publicada"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "게시 안 됨"
+          }
         }
       }
     },
@@ -9000,6 +10320,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lista de reproducción sin título"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제목 없는 재생목록"
           }
         }
       }
@@ -9042,6 +10368,12 @@
             "state": "translated",
             "value": "Sin reproducción"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 중 아님"
+          }
         }
       }
     },
@@ -9082,6 +10414,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Desconocido"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알 수 없음"
           }
         }
       }
@@ -9124,6 +10462,12 @@
             "state": "translated",
             "value": "Álbum desconocido"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알 수 없는 앨범"
+          }
         }
       }
     },
@@ -9164,6 +10508,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Artista desconocido"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알 수 없는 아티스트"
           }
         }
       }
@@ -9206,6 +10556,12 @@
             "state": "translated",
             "value": "Ver álbum «%@»"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» 앨범 보기"
+          }
         }
       }
     },
@@ -9246,6 +10602,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ver artista «%@»"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» 아티스트 보기"
           }
         }
       }
@@ -9288,6 +10650,12 @@
             "state": "translated",
             "value": "Barras"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "막대"
+          }
         }
       }
     },
@@ -9328,6 +10696,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Título"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제목"
           }
         }
       }
@@ -9370,6 +10744,12 @@
             "state": "translated",
             "value": "Formato"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "형식"
+          }
         }
       }
     },
@@ -9410,6 +10790,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Listas de reproducción"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생목록"
           }
         }
       }
@@ -9452,6 +10838,12 @@
             "state": "translated",
             "value": "Nombre de la lista de reproducción"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생목록 이름"
+          }
         }
       }
     },
@@ -9492,6 +10884,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Importar / exportar listas de reproducción"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생목록 가져오기 / 내보내기"
           }
         }
       }
@@ -9534,6 +10932,12 @@
             "state": "translated",
             "value": "Esta lista de reproducción está vacía"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 재생목록은 비어 있습니다"
+          }
         }
       }
     },
@@ -9574,6 +10978,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Descargando de iCloud"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud에서 다운로드 중"
           }
         }
       }
@@ -9616,6 +11026,12 @@
             "state": "translated",
             "value": "Fecha de añadido"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "추가일"
+          }
         }
       }
     },
@@ -9656,6 +11072,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Añadir carpeta de música"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "음악 폴더 추가"
           }
         }
       }
@@ -9698,6 +11120,12 @@
             "state": "translated",
             "value": "Vaciar"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "비우기"
+          }
         }
       }
     },
@@ -9738,6 +11166,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Versión %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "버전 %@"
           }
         }
       }
@@ -9780,6 +11214,12 @@
             "state": "translated",
             "value": "Anillo"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "링"
+          }
         }
       }
     },
@@ -9820,6 +11260,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quitar"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제거"
           }
         }
       }
@@ -9934,6 +11380,24 @@
               }
             }
           }
+        },
+        "ko": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "«%@»을(를) 제거하면 포함된 %lld곡의 보관함 항목도 삭제됩니다(파일은 삭제되지 않음)."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "«%@»을(를) 제거하면 포함된 %lld곡의 보관함 항목도 삭제됩니다(파일은 삭제되지 않음)."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -9974,6 +11438,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Más tarde"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나중에"
           }
         }
       }
@@ -10016,6 +11486,12 @@
             "state": "translated",
             "value": "Estéreo"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스테레오"
+          }
         }
       }
     },
@@ -10056,6 +11532,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Estéreo (2)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스테레오(2)"
           }
         }
       }
@@ -10098,6 +11580,12 @@
             "state": "translated",
             "value": "Controles multimedia del sistema"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템 미디어 제어"
+          }
         }
       }
     },
@@ -10138,6 +11626,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Estadísticas"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "통계"
           }
         }
       }
@@ -10180,6 +11674,12 @@
             "state": "translated",
             "value": "Artista"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아티스트"
+          }
         }
       }
     },
@@ -10220,6 +11720,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Es posible que las canciones de este artista se hayan movido o eliminado. Consulta «Todas las canciones» para ver más música."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 아티스트의 곡이 이동되었거나 삭제되었을 수 있습니다. «모든 곡»에서 다른 음악을 확인하세요."
           }
         }
       }
@@ -10262,6 +11768,12 @@
             "state": "translated",
             "value": "Al cambiar de dispositivo (desconectar auriculares, conectar Bluetooth, etc.) esta información se actualiza automáticamente."
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "장치를 전환하면(헤드폰 분리, Bluetooth 연결 등) 이 정보가 자동으로 갱신됩니다."
+          }
         }
       }
     },
@@ -10302,6 +11814,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Idioma"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "언어"
           }
         }
       }
@@ -10344,6 +11862,12 @@
             "state": "translated",
             "value": "Biblioteca"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보관함"
+          }
         }
       }
     },
@@ -10384,6 +11908,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu biblioteca está vacía"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보관함이 비어 있습니다"
           }
         }
       }
@@ -10426,6 +11956,12 @@
             "state": "translated",
             "value": "Seguir el sistema"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템 따르기"
+          }
         }
       }
     },
@@ -10466,6 +12002,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dispositivo de salida"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "출력 장치"
           }
         }
       }
@@ -10508,6 +12050,12 @@
             "state": "translated",
             "value": "Cambio de dispositivo de salida"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "출력 장치 전환"
+          }
         }
       }
     },
@@ -10548,6 +12096,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aún no hay álbumes"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 앨범 없음"
           }
         }
       }
@@ -10590,6 +12144,12 @@
             "state": "translated",
             "value": "Aún no hay reproducciones"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 재생 기록 없음"
+          }
         }
       }
     },
@@ -10630,6 +12190,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aún no hay favoritos"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 즐겨찾기 없음"
           }
         }
       }
@@ -10672,6 +12238,12 @@
             "state": "translated",
             "value": "Aún no hay artistas"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 아티스트 없음"
+          }
         }
       }
     },
@@ -10712,6 +12284,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No hay canciones en esta carpeta"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 폴더에 곡이 없습니다"
           }
         }
       }
@@ -10754,6 +12332,12 @@
             "state": "translated",
             "value": "No hay canciones de este artista"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 아티스트의 곡이 없습니다"
+          }
         }
       }
     },
@@ -10794,6 +12378,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No hay canciones en este álbum"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 앨범에 곡이 없습니다"
           }
         }
       }
@@ -10908,6 +12498,24 @@
               }
             }
           }
+        },
+        "ko": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "선택한 폴더에 음악이 있는 하위 폴더가 %lld개 있습니다. «폴더 병합»을 선택하면 현재 폴더로 병합하고, 선택하지 않으면 하위 폴더마다 별도 폴더를 만듭니다."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "선택한 폴더에 음악이 있는 하위 폴더가 %lld개 있습니다. «폴더 병합»을 선택하면 현재 폴더로 병합하고, 선택하지 않으면 하위 폴더마다 별도 폴더를 만듭니다."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -10948,6 +12556,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Selecciona algo a la izquierda"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "왼쪽에서 항목 선택"
           }
         }
       }
@@ -10990,6 +12604,12 @@
             "state": "translated",
             "value": "Elige la carpeta de música para importar"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가져올 음악 폴더 선택"
+          }
         }
       }
     },
@@ -11030,6 +12650,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "General"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일반"
           }
         }
       }
@@ -11072,6 +12698,12 @@
             "state": "translated",
             "value": "Frecuencia de muestreo"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "샘플 레이트"
+          }
         }
       }
     },
@@ -11112,6 +12744,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cambiar nombre…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이름 변경…"
           }
         }
       }
@@ -11154,6 +12792,12 @@
             "state": "translated",
             "value": "Cambiar nombre de la lista de reproducción"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생목록 이름 변경"
+          }
         }
       }
     },
@@ -11194,6 +12838,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reiniciar"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 시작"
           }
         }
       }
@@ -11236,6 +12886,12 @@
             "state": "translated",
             "value": "Volver a escanear"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 스캔"
+          }
         }
       }
     },
@@ -11276,6 +12932,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Volver a escanear todas las carpetas"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 폴더 다시 스캔"
           }
         }
       }
@@ -11318,6 +12980,12 @@
             "state": "translated",
             "value": "Espejo"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "미러"
+          }
         }
       }
     },
@@ -11358,6 +13026,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Descendente"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내림차순"
           }
         }
       }
@@ -11400,6 +13074,12 @@
             "state": "translated",
             "value": "Reproducción aleatoria"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "임의 재생"
+          }
         }
       }
     },
@@ -11440,6 +13120,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Activar/desactivar reproducción aleatoria"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "임의 재생 전환"
           }
         }
       }
@@ -11482,6 +13168,12 @@
             "state": "translated",
             "value": "Reinicio necesario"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 시작 필요"
+          }
         }
       }
     },
@@ -11522,6 +13214,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Silenciar"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "음소거"
           }
         }
       }
@@ -11564,6 +13262,12 @@
             "state": "translated",
             "value": "Carpeta de música"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "음악 폴더"
+          }
         }
       }
     },
@@ -11605,6 +13309,12 @@
             "state": "translated",
             "value": "Audio"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오디오"
+          }
         }
       }
     },
@@ -11645,6 +13355,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Estilo del espectro"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스펙트럼 스타일"
           }
         }
       }
