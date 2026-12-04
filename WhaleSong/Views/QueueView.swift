@@ -96,11 +96,13 @@ private struct QueueRowView: View {
     let index: Int
     let track: Track
 
+    private var isCurrent: Bool { player.currentTrack?.uid == track.uid }
+
     var body: some View {
         HStack(spacing: 8) {
             ArtworkImage(data: track.artworkData, size: 28, title: track.artworkPlaceholderSeed)
                 .overlay(alignment: .bottomTrailing) {
-                    if player.queueIndex == index {
+                    if isCurrent {
                         Image(systemName: "speaker.wave.2.fill")
                             .font(.system(size: 8, weight: .bold))
                             .foregroundStyle(.tint)
@@ -112,8 +114,8 @@ private struct QueueRowView: View {
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(track.displayTitle)
-                    .fontWeight(player.queueIndex == index ? .semibold : .regular)
-                    .foregroundStyle(player.queueIndex == index ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
+                    .fontWeight(isCurrent ? .semibold : .regular)
+                    .foregroundStyle(isCurrent ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
                     .lineLimit(1)
                 Text(track.displayArtist)
                     .font(.subheadline)
@@ -123,9 +125,17 @@ private struct QueueRowView: View {
 
             Spacer(minLength: 8)
 
-            if player.queueIndex == index {
+            if isCurrent {
                 MiniEqualizerView(isActive: player.isPlaying)
                     .padding(.trailing, 4)
+            }
+
+            if track.isMissing {
+                Image(systemName: "exclamationmark.circle")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+                    .help("文件丢失")
+                    .accessibilityLabel("文件丢失")
             }
 
             Text(track.durationText)

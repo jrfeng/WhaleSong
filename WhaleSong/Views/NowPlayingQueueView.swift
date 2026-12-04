@@ -69,7 +69,7 @@ private struct NowPlayingQueueRow: View {
     let index: Int
     let track: Track
 
-    private var isCurrent: Bool { player.queueIndex == index }
+    private var isCurrent: Bool { player.currentTrack?.uid == track.uid }
 
     var body: some View {
         HStack(spacing: 8) {
@@ -98,6 +98,13 @@ private struct NowPlayingQueueRow: View {
             if isCurrent {
                 MiniEqualizerView(isActive: player.isPlaying)
                     .padding(.trailing, 8)
+            }
+            if track.isMissing {
+                Image(systemName: "exclamationmark.circle")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+                    .help("文件丢失")
+                    .accessibilityLabel("文件丢失")
             }
             Text(track.durationText)
                 .font(.caption)

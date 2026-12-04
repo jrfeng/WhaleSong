@@ -497,6 +497,7 @@ final class PlayerControllerTests: XCTestCase {
 
         XCTAssertNil(player.currentTrack, "全部丢失后应停止播放，而不是在队列里无限递归")
         XCTAssertFalse(player.isPlaying)
+        XCTAssertEqual(player.queue.count, 2, "丢失曲目应保留在队列里显示标记，而不是被过滤")
         XCTAssertTrue(t1.isMissing)
         XCTAssertTrue(t2.isMissing)
     }

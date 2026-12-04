@@ -67,15 +67,11 @@ final class PlayerController {
     /// 播放给定列表，从 index 开始
     func play(list: [Track], startAt index: Int) {
         syncMissingStatus(in: list)
-        let playable = list.filter { $0.exists }
-        guard !playable.isEmpty else {
-            // 整张列表都不可用时不要保留上一首继续播放，也不要进入递归切歌。
-            stopForNoPlayableTracks()
-            return
-        }
-        let safeIndex = min(max(index, 0), playable.count - 1)
+        guard !list.isEmpty else { return }
+        let safeIndex = min(max(index, 0), list.count - 1)
         queuedNextTrackID = nil
-        queue = playable
+        // 保留丢失曲目，让播放列表能显示“文件丢失”标记；播放时再跳过。
+        queue = list
         queueIndex = safeIndex
         loadCurrent()
         playCurrent()
@@ -382,7 +378,7 @@ final class PlayerController {
     func setQueue(_ tracks: [Track]) {
         queuedNextTrackID = nil
         syncMissingStatus(in: tracks)
-        queue = tracks.filter { $0.exists }
+        queue = tracks
         queueIndex = 0
         notifyPlaybackObserver()
     }
@@ -626,18 +622,22 @@ final class PlayerController {
             (ids.firstIndex(of: a.uid) ?? Int.max) < (ids.firstIndex(of: b.uid) ?? Int.max)
         }
         syncMissingStatus(in: restored)
-        queue = restored.filter { $0.exists }
+        queue = restored
         queueIndex = 0
         guard !queue.isEmpty else { return }
         if let path = defaults.string(forKey: Self.currentPathKey),
            let idx = queue.firstIndex(where: { $0.filePath == path }) {
             queueIndex = idx
-            currentTrack = queue[idx]
-            duration = queue[idx].duration
-            currentTime = min(defaults.double(forKey: Self.positionKey), duration)
-            player.replaceCurrentItem(with: makeItem(for: queue[idx].fileURL))
-            player.volume = Float(volume)
-            player.isMuted = isMuted
+            let track = queue[idx]
+            // 丢失曲目仍保留在队列里，但不要把它设置成当前播放。
+            if track.exists {
+                currentTrack = track
+                duration = track.duration
+                currentTime = min(defaults.double(forKey: Self.positionKey), duration)
+                player.replaceCurrentItem(with: makeItem(for: track.fileURL))
+                player.volume = Float(volume)
+                player.isMuted = isMuted
+            }
         }
         notifyPlaybackObserver()
     }
