@@ -119,7 +119,6 @@ struct SidebarView: View {
     @Binding var selection: SidebarSelection?
     @Query private var playlists: [Playlist]
     @Query private var folders: [LibraryFolder]
-    @Query private var tracks: [Track]
     @Environment(\.modelContext) private var context
     @Environment(LibraryImporter.self) private var importer
     @Environment(PlayerController.self) private var player
@@ -138,7 +137,9 @@ struct SidebarView: View {
 
     private func exportFavorites() {
         let name = String(localized: "我的收藏")
-        let favorites = tracks.filter(\.isFavorite)
+        let favorites = (try? context.fetch(FetchDescriptor<Track>(
+            predicate: #Predicate<Track> { $0.isFavorite }
+        ))) ?? []
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.json]
         panel.nameFieldStringValue = "\(name).json"
@@ -331,9 +332,7 @@ struct SidebarView: View {
         panel.canCreateDirectories = true
         guard panel.runModal() == .OK, let url = panel.url else { return }
 
-        let allTracks = (try? context.fetch(FetchDescriptor<Track>())) ?? []
-        let byID = Dictionary(uniqueKeysWithValues: allTracks.map { ($0.uid, $0) })
-        let orderedTracks = playlist.trackIDs.compactMap { byID[$0] }
+        let orderedTracks = LibraryActions.tracksFor(ids: playlist.trackIDs, context: context)
         do {
             let data = try PlaylistTransfer.exportData(playlist: playlist, tracks: orderedTracks)
             try data.write(to: url, options: .atomic)

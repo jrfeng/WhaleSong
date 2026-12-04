@@ -9,17 +9,19 @@ private enum SettingsTab: String {
 
 /// 设置窗口（⌘,）
 struct SettingsView: View {
-    @Query private var tracks: [Track]
     @Query private var playlists: [Playlist]
     @Query private var folders: [LibraryFolder]
     @Environment(LibraryImporter.self) private var importer
     @Environment(AudioSessionController.self) private var audioSession
+    @Environment(\.modelContext) private var modelContext
     @AppStorage(SpectrumStyle.defaultsKey) private var spectrumStyle = SpectrumStyle.defaultStyle.rawValue
     @AppStorage(ArtworkPlaceholderStyle.defaultsKey) private var artworkPlaceholder = ArtworkPlaceholderStyle.defaultStyle.rawValue
     @AppStorage(AppLanguage.defaultsKey) private var languageRaw = AppLanguage.system.rawValue
     @AppStorage("settings.selectedTab") private var selectedTab = SettingsTab.general.rawValue
     @State private var showRestartAlert = false
     @State private var supportedFormats = AudioFormatSupport.supportedExtensions.sorted()
+    @State private var trackCount = 0
+    @State private var missingCount = 0
     @State private var rescanFailureMessage: String?
 
     var body: some View {
@@ -136,10 +138,10 @@ struct SettingsView: View {
     private var libraryTab: some View {
         Form {
             Section {
-                LabeledContent("曲目", value: "\(tracks.count)")
+                LabeledContent("曲目", value: "\(trackCount)")
                 LabeledContent("歌单", value: "\(playlists.count)")
                 LabeledContent("文件夹", value: "\(folders.count)")
-                LabeledContent("丢失文件", value: "\(tracks.filter { $0.isMissing }.count)")
+                LabeledContent("丢失文件", value: "\(missingCount)")
             } header: {
                 Text("统计")
             }
@@ -198,6 +200,17 @@ struct SettingsView: View {
         .formStyle(.grouped)
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
+        .task { refreshStats() }
+        .onChange(of: importer.isImporting) { _, importing in
+            if !importing { refreshStats() }
+        }
+    }
+
+    private func refreshStats() {
+        trackCount = (try? modelContext.fetchCount(FetchDescriptor<Track>())) ?? 0
+        missingCount = (try? modelContext.fetchCount(FetchDescriptor<Track>(
+            predicate: #Predicate<Track> { $0.isMissing }
+        ))) ?? 0
     }
 
     // MARK: - 关于

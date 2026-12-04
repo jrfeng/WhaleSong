@@ -169,9 +169,11 @@ enum LibraryActions {
     /// 按 ids 顺序取回曲目对象
     static func tracksFor(ids: [UUID], context: ModelContext) -> [Track] {
         guard !ids.isEmpty else { return [] }
-        let idSet = Set(ids)
-        let all = (try? context.fetch(FetchDescriptor<Track>())) ?? []
-        let found = all.filter { idSet.contains($0.uid) }
+        let queryIDs = Array(Set(ids))
+        let descriptor = FetchDescriptor<Track>(
+            predicate: #Predicate<Track> { queryIDs.contains($0.uid) }
+        )
+        let found = (try? context.fetch(descriptor)) ?? []
         let index: [UUID: Int] = Dictionary(uniqueKeysWithValues: ids.enumerated().map { ($0.element, $0.offset) })
         return found.sorted { (index[$0.uid] ?? Int.max) < (index[$1.uid] ?? Int.max) }
     }
