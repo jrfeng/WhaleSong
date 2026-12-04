@@ -43,38 +43,32 @@ struct TrackListView: View {
         self.onBack = onBack
         switch selection {
         case .album(let name):
-            _tracks = Query(
-                filter: #Predicate<Track> { $0.album == name },
-                sort: \Track.addedAt
-            )
+            _tracks = Query(Self.trackQueryDescriptor(
+                #Predicate<Track> { $0.album == name }
+            ))
         case .artist(let name):
-            _tracks = Query(
-                filter: #Predicate<Track> { $0.artist == name },
-                sort: \Track.addedAt
-            )
+            _tracks = Query(Self.trackQueryDescriptor(
+                #Predicate<Track> { $0.artist == name }
+            ))
         case .library(.favorites):
-            _tracks = Query(
-                filter: #Predicate<Track> { $0.isFavorite },
-                sort: \Track.addedAt
-            )
+            _tracks = Query(Self.trackQueryDescriptor(
+                #Predicate<Track> { $0.isFavorite }
+            ))
         case .library(.recent):
             let cutoff = LibraryFilter.recentCutoff
-            _tracks = Query(
-                filter: #Predicate<Track> { $0.addedAt > cutoff },
-                sort: \Track.addedAt
-            )
+            _tracks = Query(Self.trackQueryDescriptor(
+                #Predicate<Track> { $0.addedAt > cutoff }
+            ))
         case .library(.mostPlayed):
-            _tracks = Query(
-                filter: #Predicate<Track> { $0.playCount > 0 },
-                sort: \Track.addedAt
-            )
+            _tracks = Query(Self.trackQueryDescriptor(
+                #Predicate<Track> { $0.playCount > 0 }
+            ))
         case .folder(let folderID):
-            _tracks = Query(
-                filter: #Predicate<Track> { $0.folder?.uid == folderID },
-                sort: \Track.addedAt
-            )
+            _tracks = Query(Self.trackQueryDescriptor(
+                #Predicate<Track> { $0.folder?.uid == folderID }
+            ))
         default:
-            _tracks = Query(sort: \Track.addedAt)
+            _tracks = Query(Self.trackQueryDescriptor())
         }
         _playlists = Query(sort: \Playlist.name)
         _folders = Query(sort: \LibraryFolder.name)
@@ -92,6 +86,22 @@ struct TrackListView: View {
     }
 
     // MARK: - 数据
+
+    /// 列表只加载展示和交互需要的字段；封面等大字段按行懒加载。
+    private static func trackQueryDescriptor(
+        _ predicate: Predicate<Track>? = nil
+    ) -> FetchDescriptor<Track> {
+        var descriptor = FetchDescriptor<Track>(
+            predicate: predicate,
+            sortBy: [SortDescriptor(\Track.addedAt)]
+        )
+        descriptor.propertiesToFetch = [
+            \.uid, \.title, \.artist, \.album, \.duration,
+            \.filePath, \.isFavorite, \.playCount, \.addedAt,
+            \.isMissing, \.fileFormat
+        ]
+        return descriptor
+    }
 
     private var baseTracks: [Track] {
         switch selection {
