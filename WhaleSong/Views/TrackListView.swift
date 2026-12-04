@@ -74,6 +74,14 @@ struct TrackListView: View {
         }
     }
 
+    /// 与侧栏一致：sortOrder 优先，旧数据用 createdAt 兜底。
+    private var sortedPlaylists: [Playlist] {
+        playlists.sorted { lhs, rhs in
+            if lhs.sortOrder != rhs.sortOrder { return lhs.sortOrder < rhs.sortOrder }
+            return lhs.createdAt < rhs.createdAt
+        }
+    }
+
     private var searchQuery: String {
         search.trimmingCharacters(in: .whitespacesAndNewlines)
     }
@@ -283,7 +291,7 @@ struct TrackListView: View {
                         )
                         Menu("加入歌单") {
                             let targets = contextTargets(for: track)
-                            ForEach(playlists) { playlist in
+                            ForEach(sortedPlaylists) { playlist in
                                 Button(playlist.name) { addToPlaylist(playlist, tracks: targets) }
                             }
                             Button("新建歌单…") {
@@ -458,7 +466,7 @@ struct TrackListView: View {
             .help("随机播放")
 
             Menu {
-                ForEach(playlists) { playlist in
+                ForEach(sortedPlaylists) { playlist in
                     Button(playlist.name) { addToPlaylist(playlist) }
                 }
                 if !playlists.isEmpty { Divider() }
