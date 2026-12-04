@@ -265,13 +265,16 @@ struct TrackListView: View {
                             guard let index = visibleTracks.firstIndex(where: { $0.uid == track.uid }) else { return }
                             player.play(list: visibleTracks, startAt: index)
                         }
-                        .disabled(track.isMissing)
+                        .disabled(!isMenuEnabled(TrackMenuCapabilities.single, for: track))
                         Button("下一首播放") { player.playNext(track) }
-                            .disabled(track.isMissing || selectedIDs.count > 1)
+                            .disabled(!isMenuEnabled(TrackMenuCapabilities.single, for: track))
                         Button("播放选中歌曲") {
                             player.play(list: playableContextTargets(for: track), startAt: 0)
                         }
-                        .disabled(playableContextTargets(for: track).isEmpty)
+                        .disabled(
+                            !isMenuEnabled(TrackMenuCapabilities.multiMissing, for: track)
+                                || playableContextTargets(for: track).isEmpty
+                        )
                         Menu("加入歌单") {
                             let targets = contextTargets(for: track)
                             ForEach(playlists) { playlist in
@@ -284,12 +287,14 @@ struct TrackListView: View {
                                 showNewPlaylistFromSelection = true
                             }
                         }
+                        .disabled(!isMenuEnabled(TrackMenuCapabilities.multiMissing, for: track))
                         Button(track.isFavorite ? "取消收藏" : "收藏") {
-                            let targets = selectedIDs.contains(track.uid) ? selectedTracks : [track]
+                            let targets = contextTargets(for: track)
                             let shouldFavorite = !track.isFavorite
                             for target in targets { target.isFavorite = shouldFavorite }
                             try? context.save()
                         }
+                        .disabled(!isMenuEnabled(TrackMenuCapabilities.multiMissing, for: track))
                         Button("修复歌曲元数据", systemImage: "text.badge.checkmark") {
                             let targets = selectedIDs.contains(track.uid) && selectedIDs.count > 1
                                 ? selectedTracks
@@ -298,29 +303,29 @@ struct TrackListView: View {
                                 LibraryActions.repairMetadata(targets, context: context)
                             )
                         }
-                        .disabled(track.isMissing)
+                        .disabled(!isMenuEnabled(TrackMenuCapabilities.multi, for: track))
                         Divider()
                         Button("显示文件信息") {
                             fileInfoSelection.trackID = track.uid
                             openWindow(id: "fileInfo")
                         }
-                        .disabled(selectedIDs.count > 1)
+                        .disabled(!isMenuEnabled(TrackMenuCapabilities.singleMissing, for: track))
                         Button("在访达中显示") {
                             NSWorkspace.shared.selectFile(track.filePath, inFileViewerRootedAtPath: "")
                         }
-                        .disabled(track.isMissing || selectedIDs.count > 1)
+                        .disabled(!isMenuEnabled(TrackMenuCapabilities.single, for: track))
                         if currentPlaylist != nil {
                             Button("从当前歌单移除") {
                                 guard let playlist = currentPlaylist else { return }
                                 LibraryActions.removeFromPlaylist(trackIDs: [track.uid], playlist: playlist, context: context)
                             }
+                            .disabled(!isMenuEnabled(TrackMenuCapabilities.singleMissing, for: track))
                         }
                         Divider()
                         Button("从资料库删除", role: .destructive) {
-                            contextDeleteTargets = selectedIDs.contains(track.uid)
-                                ? selectedTracks
-                                : [track]
+                            contextDeleteTargets = contextTargets(for: track)
                         }
+                        .disabled(!isMenuEnabled(TrackMenuCapabilities.multiMissing, for: track))
                     }
             }
             .onMove(perform: movePlaylistTracks)
@@ -625,6 +630,32 @@ struct TrackListView: View {
 
     private func playableContextTargets(for track: Track) -> [Track] {
         contextTargets(for: track).filter { !$0.isMissing }
+    }
+
+    private func isMenuEnabled(_ capability: TrackMenuCapability, for track: Track) -> Bool {
+        capability.isEnabled(selectionCount: selectedIDs.count, targets: contextTargets(for: track))
+    }
+
+    /// 歌曲右键菜单项的能力：是否支持多选、是否支持丢失曲目。
+    private struct TrackMenuCapability {
+        var supportsMultipleSelection = false
+        var supportsMissing = false
+
+        func isEnabled(selectionCount: Int, targets: [Track]) -> Bool {
+            if selectionCount > 1, !supportsMultipleSelection { return false }
+            if !supportsMissing, targets.contains(where: \.isMissing) { return false }
+            return true
+        }
+    }
+
+    private enum TrackMenuCapabilities {
+        static let single = TrackMenuCapability()
+        static let singleMissing = TrackMenuCapability(supportsMissing: true)
+        static let multi = TrackMenuCapability(supportsMultipleSelection: true)
+        static let multiMissing = TrackMenuCapability(
+            supportsMultipleSelection: true,
+            supportsMissing: true
+        )
     }
 
     private var effectiveNewPlaylistName: String {
