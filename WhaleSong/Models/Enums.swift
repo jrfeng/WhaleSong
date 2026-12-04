@@ -45,7 +45,7 @@ enum LibraryFilter: String, CaseIterable, Identifiable, Hashable {
         }
     }
 
-    private static let recentCutoff = Calendar.current.date(byAdding: .day, value: -30, to: .now) ?? .now
+    static let recentCutoff = Calendar.current.date(byAdding: .day, value: -30, to: .now) ?? .now
 }
 
 /// 列表排序方式

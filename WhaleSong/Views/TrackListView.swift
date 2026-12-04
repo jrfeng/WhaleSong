@@ -57,6 +57,22 @@ struct TrackListView: View {
                 filter: #Predicate<Track> { $0.isFavorite },
                 sort: \Track.addedAt
             )
+        case .library(.recent):
+            let cutoff = LibraryFilter.recentCutoff
+            _tracks = Query(
+                filter: #Predicate<Track> { $0.addedAt > cutoff },
+                sort: \Track.addedAt
+            )
+        case .library(.mostPlayed):
+            _tracks = Query(
+                filter: #Predicate<Track> { $0.playCount > 0 },
+                sort: \Track.addedAt
+            )
+        case .folder(let folderID):
+            _tracks = Query(
+                filter: #Predicate<Track> { $0.folder?.uid == folderID },
+                sort: \Track.addedAt
+            )
         default:
             _tracks = Query(sort: \Track.addedAt)
         }
@@ -79,8 +95,8 @@ struct TrackListView: View {
 
     private var baseTracks: [Track] {
         switch selection {
-        case .library(.favorites), .album, .artist:
-            // @Query 已经按 favorite / album / artist 过滤，无需再遍历。
+        case .library(.favorites), .library(.recent), .library(.mostPlayed), .album, .artist, .folder:
+            // @Query 已经按当前页面过滤，无需再遍历。
             return tracks
         case .library(let filter):
             return tracks.filter { filter.matches($0) }
@@ -88,8 +104,6 @@ struct TrackListView: View {
             guard let playlist = playlists.first(where: { $0.uid == playlistID }) else { return [] }
             let byID = Dictionary(uniqueKeysWithValues: tracks.map { ($0.uid, $0) })
             return playlist.trackIDs.compactMap { byID[$0] }
-        case .folder(let folderID):
-            return tracks.filter { $0.folder?.uid == folderID }
         }
     }
 

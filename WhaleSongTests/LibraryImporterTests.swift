@@ -479,4 +479,24 @@ final class LibraryImporterTests: XCTestCase {
         XCTAssertFalse(reread[0].isMissing, "删除后重新扫描的新记录不应是丢失状态")
     }
 
+
+    func testFolderPredicateFiltersTracks() throws {
+        let container = try makeContainer()
+        let context = container.mainContext
+        let folder = LibraryFolder(path: "/tmp/folder-filter", name: "Filter")
+        context.insert(folder)
+        let inside = Track(title: "inside", filePath: "/tmp/folder-filter/inside.wav")
+        inside.folder = folder
+        context.insert(inside)
+        let outside = Track(title: "outside", filePath: "/tmp/outside.wav")
+        context.insert(outside)
+        try context.save()
+
+        let folderID = folder.uid
+        let fetched = try context.fetch(FetchDescriptor<Track>(
+            predicate: #Predicate<Track> { $0.folder?.uid == folderID }
+        ))
+        XCTAssertEqual(fetched.map(\.uid), [inside.uid])
+    }
+
 }
