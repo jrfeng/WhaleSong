@@ -20,6 +20,8 @@ struct TrackListView: View {
     @Environment(\.openWindow) private var openWindow
 
     @State private var search = ""
+    @State private var searchInput = ""
+    @State private var searchTask: Task<Void, Never>?
     @State private var sortKey: TrackSortKey = .title
     @State private var ascending = true
     /// 歌单默认按 `trackIDs` 的手动顺序展示，选择其它排序后关闭
@@ -195,7 +197,19 @@ struct TrackListView: View {
                 ? Text(verbatim: "")
                 : Text("\(visibleTracks.count) 首") + Text(" · ") + Text("已选 \(selectedIDs.count)")
         )
-        .searchable(text: $search, placement: .toolbar, prompt: "搜索标题 / 艺术家 / 专辑")
+        .searchable(text: $searchInput, placement: .toolbar, prompt: "搜索标题 / 艺术家 / 专辑")
+        .onChange(of: searchInput) { _, value in
+            searchTask?.cancel()
+            searchTask = Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 180_000_000)
+                guard !Task.isCancelled else { return }
+                search = value
+            }
+        }
+        .onDisappear {
+            searchTask?.cancel()
+            searchTask = nil
+        }
         .toolbar { toolbarContent }
         .alert("从资料库删除 \(selectedIDs.count) 首曲目？", isPresented: $showDeleteConfirm) {
             Button("删除记录", role: .destructive) { deleteSelected() }

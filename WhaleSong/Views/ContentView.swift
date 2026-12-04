@@ -154,6 +154,11 @@ struct ContentView: View {
             }
             .animation(.snappy(duration: 0.25), value: showNowPlaying)
         }
+        .task {
+            // 首次界面出现后再做全库丢失扫描和封面补齐，避免阻塞启动首帧。
+            importer.refreshMissingStatus()
+            await importer.backfillArtworkFromFileIcons()
+        }
         .onAppear {
             // 窗口关闭后从 Dock 重新打开时，SwiftUI 会保留 showNowPlaying，
             // 但新窗口的工具栏是显示的；这里重新应用播放界面的 chrome 状态。

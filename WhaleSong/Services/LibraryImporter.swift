@@ -39,7 +39,6 @@ final class LibraryImporter {
         self.context = context
         self.includeHiddenFiles = includeHiddenFiles
         installVolumeObservers()
-        backfillVolumeInfo()
         resolveVolumes()
     }
 
@@ -95,18 +94,6 @@ final class LibraryImporter {
             }
             volumeObserverTokens.append(token)
         }
-    }
-
-    private func backfillVolumeInfo() {
-        let folders = (try? context.fetch(FetchDescriptor<LibraryFolder>())) ?? []
-        for folder in folders where folder.volumeIdentifier == nil {
-            if folder.exists {
-                applyVolumeInfo(to: folder, url: folder.url)
-            } else {
-                markUnmountedVolumeIfNeeded(folder)
-            }
-        }
-        try? context.save()
     }
 
     /// 旧版本创建的文件夹没有卷标识；路径在 /Volumes 下但当前不存在时，
@@ -370,8 +357,9 @@ final class LibraryImporter {
     /// 有些下载器（如 QQ 音乐）把封面写进文件的资源分支图标里。
     /// 启动时对还没有封面的曲目做一次补齐，只读 xattr，开销很小。
     func backfillArtworkFromFileIcons() async {
-        let all = (try? context.fetch(FetchDescriptor<Track>())) ?? []
-        let pending = all.filter { $0.artworkData == nil && !$0.isMissing }
+        let pending = (try? context.fetch(FetchDescriptor<Track>(
+            predicate: #Predicate<Track> { $0.artworkData == nil && !$0.isMissing }
+        ))) ?? []
         guard !pending.isEmpty else { return }
 
         var changed = false
