@@ -4,6 +4,7 @@ import SwiftUI
 /// 「我的音乐 → 专辑」：按专辑聚合资料库曲目，点封面进入该专辑的曲目列表
 struct AlbumBrowserView: View {
     @Environment(\.playbackOverlayVisible) private var playbackOverlayVisible
+    @Environment(\.playerBarHeight) private var playerBarHeight
     @Environment(\.modelContext) private var modelContext
     @Environment(LibraryImporter.self) private var importer
     let onOpenAlbum: (String) -> Void
@@ -62,6 +63,8 @@ struct AlbumBrowserView: View {
                 }
             }
             .padding(24)
+            // 悬浮播放条会盖住内容，给最后一行留出可滚动的空白。
+            .padding(.bottom, playerBarHeight + 12)
         }
         .navigationTitle(playbackOverlayVisible ? Text(verbatim: "") : Text(verbatim: String(localized: "sidebar.albums")))
         .searchable(text: $search, placement: .toolbar, prompt: "搜索专辑")

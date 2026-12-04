@@ -35,26 +35,29 @@ struct ArtistBrowserView: View {
     }
 
     var body: some View {
-        List(artists) { artist in
-            Button {
-                onOpenArtist(artist.name)
-            } label: {
-                HStack(spacing: 10) {
-                    Image(systemName: "person.crop.circle")
-                        .font(.title3)
-                        .foregroundStyle(.secondary)
-                    Text(artist.name)
-                        .lineLimit(1)
-                    Spacer(minLength: 8)
-                    Text("\(artist.trackCount) 首")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .monospacedDigit()
+        List {
+            ForEach(artists) { artist in
+                Button {
+                    onOpenArtist(artist.name)
+                } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: "person.crop.circle")
+                            .font(.title3)
+                            .foregroundStyle(.secondary)
+                        Text(artist.name)
+                            .lineLimit(1)
+                        Spacer(minLength: 8)
+                        Text("\(artist.trackCount) 首")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .monospacedDigit()
+                    }
+                    .contentShape(.rect)
                 }
-                .contentShape(.rect)
+                .buttonStyle(.plain)
+                .help("查看艺术家「\(artist.name)」")
             }
-            .buttonStyle(.plain)
-            .help("查看艺术家「\(artist.name)」")
+            ListBottomSpacer()
         }
         .listStyle(.inset)
         .navigationTitle(playbackOverlayVisible ? Text(verbatim: "") : Text(verbatim: String(localized: "sidebar.artists")))
