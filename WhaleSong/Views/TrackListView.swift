@@ -464,10 +464,12 @@ struct TrackListView: View {
                     get: { ascending },
                     set: { if $0 { ascending = true; saveSortPreference() } }
                 ))
+                .disabled(usesPlaylistOrder)
                 Toggle("降序排列", isOn: Binding(
                     get: { !ascending },
                     set: { if $0 { ascending = false; saveSortPreference() } }
                 ))
+                .disabled(usesPlaylistOrder)
             } label: {
                 Label("排序", systemImage: "arrow.up.arrow.down")
             }
