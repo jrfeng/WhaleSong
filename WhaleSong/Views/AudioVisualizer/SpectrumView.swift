@@ -5,6 +5,7 @@ struct SpectrumView: View {
     let analyzer: SpectrumAnalyzer
     let palette: [Color]
     var style: SpectrumStyle = .mirrored
+    var isActive: Bool = true
 
     @State private var model = SpectrumLevelsModel()
 
@@ -21,22 +22,17 @@ struct SpectrumView: View {
         }
     }
 
-    private var levels: [Float] {
-        model.levels.isEmpty
-            ? [Float](repeating: 0, count: analyzer.bandCount)
-            : model.levels
-    }
-
     var body: some View {
-        Canvas { context, size in
-            guard let renderer else { return }
-            renderer.draw(context: &context, size: size, levels: levels, palette: palette)
+        TimelineView(.animation(minimumInterval: 1.0 / 60.0, paused: !isActive)) { timeline in
+            Canvas { context, size in
+                guard let renderer else { return }
+                let levels = model.levels(target: analyzer.currentLevels(), at: timeline.date)
+                renderer.draw(context: &context, size: size, levels: levels, palette: palette)
+            }
         }
         .frame(maxWidth: .infinity)
         .frame(height: 40)
-        .onAppear { model.attach(analyzer) }
-        .onChange(of: ObjectIdentifier(analyzer)) { _, _ in model.attach(analyzer) }
-        .onDisappear { model.detach() }
+        .onChange(of: ObjectIdentifier(analyzer)) { _, _ in model.reset() }
     }
 }
 

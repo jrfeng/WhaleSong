@@ -333,7 +333,8 @@ struct NowPlayingView: View {
                                 RadialSpectrumView(
                                     analyzer: analyzer,
                                     palette: auroraPalette,
-                                    side: artSide
+                                    side: artSide,
+                                    isActive: player.isPlaying
                                 )
                             }
                         }
@@ -349,7 +350,8 @@ struct NowPlayingView: View {
                             SpectrumView(
                                 analyzer: analyzer,
                                 palette: auroraPalette,
-                                style: currentStyle
+                                style: currentStyle,
+                                isActive: player.isPlaying
                             )
                         } else {
                             Color.clear
