@@ -266,6 +266,10 @@ struct TrackListView: View {
                             player.play(list: visibleTracks, startAt: index)
                         }
                         Button("下一首播放") { player.playNext(track) }
+                        Button("播放选中歌曲") {
+                            let targets = selectedIDs.contains(track.uid) ? selectedTracks : [track]
+                            player.play(list: targets, startAt: 0)
+                        }
                         Menu("加入歌单") {
                             ForEach(playlists) { playlist in
                                 Button(playlist.name) { addToPlaylist(playlist, track: track) }

@@ -1,6 +1,17 @@
 {
   "sourceLanguage" : "zh-Hans",
   "strings" : {
+    "播放选中歌曲" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play Selected Songs"
+          }
+        }
+      }
+    },
     "列表来自系统 AVFoundation，系统升级后会自动更新。" : {
       "extractionState" : "manual",
       "localizations" : {
