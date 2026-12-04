@@ -138,6 +138,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 - 没有在线曲库、歌词、封面下载
 - 歌单只支持自有 JSON 格式，不能导出 M3U / XSPF
 - iCloud 云端文件下载没有百分比进度（系统不提供）
+- 歌曲列表暂未做分页或懒加载，曲目数量特别大的歌单或音乐文件夹在打开、搜索、排序时可能出现卡顿
 - 网络卷支持仍属实验性功能，尚未经过完整测试。App 不直接实现 SMB/WebDAV 协议，而是依赖 macOS 通过 Finder 挂载的卷；建议先备份资料库再使用
 - 未做 App Store 沙盒与公证
 

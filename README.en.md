@@ -138,6 +138,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 - No online catalog, lyrics, or artwork downloads
 - Playlists only use the app's own JSON format, no M3U / XSPF export
 - iCloud downloads show no percentage progress (the system doesn't provide one)
+- The track list is not paginated or lazily loaded; very large playlists or music folders may lag when opening, searching, or sorting
 - Network volume support is experimental and has not been fully tested. The app does not implement SMB/WebDAV itself; it relies on volumes mounted by macOS via Finder. Back up your library first
 - Not sandboxed or notarized for the App Store
 
