@@ -179,15 +179,16 @@ struct TrackListView: View {
     // MARK: - 布局
 
     var body: some View {
+        let visible = visibleTracks
         VStack(spacing: 0) {
             if let folder = offlineFolder {
                 offlineBanner(folder)
             }
             Group {
-                if visibleTracks.isEmpty {
+                if visible.isEmpty {
                     emptyView
                 } else {
-                    trackList
+                    trackList(visible)
                 }
             }
         }
@@ -195,7 +196,7 @@ struct TrackListView: View {
         .navigationSubtitle(
             playbackOverlayVisible
                 ? Text(verbatim: "")
-                : Text("\(visibleTracks.count) 首") + Text(" · ") + Text("已选 \(selectedIDs.count)")
+                : Text("\(visible.count) 首") + Text(" · ") + Text("已选 \(selectedIDs.count)")
         )
         .searchable(text: $searchInput, placement: .toolbar, prompt: "搜索标题 / 艺术家 / 专辑")
         .onChange(of: searchInput) { _, value in
@@ -210,7 +211,7 @@ struct TrackListView: View {
             searchTask?.cancel()
             searchTask = nil
         }
-        .toolbar { toolbarContent }
+        .toolbar { toolbarContent(visible) }
         .alert("从资料库删除 \(selectedIDs.count) 首曲目？", isPresented: $showDeleteConfirm) {
             Button("删除记录", role: .destructive) { deleteSelected() }
             Button("取消", role: .cancel) {}
@@ -228,7 +229,7 @@ struct TrackListView: View {
         }
         .onAppear { loadSortPreference() }
         .onChange(of: selection) { _, _ in loadSortPreference() }
-        .onChange(of: visibleTracks.map(\.uid)) { _, ids in
+        .onChange(of: visible.map(\.uid)) { _, ids in
             // 扫描/重扫后列表会增删行；清掉已经不在当前列表里的幽灵选中项。
             let visible = Set(ids)
             let kept = selectedIDs.intersection(visible)
@@ -279,19 +280,19 @@ struct TrackListView: View {
         selectedIDs = []
     }
 
-    private var trackList: some View {
+    private func trackList(_ tracks: [Track]) -> some View {
         List(selection: $selectedIDs) {
-            ForEach(visibleTracks, id: \.uid) { track in
+            ForEach(tracks, id: \.uid) { track in
                 TrackRowView(track: track, showsPlayCount: showsPlayCount)
                     .tag(track.uid)
                     .onTapGesture(count: 2) {
-                        guard let index = visibleTracks.firstIndex(where: { $0.uid == track.uid }) else { return }
-                        player.play(list: visibleTracks, startAt: index)
+                        guard let index = tracks.firstIndex(where: { $0.uid == track.uid }) else { return }
+                        player.play(list: tracks, startAt: index)
                     }
                     .contextMenu {
                         Button("播放") {
-                            guard let index = visibleTracks.firstIndex(where: { $0.uid == track.uid }) else { return }
-                            player.play(list: visibleTracks, startAt: index)
+                            guard let index = tracks.firstIndex(where: { $0.uid == track.uid }) else { return }
+                            player.play(list: tracks, startAt: index)
                         }
                         .disabled(!isMenuEnabled(TrackMenuCapabilities.single, for: track))
                         Button("下一首播放") { player.playNext(track) }
@@ -455,7 +456,7 @@ struct TrackListView: View {
     }
 
     @ToolbarContentBuilder
-    private var toolbarContent: some ToolbarContent {
+    private func toolbarContent(_ tracks: [Track]) -> some ToolbarContent {
         if showsBackButton, let onBack {
             ToolbarItem(placement: .navigation) {
                 Button(action: onBack) {
@@ -470,13 +471,13 @@ struct TrackListView: View {
             Button(action: playAll) {
                 Label("播放全部", systemImage: "play.fill")
             }
-            .disabled(visibleTracks.isEmpty)
+            .disabled(tracks.isEmpty)
             .help("播放全部")
 
             Button(action: shuffleAll) {
                 Label("随机播放", systemImage: "shuffle")
             }
-            .disabled(visibleTracks.isEmpty)
+            .disabled(tracks.isEmpty)
             .help("随机播放")
 
             Menu {

@@ -31,7 +31,7 @@ final class LibraryImporter {
     private let context: ModelContext
 
     /// 单次导入期间的临时状态
-    private var importIndex: [String: Track] = [:]
+    private var importIndex: [String: PersistentIdentifier] = [:]
     private var importAdded = 0
     private var importUpdated = 0
 
@@ -160,9 +160,11 @@ final class LibraryImporter {
         importUpdated = 0
         importIndex = [:]
 
-        // 建立「路径 -> 曲目」索引，用于去重与刷新
-        for track in (try? context.fetch(FetchDescriptor<Track>())) ?? [] {
-            importIndex[canonicalPath(track.filePath)] = track
+        // 建立「路径 -> 持久化 ID」索引；只取路径和 ID，避免把封面等大字段全部载入。
+        var descriptor = FetchDescriptor<Track>()
+        descriptor.propertiesToFetch = [\.uid, \.filePath]
+        for track in (try? context.fetch(descriptor)) ?? [] {
+            importIndex[canonicalPath(track.filePath)] = track.persistentModelID
         }
 
         for url in urls {
@@ -232,7 +234,8 @@ final class LibraryImporter {
             progress.scanned += 1
             progress.currentFile = fileURL.lastPathComponent
 
-            if let existingTrack = importIndex[key] {
+            if let existingID = importIndex[key],
+               let existingTrack = context.model(for: existingID) as? Track {
                 // 已入库：刷新元数据（文件可能被替换过）
                 if let meta = await AudioMetadataReader.read(url: fileURL) {
                     apply(meta, to: existingTrack, fileURL: fileURL, folder: folder)
@@ -262,7 +265,7 @@ final class LibraryImporter {
                 track.folder = folder
                 folder.tracks.append(track)
                 context.insert(track)
-                importIndex[key] = track
+                importIndex[key] = track.persistentModelID
                 importAdded += 1
                 progress.added += 1
             }
