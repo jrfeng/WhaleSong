@@ -1,6 +1,6 @@
 # 本地化
 
-> 目标：用户可见文案全部可翻译；当前源语言 `zh-Hans`，目标语言 `en`、`zh-Hant`。
+> 目标：用户可见文案全部可翻译；当前源语言 `zh-Hans`，目标语言 `en`、`zh-Hant`、`ja`。
 > 相关代码：[`AppLanguage.swift`](../../WhaleSong/Utilities/AppLanguage.swift)、[`SettingsView.swift`](../../WhaleSong/Views/SettingsView.swift)、[`check_localization.py`](../../Tools/check_localization.py)。
 
 ## 1. 现状
@@ -8,7 +8,7 @@
 | 项 | 值 |
 |---|---|
 | 源语言 | `zh-Hans` |
-| 目标语言 | `en`、`zh-Hant` |
+| 目标语言 | `en`、`zh-Hant`、`ja` |
 | 文案文件 | `WhaleSong/Resources/Localizable.xcstrings`（268 条，其中 8 条带复数） |
 | plist 文案 | `WhaleSong/Resources/InfoPlist.xcstrings`（版权、`CFBundleName`、`CFBundleDisplayName`） |
 | 编译器提取 | `SWIFT_EMIT_LOC_STRINGS = YES` |
@@ -20,7 +20,7 @@
 
 这些都由 `Tools/generate_project.py` 生成，**不要手改 `project.pbxproj`**：
 
-- `developmentRegion = "zh-Hans"`，`knownRegions = (en, "zh-Hans", "zh-Hant", Base)`
+- `developmentRegion = "zh-Hans"`，`knownRegions = (en, "zh-Hans", "zh-Hant", "ja", Base)`
 - `LOCALIZATION_PREFERS_STRING_CATALOGS = YES`
 - 两个 `.xcstrings` 在 Resources 阶段；工程里新增/移动它们时改脚本里的 `CATALOGS`
 - `Info.plist` 显式写了 `CFBundleDevelopmentRegion = zh-Hans`
@@ -73,7 +73,7 @@ python3 Tools/check_localization.py --derived-data build/LocDerived
 
 检查项：
 
-- 每条 entry 都有 `en` 和 `zh-Hant`（复数要 `one` + `other`）
+- 每条 entry 都有 `en`、`zh-Hant`、`ja`（复数要 `one` + `other`）
 - 翻译与 key 的格式占位符序列一致（`%lld` / `%@` / 位置参数）
 - catalog 与编译器提取的 key 对账：源码有而 catalog 没有 → 错误；catalog 有而源码不再引用 → 警告
 - 退出码非 0 即失败，可挂到 CI
@@ -89,20 +89,21 @@ python3 Tools/check_localization.py --derived-data build/LocDerived
 | 跟随系统 | 删除 `app.language` 与 `AppleLanguages` |
 | 中文（简体） | `app.language = chinese`、`AppleLanguages = ["zh-Hans"]` |
 | 繁體中文 | `app.language = traditionalChinese`、`AppleLanguages = ["zh-Hant"]` |
+| 日本語 | `app.language = japanese`、`AppleLanguages = ["ja"]` |
 | English | `app.language = english`、`AppleLanguages = ["en"]` |
 
 - Foundation 在**进程启动时**读取 `AppleLanguages`，所以切换后必须重启；设置页会弹窗，`AppLanguage.relaunch()` 用 `open -n` 重开
-- 选项名称用各自语言显示（`中文（简体）` / `繁體中文` / `English`），只有「跟随系统」跟随界面语言
+- 选项名称用各自语言显示（`中文（简体）` / `繁體中文` / `日本語` / `English`），只有「跟随系统」跟随界面语言
 - 系统「关于」面板、访达简介读的是 `Info.plist` 的 `NSHumanReadableCopyright`，它由 `InfoPlist.xcstrings` 翻译，和自定义的「设置 → 关于」页无关
 - 单元测试：`WhaleSongTests/AppLanguageTests.swift`（写 `AppleLanguages` 时只看 App 自己的持久化域，避免 `UserDefaults.standard` 回落到系统值）
 
 ## 8. 添加新语言
 
-1. 在 `Localizable.xcstrings` 的每条 `localizations` 里加 `<lang>`（或在 Xcode 里给 target 加语言让它自动补空条目）
-2. `InfoPlist.xcstrings` 同理
-3. `Tools/generate_project.py` 里把 `<lang>` 加进 `knownRegions`
-4. `python3 Tools/generate_project.py` 重新生成工程
-5. 构建 + 跑校验脚本；用 `-AppleLanguages '(lang)'` 启动 App 目检
+1. 在 `Tools/translations/<lang>.json` 里按 `{"locale": "<lang>", "strings": {...}, "info": {...}}` 准备完整翻译
+2. 跑 `python3 Tools/apply_translation.py Tools/translations/<lang>.json`，同时写入两个 catalog
+3. `Tools/generate_project.py` 里把 `<lang>` 加进 `knownRegions`，重新生成工程
+4. 把 `<lang>` 加入 `Tools/check_localization.py` 的 `TARGET_LANGUAGES`
+5. 构建 + 跑校验脚本；用 `-AppleLanguages '(<lang>)'` 启动 App 目检
 
 ## 9. 常见故障
 

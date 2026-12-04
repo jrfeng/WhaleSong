@@ -372,6 +372,7 @@
 				en,
 				"zh-Hans",
 				"zh-Hant",
+				"ja",
 				Base,
 			);
 			mainGroup = B9340614599AB78F485950C7;

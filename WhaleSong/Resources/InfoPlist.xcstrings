@@ -22,6 +22,12 @@
             "state": "translated",
             "value": "Whale Song"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whale Song"
+          }
         }
       }
     },
@@ -42,6 +48,12 @@
           }
         },
         "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whale Song"
+          }
+        },
+        "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "Whale Song"
@@ -70,6 +82,12 @@
             "state": "translated",
             "value": "用於判斷藍牙音訊裝置是耳機還是音箱，以便在耳機斷開時暫停播放。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetoothオーディオデバイスがヘッドフォンかスピーカーかを判定し、ヘッドフォンが外れたときに再生を一時停止するために使用します。"
+          }
         }
       }
     },
@@ -92,6 +110,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "本地音樂播放器"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカル音楽プレイヤー"
           }
         }
       }

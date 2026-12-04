@@ -17,6 +17,7 @@ final class AppLanguageTests: XCTestCase {
         XCTAssertNil(AppLanguage.system.languageCode)
         XCTAssertEqual(AppLanguage.chinese.languageCode, "zh-Hans")
         XCTAssertEqual(AppLanguage.traditionalChinese.languageCode, "zh-Hant")
+        XCTAssertEqual(AppLanguage.japanese.languageCode, "ja")
         XCTAssertEqual(AppLanguage.english.languageCode, "en")
     }
 
@@ -42,6 +43,12 @@ final class AppLanguageTests: XCTestCase {
         AppLanguage.select(.traditionalChinese)
         XCTAssertEqual(AppLanguage.stored, .traditionalChinese)
         XCTAssertEqual(appDomainAppleLanguages, ["zh-Hant"])
+    }
+
+    func testSelectingJapaneseWritesAppleLanguages() {
+        AppLanguage.select(.japanese)
+        XCTAssertEqual(AppLanguage.stored, .japanese)
+        XCTAssertEqual(appDomainAppleLanguages, ["ja"])
     }
 
     func testSelectingSystemRemovesOverride() {
