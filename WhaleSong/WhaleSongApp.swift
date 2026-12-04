@@ -54,7 +54,7 @@ struct WhaleSongApp: App {
         }
         .defaultSize(width: 1000, height: 640)
         .commands {
-            MusicCommands(player: player, importer: importer)
+            MusicCommands(importer: importer)
         }
 
         Window("文件信息", id: "fileInfo") {
