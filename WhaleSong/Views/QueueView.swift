@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 /// 播放列表（右侧栏内容）
@@ -150,6 +151,7 @@ private struct QueueRowView: View {
         .contextMenu {
             Button("播放") { player.play(list: player.queue, startAt: index) }
             Button("下一首播放") { player.playNext(track) }
+            QueueAddToPlaylistMenu(track: track)
             Divider()
             Button("显示文件信息") {
                 fileInfoSelection.trackID = track.uid
@@ -157,6 +159,35 @@ private struct QueueRowView: View {
             }
             Button("从播放列表移除") { player.removeFromQueue(at: index) }
         }
+    }
+}
+
+/// 播放列表曲目右键的「加入歌单」子菜单，歌单顺序与侧栏一致。
+struct QueueAddToPlaylistMenu: View {
+    @Query private var playlists: [Playlist]
+    @Environment(\.modelContext) private var context
+    let track: Track
+
+    private var sortedPlaylists: [Playlist] {
+        playlists.sorted { lhs, rhs in
+            if lhs.sortOrder != rhs.sortOrder { return lhs.sortOrder < rhs.sortOrder }
+            return lhs.createdAt < rhs.createdAt
+        }
+    }
+
+    var body: some View {
+        Menu("加入歌单") {
+            ForEach(sortedPlaylists) { playlist in
+                Button(playlist.name) {
+                    LibraryActions.addToPlaylist(
+                        trackIDs: [track.uid],
+                        playlist: playlist,
+                        context: context
+                    )
+                }
+            }
+        }
+        .disabled(sortedPlaylists.isEmpty)
     }
 }
 

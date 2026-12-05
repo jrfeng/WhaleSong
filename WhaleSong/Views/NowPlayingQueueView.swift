@@ -118,6 +118,7 @@ private struct NowPlayingQueueRow: View {
         .contextMenu {
             Button("播放") { player.play(list: player.queue, startAt: index) }
             Button("下一首播放") { player.playNext(track) }
+            QueueAddToPlaylistMenu(track: track)
             Divider()
             Button("显示文件信息") {
                 fileInfoSelection.trackID = track.uid
