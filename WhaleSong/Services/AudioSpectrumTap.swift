@@ -29,12 +29,26 @@ final class AudioSpectrumTap: @unchecked Sendable {
     }
 
     /// 把 tap 挂到当前播放条目上；只允许成功调用一次。
+    /// 音轨信息改用 async load，避免 macOS 13 起废弃的同步 tracks API。
     @discardableResult
+    @MainActor
     func attach(to item: AVPlayerItem, asset: AVURLAsset? = nil) -> Bool {
         guard !didAttach, !didDetach, tap == nil else { return false }
-        guard let asset = asset ?? item.asset as? AVURLAsset,
-              let track = asset.tracks(withMediaType: .audio).first else { return false }
+        guard let asset = asset ?? item.asset as? AVURLAsset else { return false }
         didAttach = true
+
+        Task { @MainActor [weak self, weak item] in
+            guard let self, !self.didDetach, let item else { return }
+            guard let tracks = try? await asset.loadTracks(withMediaType: .audio),
+                  let track = tracks.first else { return }
+            self.install(track: track, on: item)
+        }
+        return true
+    }
+
+    @MainActor
+    private func install(track: AVAssetTrack, on item: AVPlayerItem) {
+        guard !didDetach, tap == nil else { return }
 
         let clientInfo = Unmanaged.passRetained(self)
         var callbacks = MTAudioProcessingTapCallbacks(
@@ -55,7 +69,7 @@ final class AudioSpectrumTap: @unchecked Sendable {
         )
         guard status == noErr, let tap = tapRef else {
             clientInfo.release()
-            return false
+            return
         }
 
         let params = AVMutableAudioMixInputParameters(track: track)
@@ -66,8 +80,6 @@ final class AudioSpectrumTap: @unchecked Sendable {
 
         self.item = item
         self.tap = tap
-        setActive(false)
-        return true
     }
 
     func isAttached(to item: AVPlayerItem) -> Bool {
