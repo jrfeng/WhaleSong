@@ -182,6 +182,14 @@
 - 若未来要做，先按 [performance.md](performance.md) 的列表分页方案评估，使用游标分页、数据库 predicate 和轻量 DTO，不要只做 UI 分页。
 - 当前仍保留全量 `@Query` 的「全部曲目」/歌单页，属于已知剩余项。
 
+### 36. 窗口关闭前清除工具栏搜索焦点
+- SwiftUI 工具栏 `.searchable` 搜索框有输入且仍是 first responder 时关闭窗口，会触发：
+  `Cannot remove an observer <SwiftUI.BarAppearanceBridge> for key path "displayMode" ... it is not registered as an observer`，崩溃类型为 `NSRangeException`。
+- 这是 SwiftUI 内部 `BarAppearanceBridge` 的工具栏 KVO 问题；最小 SwiftUI 工程可独立复现，不是 WhaleSong 业务代码造成的。
+- 当前规避：`ContentView.onDisappear` 先 `dismissSearch()`，再 `NSApp.keyWindow?.makeFirstResponder(nil)`。这一顺序实测可以避免崩溃。
+- 不要移除这段清理；也不要为了“更干净”把 `.searchable` 改成自定义搜索框或移动位置，除非重新完整验证「输入 → 中文组词 → 关闭窗口」。
+- `setPlaybackChromeHidden` 在隐藏工具栏前也会先 resign 搜索框，原因相同。
+
 ## 二、被否决 / 已撤销的方向（不要再提）
 
 | 方向 | 原因 |
