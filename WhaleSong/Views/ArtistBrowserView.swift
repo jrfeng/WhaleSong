@@ -35,33 +35,35 @@ struct ArtistBrowserView: View {
     }
 
     var body: some View {
-        List {
-            ForEach(artists) { artist in
-                Button {
-                    onOpenArtist(artist.name)
-                } label: {
-                    HStack(spacing: 10) {
-                        Image(systemName: "person.crop.circle")
-                            .font(.title3)
-                            .foregroundStyle(.secondary)
-                        Text(artist.name)
-                            .lineLimit(1)
-                        Spacer(minLength: 8)
-                        Text("\(artist.trackCount) 首")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .monospacedDigit()
+        VStack(spacing: 0) {
+            SearchFieldBar(text: $search, prompt: "搜索艺术家")
+            List {
+                ForEach(artists) { artist in
+                    Button {
+                        onOpenArtist(artist.name)
+                    } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: "person.crop.circle")
+                                .font(.title3)
+                                .foregroundStyle(.secondary)
+                            Text(artist.name)
+                                .lineLimit(1)
+                            Spacer(minLength: 8)
+                            Text("\(artist.trackCount) 首")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .monospacedDigit()
+                        }
+                        .contentShape(.rect)
                     }
-                    .contentShape(.rect)
+                    .buttonStyle(.plain)
+                    .help("查看艺术家「\(artist.name)」")
                 }
-                .buttonStyle(.plain)
-                .help("查看艺术家「\(artist.name)」")
+                ListBottomSpacer()
             }
-            ListBottomSpacer()
         }
         .listStyle(.inset)
         .navigationTitle(playbackOverlayVisible ? Text(verbatim: "") : Text(verbatim: String(localized: "sidebar.artists")))
-        .searchable(text: $search, placement: .toolbar, prompt: "搜索艺术家")
         .toolbar {
             ToolbarItem(placement: .automatic) {
                 Menu {

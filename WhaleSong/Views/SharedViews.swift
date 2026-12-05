@@ -30,6 +30,41 @@ enum SymbolImage {
     }
 }
 
+/// 内容区搜索框。搜索框放在内容里而不是 SwiftUI 工具栏，
+/// 避免 macOS 在关闭窗口/更新工具栏时触发 SearchTextView 的 NSRangeException。
+struct SearchFieldBar: View {
+    @Binding var text: String
+    let prompt: LocalizedStringKey
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "magnifyingglass")
+                .foregroundStyle(.secondary)
+            TextField(prompt, text: $text)
+                .textFieldStyle(.plain)
+            if !text.isEmpty {
+                Button {
+                    text = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.borderless)
+                .help("清除搜索")
+                .accessibilityLabel("清除搜索")
+            }
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(
+            Color(nsColor: .controlBackgroundColor),
+            in: RoundedRectangle(cornerRadius: 7, style: .continuous)
+        )
+        .padding(.horizontal, 14)
+        .padding(.vertical, 8)
+    }
+}
+
 /// 播放界面打开时为 true，底下的浏览器视图据此清空 navigationTitle，
 /// 否则窗口标题（如「专辑」「艺术家」）会残留在播放界面顶部
 private struct PlaybackOverlayVisibleKey: EnvironmentKey {
