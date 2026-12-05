@@ -40,36 +40,34 @@ struct AlbumBrowserView: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            SearchFieldBar(text: $search, prompt: "搜索专辑")
-            ScrollView {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 20)], alignment: .leading, spacing: 20) {
-                    ForEach(albums) { album in
-                        Button {
-                            onOpenAlbum(album.name)
-                        } label: {
-                            VStack(alignment: .leading, spacing: 6) {
-                                ArtworkImage(data: album.artworkData, size: 150, title: album.name)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                Text(album.name)
-                                    .font(.subheadline.weight(.medium))
-                                    .lineLimit(1)
-                                Text(album.artist)
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                    .lineLimit(1)
-                            }
+        ScrollView {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 20)], alignment: .leading, spacing: 20) {
+                ForEach(albums) { album in
+                    Button {
+                        onOpenAlbum(album.name)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 6) {
+                            ArtworkImage(data: album.artworkData, size: 150, title: album.name)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            Text(album.name)
+                                .font(.subheadline.weight(.medium))
+                                .lineLimit(1)
+                            Text(album.artist)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
                         }
-                        .buttonStyle(.plain)
-                        .help("查看专辑「\(album.name)」")
                     }
+                    .buttonStyle(.plain)
+                    .help("查看专辑「\(album.name)」")
                 }
-                .padding(24)
-                // 悬浮播放条会盖住内容，给最后一行留出可滚动的空白。
-                .padding(.bottom, playerBarHeight + 12)
             }
+            .padding(24)
+            // 悬浮播放条会盖住内容，给最后一行留出可滚动的空白。
+            .padding(.bottom, playerBarHeight + 12)
         }
         .navigationTitle(playbackOverlayVisible ? Text(verbatim: "") : Text(verbatim: String(localized: "sidebar.albums")))
+        .searchable(text: $search, placement: .toolbar, prompt: "搜索专辑")
         .toolbar {
             ToolbarItem(placement: .automatic) {
                 Menu {

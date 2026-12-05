@@ -225,7 +225,6 @@ struct TrackListView: View {
             if let folder = offlineFolder {
                 offlineBanner(folder)
             }
-            SearchFieldBar(text: $searchInput, prompt: "搜索标题 / 艺术家 / 专辑")
             Group {
                 if visible.isEmpty {
                     emptyView
@@ -240,6 +239,7 @@ struct TrackListView: View {
                 ? Text(verbatim: "")
                 : Text("\(visible.count) 首") + Text(" · ") + Text("已选 \(selectedIDs.count)")
         )
+        .searchable(text: $searchInput, placement: .toolbar, prompt: "搜索标题 / 艺术家 / 专辑")
         .onChange(of: searchInput) { _, value in
             searchTask?.cancel()
             searchTask = Task { @MainActor in
