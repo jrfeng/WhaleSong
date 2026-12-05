@@ -16,6 +16,13 @@ struct ContentView: View {
     @Environment(AudioSessionController.self) private var audioSession
     @Environment(\.modelContext) private var modelContext
 
+    /// 结束搜索框编辑前先丢弃 IME 的未上屏标记文本，避免 SearchTextView
+    /// 在 resignFirstResponder / 窗口关闭时抛出 NSRangeException。
+    private func discardSearchComposition(in window: NSWindow) {
+        guard let textView = window.firstResponder as? NSTextView else { return }
+        textView.inputContext?.discardMarkedText()
+    }
+
     /// 进入播放界面时隐藏顶部工具栏、窗口标题和副标题，退出时恢复
     private func setPlaybackChromeHidden(_ hidden: Bool) {
         let window = NSApp.windows.first { $0.identifier?.rawValue.hasPrefix("main") == true }
@@ -31,6 +38,7 @@ struct ContentView: View {
             // 搜索框仍在编辑时直接移除工具栏，AppKit 会在 endEditing
             // 过程中抛 NSRangeException；先结束编辑再隐藏工具栏。
             if window.firstResponder is NSTextView {
+                discardSearchComposition(in: window)
                 window.makeFirstResponder(nil)
             }
             window.toolbar?.isVisible = false
@@ -96,6 +104,7 @@ struct ContentView: View {
 
         DispatchQueue.main.async {
             if window.firstResponder is NSTextView {
+                discardSearchComposition(in: window)
                 window.makeFirstResponder(nil)
             }
             DispatchQueue.main.async {
@@ -172,6 +181,11 @@ struct ContentView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: .toggleQueueSidebar)) { _ in
             queueBinding.wrappedValue.toggle()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.willCloseNotification)) { notification in
+            guard let window = notification.object as? NSWindow,
+                  window.identifier?.rawValue.hasPrefix("main") == true else { return }
+            discardSearchComposition(in: window)
         }
         .onReceive(NotificationCenter.default.publisher(for: .showAllTracks)) { _ in
             selection = .library(.all)
