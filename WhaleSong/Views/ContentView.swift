@@ -82,27 +82,6 @@ struct ContentView: View {
         }
     }
 
-    /// 队列展开/收起会触发布局和工具栏更新；搜索框仍在编辑时先结束编辑，
-    /// 否则 AppKit 会在 NSSearchField endEditing 过程中抛 NSRangeException。
-    private func prepareForQueueLayoutChange() {
-        let window = NSApp.keyWindow
-            ?? NSApp.windows.first { $0.identifier?.rawValue.hasPrefix("main") == true }
-        guard let window else { return }
-        if window.firstResponder is NSTextView {
-            window.makeFirstResponder(nil)
-        }
-    }
-
-    private var queueBinding: Binding<Bool> {
-        Binding(
-            get: { showQueue },
-            set: { newValue in
-                if newValue != showQueue { prepareForQueueLayoutChange() }
-                showQueue = newValue
-            }
-        )
-    }
-
     var body: some View {
         NavigationSplitView {
             SidebarView(selection: $selection)
@@ -111,7 +90,7 @@ struct ContentView: View {
                 detailContent
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 if showQueue {
-                    QueueView(isPresented: queueBinding)
+                    QueueView(isPresented: $showQueue)
                         .frame(width: 300)
                         .transition(.move(edge: .trailing))
                 }
@@ -135,7 +114,7 @@ struct ContentView: View {
         .overlay(alignment: .bottom) {
             VStack(spacing: 8) {
                 ImportProgressOverlay()
-                PlayerBarView(showQueue: queueBinding, showNowPlaying: $showNowPlaying)
+                PlayerBarView(showQueue: $showQueue, showNowPlaying: $showNowPlaying)
             }
             .padding(.horizontal, 12)
             .padding(.bottom, 12)
@@ -163,7 +142,7 @@ struct ContentView: View {
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: .toggleQueueSidebar)) { _ in
-            queueBinding.wrappedValue.toggle()
+            showQueue.toggle()
         }
         .onReceive(NotificationCenter.default.publisher(for: .showAllTracks)) { _ in
             selection = .library(.all)
