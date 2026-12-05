@@ -1,123 +1,125 @@
-# Whale Song · 鲸歌
+# Whale Song
 
-[English](README.en.md) | 简体中文
+[简体中文](README.zh-Hans.md) | English
 
 ![version](https://img.shields.io/badge/version-0.4.11-blue)
 ![required](https://img.shields.io/badge/required-macOS14+-blue)
 ![license](https://img.shields.io/badge/license-GPL--3.0-blue)
 
-一个 macOS 本地音乐播放器。导入你的音乐文件夹，它负责整理、播放，并接管系统媒体键与「正在播放」。所有数据都在本机，不联网、不上传。
+A local music player for macOS. Point it at your music folders and it takes care of organizing, playback, and the system media keys and Now Playing panel. Everything stays on your Mac — no network, no account, no telemetry.
+
+Interface available in English, 简体中文, 繁體中文, 日本語, Deutsch, Français, Español, 한국어.
 
 <p align="center">
-  <img src="assets/screenshots/main-window.jpg" width="880" alt="Whale Song 主窗口">
+  <img src="assets/screenshots/main-window-en.jpg" width="880" alt="Whale Song main window">
 </p>
 
-## 播放器截图
+## Player Screenshots
 
-播放界面支持 7 种频谱样式，可在播放界面右键或「设置」里切换。
+Seven spectrum styles. Switch them by right-clicking in the player or in Settings.
 
 <p align="center">
-  <img src="assets/screenshots/spectrum-mirrored.jpg" width="880" alt="Whale Song 主窗口">
+  <img src="assets/screenshots/spectrum-mirrored-en.jpg" width="880" alt="Whale Song main window">
 </p>
 
-**频谱样式设置:**
+**Spectrum style setting:**
 
 <p align="center">
-  <img src="assets/screenshots/settings-spectrum.jpg" width="500" alt="频谱样式设置">
+  <img src="assets/screenshots/settings-spectrum-en.jpg" width="500" alt="Spectrum style setting">
 </p>
 
-## 下载安装
+## Download
 
-从 **[Releases](https://github.com/jrfeng/WhaleSong/releases/latest)** 下载最新的 `WhaleSong-x.y.zip`，解压后把 `WhaleSong.app` 拖进「应用程序」。
+Grab the latest `WhaleSong-x.y.zip` from **[Releases](https://github.com/jrfeng/WhaleSong/releases/latest)**, unzip it, and drag `WhaleSong.app` into Applications.
 
-App 是本地 ad-hoc 签名、未做公证，首次打开可能被 Gatekeeper 拦下——在访达里 **右键 App →「打开」** 即可，或者执行：
+The app is ad-hoc signed and not notarized, so Gatekeeper may block it on first launch. **Right-click the app → Open**, or run:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/WhaleSong.app
 ```
 
-需要 macOS 14 或更新版本。
+Requires macOS 14 or later.
 
-## 功能
+## Features
 
-**资料库**
+**Library**
 
-- 拖拽文件夹到窗口，或使用工具栏「导入音乐文件夹」；如果文件夹里有子文件夹，会先问你要不要一起导入，并可勾选「合并文件夹」决定是并进当前文件夹还是逐个建文件夹
-- 递归扫描子目录，按文件路径去重；重新扫描、标记丢失文件，删记录不删文件
-- 自动读取标题、艺术家、专辑、流派、作曲、年份、音轨号、时长、采样率、声道、码率、专辑封面
-- 支持 iCloud Drive：云端文件有角标，播放前自动下载，下载完成后角标变成绿色对勾；位于 iCloud 的音乐文件夹会在侧栏显示云盘图标
-- 侧边栏：全部曲目 / 收藏 / 专辑 / 艺术家 / 最近添加 / 最常播放 / 文件夹；支持搜索与多列排序，音乐文件夹可拖拽排序
-- 网络卷（SMB / WebDAV / NFS，经 Finder 挂载）可作为普通文件夹导入；卷名变化会自动重映射，未挂载时不会把歌曲标记为丢失；导入/扫描可取消
+- Drag a folder onto the window or use *Import Music Folder* from the toolbar; if the folder has subfolders, Whale Song asks whether to include them first, with a *Merge folders* option to either merge them into the current folder or create one folder entry per subfolder
+- Recursive folder scanning with path-based deduplication; rescan and mark missing files, delete records without touching the files
+- Reads title, artist, album, genre, composer, year, track number, duration, sample rate, channels, bitrate, and embedded artwork
+- iCloud Drive support: cloud-only files get a badge and are downloaded before playback, turning into a green checkmark once local; music folders stored in iCloud show a cloud-drive badge in the sidebar
+- Sidebar: All Tracks / Favorites / Albums / Artists / Recently Added / Most Played / Folders, with search and multi-column sorting; music folders can be reordered by dragging
+- Network volumes (SMB / WebDAV / NFS mounted via Finder) can be imported as regular folders; volume renames are remapped automatically, unmounted volumes no longer mark tracks as missing, and imports/scans can be cancelled
 
-**播放**
+**Playback**
 
-- 队列、随机播放、三种循环模式（不循环 / 列表 / 单曲）
-- 曲目右键「下一首播放」：插到当前曲目之后，下一次切歌优先播它
-- 底部悬浮播放条：进度、音量、静音、收藏，内容从毛玻璃下滚过
-- 播放列表侧栏：查看、清空、移除、拖拽排序、定位到正在播放、双击切歌
-- 冷启动恢复上次的队列和进度（不自动播放）
+- Queue, shuffle, and three repeat modes (off / all / one)
+- Right-click a track and choose “Play Next” to queue it right after the current song
+- Floating player bar with progress, volume, mute, and favorite — content scrolls behind the glass
+- Queue sidebar: inspect, clear, remove, drag to reorder, jump to the current song, double-click to play
+- Restores the last queue and playback position on launch (without auto-playing)
 
-**播放界面**
+**Now Playing**
 
-- 主窗口内整窗展开，封面取色的极光背景
-- 七种频谱样式：镜像、方块、柱状、圆点、声波丝带、山峦、环形频谱（右键或设置里切换）
-- 鼠标移动时出现玻璃关闭按钮，`Esc` 退出；鼠标停止移动 5 秒后，进度条和播放控制自动淡出，移动鼠标恢复
+- Full-window overlay inside the main window, with aurora backgrounds colored from the artwork
+- Seven spectrum styles: mirrored, blocks, bars, dots, ribbon, ridges, radial — switch by right-clicking or in Settings
+- A glass close button appears when the pointer moves, and `Esc` exits; the progress bar and playback controls fade out after 5 seconds of pointer inactivity and come back on movement
 
-**歌单**
+**Playlists**
 
-- 新建、重命名、删除、加入歌单；歌单名不能重复，侧栏里的歌单可以拖拽排序，歌单内的歌曲也可以拖拽调整顺序
-- 歌单可以导出 / 导入 JSON，换一台机器也能带走
+- Create, rename, delete, and add songs; playlist names must be unique, playlists in the sidebar can be reordered by dragging, and songs inside a playlist can be reordered too
+- Export and import playlists as JSON, so they travel between machines
 
-**系统集成**
+**System integration**
 
-- 控制中心、菜单栏显示「正在播放」，支持键盘媒体键
-- 输出设备、采样率、声道与设备切换实时显示
-- 断开 3.5mm 耳机或蓝牙耳机时自动暂停（设置 → 通用 → 耳机）
-- 其他 App 开始播放时自动暂停，结束后自动继续
+- Now Playing in Control Center and the menu bar, plus keyboard media keys
+- Live output device, sample rate, channels, and device switching
+- Pauses when 3.5 mm or Bluetooth headphones disconnect (*Settings → General → Headphones*)
+- Automatically pauses when another app starts playing, and resumes when it stops
 
-**界面与本地化**
+**Interface and localization**
 
-- 原生 SwiftUI；macOS 26 及以上用系统液态玻璃，旧系统回退到系统材质；跟随浅色 / 深色
-- 没有封面的曲目可选「首字符 + 渐变背景」占位，或切换回默认音符图标（设置 → 通用 → 封面占位）
+- Native SwiftUI; system liquid glass on macOS 26+, falling back to system materials on older systems; follows light and dark appearance
+- Tracks without artwork can use an initial + gradient placeholder, or the default note icon (*Settings → General → Artwork Placeholder*)
 
-**多语言界面**
+**Multilingual interface**
 
-支持 8 种界面语言：
+Eight interface languages are available:
 
-| 界面语言 | 语言代码 |
+| Language | Code |
 |---|---|
-| 简体中文 | `zh-Hans` |
-| 繁體中文 | `zh-Hant` |
-| 日本語 | `ja` |
-| Deutsch | `de` |
-| Français | `fr` |
-| Español | `es` |
-| 한국어 | `ko` |
+| Simplified Chinese | `zh-Hans` |
+| Traditional Chinese | `zh-Hant` |
+| Japanese | `ja` |
+| German | `de` |
+| French | `fr` |
+| Spanish | `es` |
+| Korean | `ko` |
 | English | `en` |
 
-- 默认跟随系统语言，也可以在「设置 → 通用 → 语言」里手动指定
-- 切换后需要重启 App 才会生效
-- 所有界面文案完整翻译，覆盖菜单、设置、播放界面、文件信息、导入导出和错误提示
-- 繁体中文、日语、德语、法语、西班牙语和韩语均使用对应地区的常见术语；德语、法语、西班牙语已处理单复数
+- Follows the system language by default; choose a specific language in *Settings → General → Language*
+- A relaunch is required after changing the language
+- Every interface string is translated, covering menus, settings, Now Playing, file info, playlist import/export, and error messages
+- Traditional Chinese, Japanese, German, French, Spanish, and Korean use region-appropriate terminology; German, French, and Spanish include plural handling
 
-## 从源码构建
+## Build from source
 
-运行需要 **macOS 14+**；从源码构建需要 **完整 Xcode 26+**（本仓库用 Xcode 27.2 验证过）——命令行工具不够，SwiftData / SwiftUI 宏需要 Xcode 工具链，液态玻璃 API 也需要 macOS 26 及以上的 SDK。
+Running it needs **macOS 14+**; building from source needs a **full Xcode 26+** installation (verified with Xcode 27.2) — Command Line Tools alone are not enough, since SwiftData and SwiftUI macros require the Xcode toolchain and the liquid glass APIs need the macOS 26 SDK or later.
 
 ```bash
 git clone https://github.com/jrfeng/WhaleSong.git
 cd WhaleSong
-./build.sh                 # 编译 Release、生成图标、打包并本地签名
+./build.sh                 # release build, icon generation, bundling, ad-hoc signing
 open build/WhaleSong.app
 ```
 
-也可以直接用 Xcode 打开 `WhaleSong.xcodeproj`，选 `WhaleSong` scheme 后 `⌘R`。工程文件由 `Tools/generate_project.py` 生成，新增源文件后需要重新跑一次：
+You can also open `WhaleSong.xcodeproj` in Xcode, select the `WhaleSong` scheme, and press `⌘R`. The project file is generated by `Tools/generate_project.py`, so rerun it after adding or removing source files:
 
 ```bash
 python3 Tools/generate_project.py
 ```
 
-跑测试：
+Run the tests:
 
 ```bash
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
@@ -125,29 +127,29 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
   -configuration Debug -derivedDataPath build/DiagDerived test
 ```
 
-## 数据与隐私
+## Data and privacy
 
-- 资料库：`~/Library/Application Support/WhaleSong/WhaleSong.store`（SwiftData SQLite）
-- 偏好（音量、循环、随机、上次播放进度、界面语言）：系统 `UserDefaults`
-- 不联网、无账号、无遥测；封面只读文件里自带的
+- Library: `~/Library/Application Support/WhaleSong/WhaleSong.store` (SwiftData SQLite)
+- Preferences (volume, repeat, shuffle, last playback position, interface language): system `UserDefaults`
+- No network access, no accounts, no telemetry; artwork is read from the files themselves
 
-## 已知限制
+## Known limitations
 
-- 播放格式以当前 macOS 的 AVFoundation 支持为准，例如 MP3 / AAC / ALAC / WAV / AIFF / FLAC / CAF；较新的系统还可能支持 Ogg / Opus。完整列表可在「设置 → 资料库 → 支持的音频格式」查看。WMA、APE、DSD 不在支持范围内
-- 格式列表由系统决定，升级 macOS 后会自动重新探测，不需要更新 App
-- 没有在线曲库、歌词、封面下载
-- 歌单只支持自有 JSON 格式，不能导出 M3U / XSPF
-- iCloud 云端文件下载没有百分比进度（系统不提供）
-- 歌曲列表暂未做分页或懒加载，曲目数量特别大的歌单或音乐文件夹在打开、搜索、排序时可能出现卡顿
-- 网络卷支持仍属实验性功能，尚未经过完整测试。App 不直接实现 SMB/WebDAV 协议，而是依赖 macOS 通过 Finder 挂载的卷；建议先备份资料库再使用
-- 未做 App Store 沙盒与公证
+- Supported playback formats follow AVFoundation on the running macOS: MP3, AAC, ALAC, WAV, AIFF, FLAC, CAF, and on newer systems Ogg/Opus as well. The full list is available in Settings → Library → Supported audio formats. WMA, APE, and DSD are not supported
+- The format list is system-provided and is re-detected after a macOS upgrade; no app update is required
+- No online catalog, lyrics, or artwork downloads
+- Playlists only use the app's own JSON format, no M3U / XSPF export
+- iCloud downloads show no percentage progress (the system doesn't provide one)
+- The track list is not paginated or lazily loaded; very large playlists or music folders may lag when opening, searching, or sorting
+- Network volume support is experimental and has not been fully tested. The app does not implement SMB/WebDAV itself; it relies on volumes mounted by macOS via Finder. Back up your library first
+- Not sandboxed or notarized for the App Store
 
-## 相关链接
+## Links
 
-- [Releases](https://github.com/jrfeng/WhaleSong/releases) —— 下载与更新记录
-- [Issues](https://github.com/jrfeng/WhaleSong/issues) —— 问题反馈
-- [AGENTS.md](AGENTS.md) · [docs/agent/](docs/agent/) —— 给 AI 编码代理的开发文档
+- [Releases](https://github.com/jrfeng/WhaleSong/releases) — downloads and changelogs
+- [Issues](https://github.com/jrfeng/WhaleSong/issues) — bug reports and feedback
+- [AGENTS.md](AGENTS.md) · [docs/agent/](docs/agent/) — development docs for AI coding agents
 
-## 许可证
+## License
 
 [GPL-3.0](LICENSE) © 2026 jrfeng

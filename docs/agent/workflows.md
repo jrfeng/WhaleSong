@@ -76,7 +76,7 @@ git -c user.name="AI-Assistant" -c user.email="$(git config user.email)" commit 
 
 前置：`dev` 上功能完成、测试全绿、**用户明确同意发版**。
 
-版本号共有三处，发版时必须一起改：`Info.plist` 的两个字段，以及两份 README 顶部的 `version` 徽章。
+版本号共有三处，发版时必须一起改：`Info.plist` 的两个字段，以及两份 README 顶部的 `version` 徽章（`README.md` 英文、`README.zh-Hans.md` 中文）。
 
 ```bash
 # 1) 合并 dev -> main
@@ -84,7 +84,7 @@ git checkout main && git merge --no-ff dev
 
 # 2) 改版本号
 #    WhaleSong/Resources/Info.plist: CFBundleShortVersionString / CFBundleVersion
-#    README.md / README.en.md: version badge（badge/version-X.Y.Z-blue）
+#    README.md / README.zh-Hans.md: version badge（badge/version-X.Y.Z-blue）
 
 # 3) 构建并确认版本
 ./build.sh
@@ -103,6 +103,10 @@ git push origin vX.Y
 ditto -c -k --keepParent build/WhaleSong.app build/WhaleSong-X.Y.zip
 # 用 GitHub API 创建 release 并上传 asset（或网页手动上传）
 ```
+
+Release notes 使用中英双语：**英文在前，中文在后**。
+
+README 默认英文：`README.md`；中文版本为 `README.zh-Hans.md`。
 
 发布记录（0.1、0.2 的 Release 链接）在 README 底部。
 

@@ -1,7 +1,7 @@
 # AGENTS.md · 给 AI 编码代理的工作说明
 
 > 这是本仓库给编码代理（agent）的入口文档。**开始任何任务前先读本文件**，再按需读 `docs/agent/` 下的细分文档。
-> 人类读者看 [README.md](README.md) 即可。
+> 人类读者看 [README.md](README.md)（英文）或 [README.zh-Hans.md](README.zh-Hans.md)（中文）即可。
 
 ## 1. 先读顺序
 
