@@ -88,6 +88,7 @@ struct ContentView: View {
         } detail: {
             HStack(spacing: 0) {
                 detailContent
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 if showQueue {
                     QueueView(isPresented: $showQueue)
                         .frame(width: 300)
