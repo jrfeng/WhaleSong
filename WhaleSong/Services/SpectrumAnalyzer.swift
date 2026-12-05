@@ -29,16 +29,10 @@ final class SpectrumAnalyzer: @unchecked Sendable {
 
     private var sampleRate: Double = 44100
     private var bandRanges: [(Int, Int)] = []
-    private var frequencyRange: SpectrumFrequencyRange
 
-    init(
-        bandCount: Int = SpectrumAnalyzer.defaultBandCount,
-        fftSize: Int = 2048,
-        frequencyRange: SpectrumFrequencyRange? = nil
-    ) {
+    init(bandCount: Int = SpectrumAnalyzer.defaultBandCount, fftSize: Int = 2048) {
         self.bandCount = bandCount
         self.fftSize = fftSize
-        self.frequencyRange = frequencyRange ?? .current
         log2n = vDSP_Length(log2(Float(fftSize)))
         fftSetup = vDSP_create_fftsetup(log2n, FFTRadix(kFFTRadix2))!
         var window = [Float](repeating: 0, count: fftSize)
@@ -89,7 +83,6 @@ final class SpectrumAnalyzer: @unchecked Sendable {
 
     func configure(sampleRate: Double) {
         self.sampleRate = sampleRate > 0 ? sampleRate : 44100
-        refreshFrequencyRangeIfNeeded()
         updateBandRanges()
     }
 
@@ -150,7 +143,6 @@ final class SpectrumAnalyzer: @unchecked Sendable {
     }
 
     private func computeBands(samples: [Float], count: Int) -> [Float] {
-        refreshFrequencyRangeIfNeeded()
         var bands = [Float](repeating: 0, count: bandCount)
         guard count > 0 else { return bands }
         var frame = Array(samples.prefix(fftSize))
@@ -203,17 +195,10 @@ final class SpectrumAnalyzer: @unchecked Sendable {
 
     // MARK: - 辅助
 
-    private func refreshFrequencyRangeIfNeeded() {
-        let current = SpectrumFrequencyRange.current
-        guard current != frequencyRange else { return }
-        frequencyRange = current
-        updateBandRanges()
-    }
-
     private func updateBandRanges() {
         let binHz = sampleRate / Double(fftSize)
-        let low = frequencyRange.low
-        let high = min(frequencyRange.high, sampleRate / 2)
+        let low = 40.0
+        let high = min(16000.0, sampleRate / 2)
         guard high > low else { bandRanges = []; return }
 
         // 低频段在 1024 点 FFT 下可能不足一个 bin，逐段保证至少占 1 个 bin，

@@ -5,13 +5,10 @@ struct AudioSettingsView: View {
     @Environment(AudioSessionController.self) private var session
     @Environment(NowPlayingController.self) private var nowPlaying
     @Environment(PlayerController.self) private var player
-    @AppStorage(SpectrumFrequencyRange.defaultsKey) private var spectrumRange =
-        SpectrumFrequencyRange.defaultValue.rawValue
 
     var body: some View {
         Form {
             outputSection
-            spectrumSection
             interruptionSection
             mediaSection
         }
@@ -30,23 +27,6 @@ struct AudioSettingsView: View {
             Text("输出设备")
         } footer: {
             Text("设备切换（如拔掉耳机、连接蓝牙）会自动更新这里的信息。")
-        }
-    }
-
-    private var spectrumSection: some View {
-        Section {
-            Picker("频率范围", selection: Binding(
-                get: { SpectrumFrequencyRange(rawValue: spectrumRange) ?? .defaultValue },
-                set: { spectrumRange = $0.rawValue }
-            )) {
-                ForEach(SpectrumFrequencyRange.allCases) { range in
-                    Text(range.label).tag(range)
-                }
-            }
-        } header: {
-            Text("频率范围")
-        } footer: {
-            Text("只影响频谱的显示范围，不改变音频本身。")
         }
     }
 

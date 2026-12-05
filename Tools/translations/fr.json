@@ -278,9 +278,7 @@
     "暂停": "Pause",
     "上一曲": "Piste précédente",
     "下一曲": "Piste suivante",
-    "顺序播放": "Lecture dans l’ordre",
-    "频率范围": "Plage de fréquences",
-    "只影响频谱的显示范围，不改变音频本身。": "Modifie uniquement la plage d’affichage du spectre, pas l’audio."
+    "顺序播放": "Lecture dans l’ordre"
   },
   "plurals": {
     "%lld 声道": {

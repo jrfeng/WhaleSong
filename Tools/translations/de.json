@@ -278,9 +278,7 @@
     "暂停": "Pausieren",
     "上一曲": "Vorheriger Titel",
     "下一曲": "Nächster Titel",
-    "顺序播放": "In Reihenfolge",
-    "频率范围": "Frequenzbereich",
-    "只影响频谱的显示范围，不改变音频本身。": "Ändert nur den Anzeigebereich des Spektrums, nicht die Audiodaten."
+    "顺序播放": "In Reihenfolge"
   },
   "plurals": {
     "%lld 声道": {
