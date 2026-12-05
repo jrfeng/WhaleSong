@@ -82,32 +82,24 @@ struct ContentView: View {
         }
     }
 
-    /// 队列展开/收起会触发布局和工具栏更新；搜索框仍在编辑时先让搜索框退出编辑。
-    /// 如果和布局变化放在同一个 runloop，AppKit 的 NSSearchField endEditing 会抛 NSRangeException；
-    /// 因此把退出编辑和切换拆到后续两个 runloop。
-    private func setQueueVisibility(_ newValue: Bool) {
-        guard newValue != showQueue else { return }
+    /// 队列展开/收起会触发布局和工具栏更新；搜索框仍在编辑时先结束编辑，
+    /// 否则 AppKit 会在 NSSearchField endEditing 过程中抛 NSRangeException。
+    private func prepareForQueueLayoutChange() {
         let window = NSApp.keyWindow
             ?? NSApp.windows.first { $0.identifier?.rawValue.hasPrefix("main") == true }
-        guard let window, window.firstResponder is NSTextView else {
-            showQueue = newValue
-            return
-        }
-
-        DispatchQueue.main.async {
-            if window.firstResponder is NSTextView {
-                window.makeFirstResponder(nil)
-            }
-            DispatchQueue.main.async {
-                showQueue = newValue
-            }
+        guard let window else { return }
+        if window.firstResponder is NSTextView {
+            window.makeFirstResponder(nil)
         }
     }
 
     private var queueBinding: Binding<Bool> {
         Binding(
             get: { showQueue },
-            set: { setQueueVisibility($0) }
+            set: { newValue in
+                if newValue != showQueue { prepareForQueueLayoutChange() }
+                showQueue = newValue
+            }
         )
     }
 
