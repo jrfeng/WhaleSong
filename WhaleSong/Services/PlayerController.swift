@@ -32,6 +32,8 @@ final class PlayerController {
     private var lastPositionPersist = Date.distantPast
     private var isRestoringPosition = false
     private var isSeeking = false
+    private var pendingRestore: (item: AVPlayerItem, seconds: Double)?
+    private var itemStatusObservation: NSKeyValueObservation?
     /// 「下一首播放」指定的一次性曲目
     private var queuedNextTrackID: UUID?
     private let context: ModelContext
@@ -331,6 +333,7 @@ final class PlayerController {
     }
 
     func clearQueue() {
+        cancelPendingRestore()
         queuedNextTrackID = nil
         queue = []
         queueIndex = 0
@@ -355,6 +358,7 @@ final class PlayerController {
         guard currentRemoved || queue.contains(where: { ids.contains($0.uid) }) else { return }
 
         if currentRemoved {
+            cancelPendingRestore()
             queue.removeAll { ids.contains($0.uid) }
             queueIndex = 0
             currentTrack = nil
@@ -403,6 +407,7 @@ final class PlayerController {
     }
 
     private func loadCurrent() {
+        cancelPendingRestore()
         guard queue.indices.contains(queueIndex) else { return }
         let track = queue[queueIndex]
         currentTrack = track
@@ -546,6 +551,7 @@ final class PlayerController {
 
     /// 队列里没有任何可用文件：停止并清空当前播放，避免递归切歌或界面卡死。
     private func stopForNoPlayableTracks() {
+        cancelPendingRestore()
         player.pause()
         player.replaceCurrentItem(with: nil)
         clearItemFailureObserver()
@@ -679,6 +685,55 @@ final class PlayerController {
         defaults.set(position, forKey: Self.positionKey)
     }
 
+    /// AVPlayer 在 item 还没有 readyToPlay 时执行 seek 可能直接返回失败，
+    /// 结果就是进度保存了、冷启动却从 0 开始。这里等 item 就绪后再 seek。
+    private func beginRestoreSeek(on item: AVPlayerItem, to seconds: Double) {
+        pendingRestore = (item, seconds)
+        isRestoringPosition = true
+        itemStatusObservation?.invalidate()
+        itemStatusObservation = item.observe(\.status, options: [.initial, .new]) { [weak self] item, _ in
+            Task { @MainActor [weak self] in
+                guard let self,
+                      self.pendingRestore?.item === item else { return }
+                switch item.status {
+                case .readyToPlay:
+                    self.performRestoreSeek(on: item, to: seconds)
+                case .failed:
+                    self.cancelPendingRestore()
+                    self.notifyPlaybackObserver()
+                default:
+                    break
+                }
+            }
+        }
+    }
+
+    private func performRestoreSeek(on item: AVPlayerItem, to seconds: Double) {
+        guard pendingRestore?.item === item else { return }
+        player.seek(
+            to: CMTime(seconds: seconds, preferredTimescale: 600),
+            toleranceBefore: .zero,
+            toleranceAfter: .zero
+        ) { [weak self] finished in
+            Task { @MainActor [weak self] in
+                guard let self,
+                      self.pendingRestore?.item === item else { return }
+                if finished {
+                    self.currentTime = seconds
+                }
+                self.cancelPendingRestore()
+                self.notifyPlaybackObserver()
+            }
+        }
+    }
+
+    private func cancelPendingRestore() {
+        pendingRestore = nil
+        itemStatusObservation?.invalidate()
+        itemStatusObservation = nil
+        isRestoringPosition = false
+    }
+
     /// 冷启动时恢复上次的播放队列（不自动播放）
     func restoreLastSession() {
         guard queue.isEmpty else { return }
@@ -735,16 +790,7 @@ final class PlayerController {
                     : 0
                 let item = makeItem(for: track.fileURL)
                 player.replaceCurrentItem(with: item)
-                isRestoringPosition = true
-                player.seek(
-                    to: CMTime(seconds: currentTime, preferredTimescale: 600),
-                    toleranceBefore: .zero,
-                    toleranceAfter: .zero
-                ) { [weak self] _ in
-                    Task { @MainActor in
-                        self?.isRestoringPosition = false
-                    }
-                }
+                beginRestoreSeek(on: item, to: currentTime)
                 player.volume = Float(volume)
                 player.isMuted = isMuted
             }

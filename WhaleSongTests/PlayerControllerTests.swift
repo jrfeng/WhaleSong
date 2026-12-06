@@ -416,6 +416,12 @@ final class PlayerControllerTests: XCTestCase {
         XCTAssertFalse(relaunched.isPlaying, "冷启动恢复不应自动播放")
         XCTAssertTrue(relaunched.duration > 0)
         XCTAssertEqual(relaunched.currentTime, 1.0, accuracy: 0.2, "应恢复上次播放位置")
+
+        // 真实播放也必须从保存位置继续，而不是 UI 显示 1 秒、声音从 0 开始。
+        relaunched.togglePlay()
+        let resumed = await waitUntil({ relaunched.currentTime > 1.05 }, timeout: 0.8)
+        XCTAssertTrue(resumed, "恢复后播放应从上次位置继续，实际为 \(relaunched.currentTime)")
+        relaunched.pause()
     }
 
     func testRemoveFromQueueAdvancesCurrentTrack() throws {
