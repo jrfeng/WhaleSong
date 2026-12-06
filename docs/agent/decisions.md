@@ -46,9 +46,10 @@
 - 曾实现粒子频谱（从频段位置发射、随机初始透明度、速度随强度），效果不好，已删除。
 - 设计思路保留在文档里，将来可重做。
 
-### 10. 数据迁移链
-- `StoreLocation` 会按 `NutMusic.store` → `MusicPlayer.store` 顺序迁移到 `WhaleSong.store`。
-- 改存储位置时保留这条迁移，避免老用户资料库变空。
+### 10. 数据存储位置
+- 资料库固定存放在 `~/Library/Application Support/WhaleSong/WhaleSong.store`。
+- 不再保留旧应用名目录的自动迁移链；正常启动不会读取或迁移旧目录。
+- 如未来确实需要迁移历史数据，应做一次性独立工具，不要放进正常启动路径。
 
 ### 11. 本地化
 - String Catalog（`Localizable.xcstrings`、`InfoPlist.xcstrings`）+ `String(localized:)`。

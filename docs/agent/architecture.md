@@ -94,7 +94,7 @@ Utilities/        无状态工具与轻量协调器
 | 歌单/文件夹排序偏好 | `Playlist.usesDefaultOrder/sortKeyRaw/sortAscending`、`LibraryFolder.sortKeyRaw/sortAscending`（SwiftData） |
 | 固定选项卡排序偏好 | `UserDefaults`：`trackSort.<selection.id>.key` / `.ascending` |
 
-旧版本（NutMusic / MusicPlayer）的资料库由 `StoreLocation.migrateLegacyStoreIfNeeded` 一次性搬入新目录。
+资料库固定读取 `~/Library/Application Support/WhaleSong/WhaleSong.store`；不再读取旧应用目录。
 
 ## 7. 本地化
 
