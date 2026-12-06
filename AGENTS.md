@@ -38,6 +38,8 @@ Whale Song（鲸歌）：macOS 本地音乐播放器，SwiftUI + SwiftData + AVF
 6. **不要动已验证的窗口行为**：见 [decisions.md](docs/agent/decisions.md)，尤其是「播放界面是主窗口内 overlay」「主窗口是单实例 `Window`」「不要给根视图加 `.frame(minWidth:)` / 全局 `.animation`」。
 7. **优先保证跨平台**：新增/修改代码尽量使用 SwiftUI、SwiftData、AVFoundation、Foundation 等跨平台 API。必须使用 AppKit、Core Audio HAL、NSWorkspace、IOBluetooth 等 macOS 专属能力时，用 `#if os(macOS)` 隔离，或为移动端提供等价实现。
    **如果本次改动暂时只能支持 macOS、会降低跨平台能力，或需要新增平台专属文件/依赖，必须在汇报中明确提醒人类开发者，不要静默引入。**
+8. **改代码前先确认方案**：任何代码修改前，先给出技术方案、影响文件、执行步骤和验证方式，等人类开发者明确确认后再开始修改。只读调查和实验方案的讨论可以先进行。
+9. **BUG 修复确认后再提交**：BUG 修复类需求不要改完直接 commit。先完成构建/测试，并让人类开发者实际复现确认 BUG 已修复；只有人类明确确认后，才能提交。
 
 ## 4. 常用命令
 
@@ -72,6 +74,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 - [ ] 共享核心改动后跑过 `python3 Tools/check_platform_boundaries.py`
 - [ ] 没有引入全局 `.animation` / 根视图固定尺寸（会复现侧栏抖动）
 - [ ] 用户可见文案走 `String(localized:)`，并更新 `Localizable.xcstrings`
+- [ ] BUG 修复类改动已等人类确认修复后再提交
 - [ ] 只提交本次改动，不夹带无关文件（例如别人正在改的 `InfoPlist.xcstrings`）
 - [ ] 数据读取/导入/列表性能改动是否符合 [performance.md](docs/agent/performance.md)
 - [ ] 发版时 `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` 与两份 README 的 `version` 徽章已同步更新
@@ -92,7 +95,10 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 
 ## 7. 与用户协作
 
-- 用户偏好简洁、可验证的改动；大改前先给方案/草图，确认后再动手
+- 用户偏好简洁、可验证的改动
+- **任何代码修改前先给技术方案和执行步骤，等人类确认后再动手**
+- **BUG 修复完成后先不 commit，等人类实际确认修复后再提交**
+- 大改前先给方案/草图，确认后再动手
 - 用户对**视觉**很敏感：改 UI 时优先原生样式，别自创风格
 - 发版、合并 `main`、改 bundle id、删除用户数据等操作必须先问
 - 汇报时给出：改了什么、为什么、如何验证、遗留什么
