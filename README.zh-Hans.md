@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-![version](https://img.shields.io/badge/version-0.4.11-blue)
+![version](https://img.shields.io/badge/version-0.4.12-blue)
 ![required](https://img.shields.io/badge/required-macOS14+-blue)
 ![license](https://img.shields.io/badge/license-GPL--3.0-blue)
 
