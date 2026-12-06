@@ -74,14 +74,14 @@ git -c user.name="AI-Assistant" -c user.email="$(git config user.email)" commit 
 
 前置：`dev` 上功能完成、测试全绿、**用户明确同意发版**。
 
-版本号共有三处，发版时必须一起改：`Info.plist` 的两个字段，以及两份 README 顶部的 `version` 徽章（`README.md` 英文、`README.zh-Hans.md` 中文）。
+版本号的唯一来源是 Xcode build settings：`MARKETING_VERSION`（显示版本）和 `CURRENT_PROJECT_VERSION`（Build）。发版时同时更新这两项，以及两份 README 顶部的 `version` 徽章（`README.md` 英文、`README.zh-Hans.md` 中文）。`Info.plist` 通过 `$(MARKETING_VERSION)` / `$(CURRENT_PROJECT_VERSION)` 自动取值，不要再手写版本号。
 
 ```bash
 # 1) 合并 dev -> main
 git checkout main && git merge --no-ff dev
 
 # 2) 改版本号
-#    WhaleSong/Resources/Info.plist: CFBundleShortVersionString / CFBundleVersion
+#    WhaleSong.xcodeproj: MARKETING_VERSION / CURRENT_PROJECT_VERSION（Xcode General 页也可改）
 #    README.md / README.zh-Hans.md: version badge（badge/version-X.Y.Z-blue）
 
 # 3) 构建并确认版本

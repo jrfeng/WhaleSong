@@ -21,7 +21,7 @@ Whale Song（鲸歌）：macOS 本地音乐播放器，SwiftUI + SwiftData + AVF
 
 - 仓库：<https://github.com/jrfeng/WhaleSong>
 - 本地工作区：`~/Documents/WhaleSong`
-- 版本：见 `WhaleSong/Resources/Info.plist` 的 `CFBundleShortVersionString`
+- 版本：见 Xcode build settings 的 `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION`
 - 部署目标：macOS 14.0（运行）；构建需要完整 Xcode 26+（本机 Xcode 27.2）
 
 ## 3. 硬约束（违反会直接失败或返工）
@@ -74,7 +74,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 - [ ] 用户可见文案走 `String(localized:)`，并更新 `Localizable.xcstrings`
 - [ ] 只提交本次改动，不夹带无关文件（例如别人正在改的 `InfoPlist.xcstrings`）
 - [ ] 数据读取/导入/列表性能改动是否符合 [performance.md](docs/agent/performance.md)
-- [ ] 发版时 `Info.plist` 与两份 README 的 `version` 徽章已同步更新
+- [ ] 发版时 `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` 与两份 README 的 `version` 徽章已同步更新
 
 ## 6. 目录速查
 
