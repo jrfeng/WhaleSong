@@ -34,6 +34,8 @@ final class PlayerController {
     private var isSeeking = false
     private var pendingRestore: (item: AVPlayerItem, seconds: Double)?
     private var itemStatusObservation: NSKeyValueObservation?
+    private var restoreSeekRequested = false
+    private var playAfterRestore = false
     /// 「下一首播放」指定的一次性曲目
     private var queuedNextTrackID: UUID?
     private let context: ModelContext
@@ -100,6 +102,10 @@ final class PlayerController {
             queueIndex = 0
             loadCurrent()
             playCurrent()
+            return
+        }
+        if pendingRestore != nil {
+            playAfterRestore = true
             return
         }
         syncMissingStatus(in: [track])
@@ -689,6 +695,8 @@ final class PlayerController {
     /// 结果就是进度保存了、冷启动却从 0 开始。这里等 item 就绪后再 seek。
     private func beginRestoreSeek(on item: AVPlayerItem, to seconds: Double) {
         pendingRestore = (item, seconds)
+        restoreSeekRequested = false
+        playAfterRestore = false
         isRestoringPosition = true
         itemStatusObservation?.invalidate()
         itemStatusObservation = item.observe(\.status, options: [.initial, .new]) { [weak self] item, _ in
@@ -709,7 +717,8 @@ final class PlayerController {
     }
 
     private func performRestoreSeek(on item: AVPlayerItem, to seconds: Double) {
-        guard pendingRestore?.item === item else { return }
+        guard pendingRestore?.item === item, !restoreSeekRequested else { return }
+        restoreSeekRequested = true
         player.seek(
             to: CMTime(seconds: seconds, preferredTimescale: 600),
             toleranceBefore: .zero,
@@ -721,8 +730,15 @@ final class PlayerController {
                 if finished {
                     self.currentTime = seconds
                 }
+                let shouldPlay = self.playAfterRestore
                 self.cancelPendingRestore()
                 self.notifyPlaybackObserver()
+                if shouldPlay {
+                    self.player.play()
+                    self.isPlaying = true
+                    self.updateSpectrumActivity()
+                    self.notifyPlaybackObserver()
+                }
             }
         }
     }
@@ -731,6 +747,8 @@ final class PlayerController {
         pendingRestore = nil
         itemStatusObservation?.invalidate()
         itemStatusObservation = nil
+        restoreSeekRequested = false
+        playAfterRestore = false
         isRestoringPosition = false
     }
 
