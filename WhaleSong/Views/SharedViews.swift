@@ -246,6 +246,39 @@ struct GlassPanelSurface: ViewModifier {
     }
 }
 
+/// 播放列表搜索框：内容区样式，避免走 toolbar search。
+struct QueueSearchField: View {
+    @Binding var text: String
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "magnifyingglass")
+                .foregroundStyle(.secondary)
+            TextField("搜索标题 / 艺术家 / 专辑", text: $text)
+                .textFieldStyle(.plain)
+            if !text.isEmpty {
+                Button {
+                    text = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.borderless)
+                .help("清除搜索")
+                .accessibilityLabel("清除搜索")
+            }
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(
+            Color(nsColor: .controlBackgroundColor),
+            in: RoundedRectangle(cornerRadius: 7, style: .continuous)
+        )
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+    }
+}
+
 /// 进度条只在松手时 seek；拖动过程中只更新本地位置，避免连续 seek。
 struct SeekSlider: View {
     let currentTime: Double

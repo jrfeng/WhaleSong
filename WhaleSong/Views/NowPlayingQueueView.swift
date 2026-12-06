@@ -4,47 +4,90 @@ import SwiftUI
 struct NowPlayingQueueView: View {
     @Environment(PlayerController.self) private var player
     @Binding var isPresented: Bool
+    @State private var searchText = ""
 
     var body: some View {
         ScrollViewReader { proxy in
             VStack(spacing: 0) {
                 header(proxy)
+                QueueSearchField(text: $searchText)
                 List {
-                ForEach(Array(player.queue.enumerated()), id: \.element.uid) { index, track in
-                    NowPlayingQueueRow(index: index, track: track)
-                        .id(track.uid)
-                }
-                    .onMove { source, destination in
-                        player.moveQueueItems(from: source, to: destination)
+                    if searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        ForEach(Array(player.queue.enumerated()), id: \.element.uid) { index, track in
+                            queueRow(index: index, track: track)
+                        }
+                        .onMove { source, destination in
+                            player.moveQueueItems(from: source, to: destination)
+                        }
+                    } else {
+                        ForEach(filteredQueue, id: \.track.uid) { item in
+                            queueRow(index: item.index, track: item.track)
+                        }
                     }
                 }
                 .listStyle(.sidebar)
                 .scrollContentBackground(.hidden)
                 .overlay {
                     if player.queue.isEmpty {
-                        ContentUnavailableView {
-                            Label("播放列表为空", systemImage: "list.bullet")
-                        } description: {
-                            Text("双击歌曲开始播放后，当前列表会出现在这里。")
-                        }
+                        emptyState
+                    } else if filteredQueue.isEmpty {
+                        noSearchResults
                     }
                 }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.thinMaterial)
+        .onChange(of: isPresented) { _, presented in
+            if !presented { searchText = "" }
+        }
     }
 
     private func scrollToCurrent(_ proxy: ScrollViewProxy) {
         guard let uid = player.currentTrack?.uid,
-              player.queue.contains(where: { $0.uid == uid }) else { return }
+              filteredQueue.contains(where: { $0.track.uid == uid }) else { return }
         proxy.scrollTo(uid, anchor: .center)
+    }
+
+    private var filteredQueue: [(index: Int, track: Track)] {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else {
+            return Array(player.queue.enumerated()).map { (index: $0.offset, track: $0.element) }
+        }
+        return player.queue.enumerated().compactMap { index, track in
+            let matches = track.displayTitle.localizedCaseInsensitiveContains(query)
+                || track.displayArtist.localizedCaseInsensitiveContains(query)
+                || track.displayAlbum.localizedCaseInsensitiveContains(query)
+            return matches ? (index: index, track: track) : nil
+        }
+    }
+
+    private var emptyState: some View {
+        ContentUnavailableView {
+            Label("播放列表为空", systemImage: "list.bullet")
+        } description: {
+            Text("双击歌曲开始播放后，当前列表会出现在这里。")
+        }
+    }
+
+    private var noSearchResults: some View {
+        ContentUnavailableView.search(text: searchText)
+    }
+
+    private func queueRow(index: Int, track: Track) -> some View {
+        NowPlayingQueueRow(index: index, track: track) {
+            player.play(list: player.queue, startAt: index)
+        }
+        .id(track.uid)
     }
 
     private func header(_ proxy: ScrollViewProxy) -> some View {
         HStack(spacing: 8) {
             Text("播放列表").font(.headline)
-            Text("\(player.queue.count) 首").font(.subheadline).foregroundStyle(.secondary)
+            Text(searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                 ? "\(player.queue.count) 首"
+                 : "\(filteredQueue.count) / \(player.queue.count) 首")
+                .font(.subheadline).foregroundStyle(.secondary)
             Spacer()
             Button("定位") { scrollToCurrent(proxy) }
                 .disabled(player.currentTrack == nil || player.queue.isEmpty)
@@ -68,6 +111,7 @@ private struct NowPlayingQueueRow: View {
     @Environment(\.openWindow) private var openWindow
     let index: Int
     let track: Track
+    let onPlay: () -> Void
 
     private var isCurrent: Bool { player.currentTrack?.uid == track.uid }
 
@@ -113,10 +157,10 @@ private struct NowPlayingQueueRow: View {
         }
         .contentShape(.rect)
         .onTapGesture(count: 2) {
-            player.play(list: player.queue, startAt: index)
+            onPlay()
         }
         .contextMenu {
-            Button("播放") { player.play(list: player.queue, startAt: index) }
+            Button("播放") { onPlay() }
             Button("下一首播放") { player.playNext(track) }
             QueueAddToPlaylistMenu(track: track)
             Divider()

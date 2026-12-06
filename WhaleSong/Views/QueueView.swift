@@ -5,15 +5,19 @@ import SwiftUI
 struct QueueView: View {
     @Environment(PlayerController.self) private var player
     @Binding var isPresented: Bool
+    @State private var searchText = ""
 
     var body: some View {
         ScrollViewReader { proxy in
             VStack(spacing: 0) {
                 header(proxy)
+                QueueSearchField(text: $searchText)
                 Divider()
                 Group {
                     if player.queue.isEmpty {
                         emptyState
+                    } else if filteredQueue.isEmpty {
+                        noSearchResults
                     } else {
                         queueList
                     }
@@ -37,13 +41,18 @@ struct QueueView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(nsColor: .underPageBackgroundColor))
+        .onChange(of: isPresented) { _, presented in
+            if !presented { searchText = "" }
+        }
     }
 
     private func header(_ proxy: ScrollViewProxy) -> some View {
         HStack(spacing: 8) {
             Text("播放列表")
                 .font(.headline)
-            Text("\(player.queue.count) 首")
+            Text(searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                 ? "\(player.queue.count) 首"
+                 : "\(filteredQueue.count) / \(player.queue.count) 首")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             Spacer()
@@ -57,9 +66,27 @@ struct QueueView: View {
         .padding(.vertical, 10)
     }
 
+    private var filteredQueue: [(index: Int, track: Track)] {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else {
+            return Array(player.queue.enumerated()).map { (index: $0.offset, track: $0.element) }
+        }
+        return player.queue.enumerated().compactMap { index, track in
+            let matches = track.displayTitle.localizedCaseInsensitiveContains(query)
+                || track.displayArtist.localizedCaseInsensitiveContains(query)
+                || track.displayAlbum.localizedCaseInsensitiveContains(query)
+            return matches ? (index: index, track: track) : nil
+        }
+    }
+
+    private var noSearchResults: some View {
+        ContentUnavailableView.search(text: searchText)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
     private func scrollToCurrent(_ proxy: ScrollViewProxy) {
         guard let uid = player.currentTrack?.uid,
-              player.queue.contains(where: { $0.uid == uid }) else { return }
+              filteredQueue.contains(where: { $0.track.uid == uid }) else { return }
         proxy.scrollTo(uid, anchor: .center)
     }
 
@@ -74,18 +101,30 @@ struct QueueView: View {
 
     private var queueList: some View {
         List {
-            ForEach(Array(player.queue.enumerated()), id: \.element.uid) { index, track in
-                QueueRowView(index: index, track: track)
-                    .id(track.uid)
-                    .listRowInsets(EdgeInsets(top: 6, leading: 18, bottom: 6, trailing: 6))
-            }
-            .onMove { source, destination in
-                player.moveQueueItems(from: source, to: destination)
+            if searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                ForEach(Array(player.queue.enumerated()), id: \.element.uid) { index, track in
+                    queueRow(index: index, track: track)
+                }
+                .onMove { source, destination in
+                    player.moveQueueItems(from: source, to: destination)
+                }
+            } else {
+                ForEach(filteredQueue, id: \.track.uid) { item in
+                    queueRow(index: item.index, track: item.track)
+                }
             }
             ListBottomSpacer()
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
+    }
+
+    private func queueRow(index: Int, track: Track) -> some View {
+        QueueRowView(index: index, track: track) {
+            player.play(list: player.queue, startAt: index)
+        }
+        .id(track.uid)
+        .listRowInsets(EdgeInsets(top: 6, leading: 18, bottom: 6, trailing: 6))
     }
 }
 
@@ -96,6 +135,7 @@ private struct QueueRowView: View {
     @Environment(\.openWindow) private var openWindow
     let index: Int
     let track: Track
+    let onPlay: () -> Void
 
     private var isCurrent: Bool { player.currentTrack?.uid == track.uid }
 
@@ -146,10 +186,10 @@ private struct QueueRowView: View {
         }
         .contentShape(.rect)
         .onTapGesture(count: 2) {
-            player.play(list: player.queue, startAt: index)
+            onPlay()
         }
         .contextMenu {
-            Button("播放") { player.play(list: player.queue, startAt: index) }
+            Button("播放") { onPlay() }
             Button("下一首播放") { player.playNext(track) }
             QueueAddToPlaylistMenu(track: track)
             Divider()
