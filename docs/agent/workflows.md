@@ -45,7 +45,7 @@ Xcode 打开 `WhaleSong.xcodeproj`，任意 `Views/*.swift` 末尾有 `#Preview`
 
 直接在 `WhaleSong/` 或 `WhaleSongTests/` 下新增/删除文件即可；Xcode 和 `xcodebuild` 会通过 synchronized folders 自动更新 target membership。
 
-不需要重新生成 `project.pbxproj`，也不要再引入旧的 `Tools/generate_project.py`。只有新增 target、资源例外、entitlement 或 build setting 时才修改工程文件。
+不需要重新生成 `project.pbxproj`，也不要再引入旧的工程生成脚本。只有新增 target、资源例外、entitlement 或 build setting 时才修改工程文件。
 
 ## 6. 本地化
 
