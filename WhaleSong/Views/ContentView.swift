@@ -15,6 +15,7 @@ struct ContentView: View {
     @Environment(NowPlayingController.self) private var nowPlaying
     @Environment(AudioSessionController.self) private var audioSession
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismissSearch) private var dismissSearch
 
     /// 进入播放界面时隐藏顶部工具栏、窗口标题和副标题，退出时恢复
     private func setPlaybackChromeHidden(_ hidden: Bool) {
@@ -88,6 +89,7 @@ struct ContentView: View {
         } detail: {
             HStack(spacing: 0) {
                 detailContent
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 if showQueue {
                     QueueView(isPresented: $showQueue)
                         .frame(width: 300)
@@ -179,6 +181,10 @@ struct ContentView: View {
             setPlaybackChromeHidden(true)
         }
         .onDisappear {
+            // 工具栏 .searchable 有焦点时直接关窗会触发 SwiftUI.BarAppearanceBridge
+            // 的 NSRangeException；关闭前主动结束搜索焦点。详见 decisions.md #36。
+            dismissSearch()
+            NSApp.keyWindow?.makeFirstResponder(nil)
             if savedChrome != nil {
                 setPlaybackChromeHidden(false)
             }

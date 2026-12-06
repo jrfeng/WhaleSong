@@ -7,7 +7,7 @@
   ```bash
   export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
   ```
-- 工程文件 `WhaleSong.xcodeproj` 由 `Tools/generate_project.py` 生成
+- 工程使用 Xcode synchronized folders：`WhaleSong/` 与 `WhaleSongTests/` 下的文件自动加入对应 target
 
 ## 2. 日常构建
 
@@ -27,7 +27,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
   -configuration Debug -derivedDataPath build/DiagDerived test
 ```
 
-- 当前 59 个用例，全绿才算完成
+- 当前 132 个用例，全绿才算完成
 - 只跑某个用例：
   ```bash
   ... test -only-testing:WhaleSongTests/SpectrumAnalyzerTests
@@ -43,11 +43,9 @@ Xcode 打开 `WhaleSong.xcodeproj`，任意 `Views/*.swift` 末尾有 `#Preview`
 
 ## 5. 新增/删除源文件
 
-```bash
-python3 Tools/generate_project.py
-```
+直接在 `WhaleSong/` 或 `WhaleSongTests/` 下新增/删除文件即可；Xcode 和 `xcodebuild` 会通过 synchronized folders 自动更新 target membership。
 
-脚本扫描 `WhaleSong/**/*.swift` 与 `WhaleSongTests/**/*.swift`，重建 `project.pbxproj` 与共享 scheme。**不跑会导致新文件不参与编译**。
+不需要重新生成 `project.pbxproj`，也不要再引入旧的工程生成脚本。只有新增 target、资源例外、entitlement 或 build setting 时才修改工程文件。
 
 ## 6. 本地化
 
@@ -76,14 +74,14 @@ git -c user.name="AI-Assistant" -c user.email="$(git config user.email)" commit 
 
 前置：`dev` 上功能完成、测试全绿、**用户明确同意发版**。
 
-版本号共有三处，发版时必须一起改：`Info.plist` 的两个字段，以及两份 README 顶部的 `version` 徽章（`README.md` 英文、`README.zh-Hans.md` 中文）。
+版本号的唯一来源是 Xcode build settings：`MARKETING_VERSION`（显示版本）和 `CURRENT_PROJECT_VERSION`（Build）。发版时同时更新这两项，以及两份 README 顶部的 `version` 徽章（`README.md` 英文、`README.zh-Hans.md` 中文）。`Info.plist` 通过 `$(MARKETING_VERSION)` / `$(CURRENT_PROJECT_VERSION)` 自动取值，不要再手写版本号。
 
 ```bash
 # 1) 合并 dev -> main
 git checkout main && git merge --no-ff dev
 
 # 2) 改版本号
-#    WhaleSong/Resources/Info.plist: CFBundleShortVersionString / CFBundleVersion
+#    WhaleSong.xcodeproj: MARKETING_VERSION / CURRENT_PROJECT_VERSION（Xcode General 页也可改）
 #    README.md / README.zh-Hans.md: version badge（badge/version-X.Y.Z-blue）
 
 # 3) 构建并确认版本
@@ -115,7 +113,7 @@ README 默认英文：`README.md`；中文版本为 `README.zh-Hans.md`。
 | 现象 | 原因 / 解法 |
 |---|---|
 | `external macro implementation type 'SwiftDataMacros...' could not be found` | 没设 `DEVELOPER_DIR`，或指向了 CLT |
-| 新加的文件报 `cannot find ... in scope` | 没跑 `generate_project.py` |
+| 新加的文件报 `cannot find ... in scope` | 文件不在 synchronized folder 内，或 Xcode 尚未刷新目录；确认路径后重开工程/重新构建，不要跑已删除的生成脚本 |
 | 侧栏展开动画末端抖动 | 根视图加了 `.frame(minWidth:)` 或全局 `.animation`；见 decisions.md |
 | 测试宿主进程残留 | `pkill -f "DerivedData.*WhaleSong.app"` |
 | 资料库看起来空了 | 检查 `~/Library/Application Support/WhaleSong/`；`StoreLocation` 会迁移旧目录 |

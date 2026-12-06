@@ -9,7 +9,7 @@
 |---|---|
 | 源语言 | `zh-Hans` |
 | 目标语言 | `en`、`zh-Hant`、`ja`、`de`、`fr`、`es`、`ko` |
-| 文案文件 | `WhaleSong/Resources/Localizable.xcstrings`（276 条，其中 8 条带复数） |
+| 文案文件 | `WhaleSong/Resources/Localizable.xcstrings`（280 条，其中 8 条带复数） |
 | plist 文案 | `WhaleSong/Resources/InfoPlist.xcstrings`（版权、`CFBundleName`、`CFBundleDisplayName`） |
 | 编译器提取 | `SWIFT_EMIT_LOC_STRINGS = YES` |
 | 语言切换 | 设置 →「通用」→ 语言，写入 `AppleLanguages`，**重启生效** |
@@ -18,11 +18,11 @@
 
 ## 2. 工程配置
 
-这些都由 `Tools/generate_project.py` 生成，**不要手改 `project.pbxproj`**：
+工程使用 synchronized folders，`WhaleSong/Resources` 下的 `.xcstrings` 会自动进入 Resources。工程级设置通过 Xcode 或 `project.pbxproj` 维护：
 
 - `developmentRegion = "zh-Hans"`，`knownRegions = (en, "zh-Hans", "zh-Hant", "ja", "de", "fr", "es", "ko", Base)`
 - `LOCALIZATION_PREFERS_STRING_CATALOGS = YES`
-- 两个 `.xcstrings` 在 Resources 阶段；工程里新增/移动它们时改脚本里的 `CATALOGS`
+- 两个 `.xcstrings` 保持在 `WhaleSong/Resources`；新增/移动资源文件通常无需改工程
 - `Info.plist` 显式写了 `CFBundleDevelopmentRegion = zh-Hans`
 
 ## 3. 写文案的六种情形
@@ -105,7 +105,7 @@ python3 Tools/check_localization.py --derived-data build/LocDerived
 
 1. 在 `Tools/translations/<lang>.json` 里按 `{"locale": "<lang>", "strings": {...}, "info": {...}}` 准备完整翻译
 2. 跑 `python3 Tools/apply_translation.py Tools/translations/<lang>.json`，同时写入两个 catalog
-3. `Tools/generate_project.py` 里把 `<lang>` 加进 `knownRegions`，重新生成工程
+3. 在 Xcode 工程的 `knownRegions` 或 target 的 Localizations 里加入 `<lang>`
 4. 把 `<lang>` 加入 `Tools/check_localization.py` 的 `TARGET_LANGUAGES`
 5. 构建 + 跑校验脚本；用 `-AppleLanguages '(<lang>)'` 启动 App 目检
 
@@ -131,5 +131,5 @@ python3 Tools/check_localization.py --derived-data build/LocDerived
 | `WhaleSong/Utilities/AppLanguage.swift` | 语言枚举、持久化、`AppleLanguages` 写入、重启 |
 | `WhaleSong/Views/SettingsView.swift` | 「通用」页的语言选择与重启提示 |
 | `Tools/check_localization.py` | 覆盖率 / 占位符 / key 漂移校验 |
-| `Tools/generate_project.py` | `developmentRegion`、`knownRegions`、catalog 打包 |
+| `project.pbxproj` | `developmentRegion`、`knownRegions`、资源例外 |
 | `WhaleSongTests/AppLanguageTests.swift` | 语言映射与持久化测试 |

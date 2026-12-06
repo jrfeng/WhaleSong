@@ -46,9 +46,10 @@
 - 曾实现粒子频谱（从频段位置发射、随机初始透明度、速度随强度），效果不好，已删除。
 - 设计思路保留在文档里，将来可重做。
 
-### 10. 数据迁移链
-- `StoreLocation` 会按 `NutMusic.store` → `MusicPlayer.store` 顺序迁移到 `WhaleSong.store`。
-- 改存储位置时保留这条迁移，避免老用户资料库变空。
+### 10. 数据存储位置
+- 资料库固定存放在 `~/Library/Application Support/WhaleSong/WhaleSong.store`。
+- 不再保留旧应用名目录的自动迁移链；正常启动不会读取或迁移旧目录。
+- 如未来确实需要迁移历史数据，应做一次性独立工具，不要放进正常启动路径。
 
 ### 11. 本地化
 - String Catalog（`Localizable.xcstrings`、`InfoPlist.xcstrings`）+ `String(localized:)`。
@@ -181,6 +182,14 @@
 - 分页不是只改 `List`：还会牵涉搜索下推、本地化排序一致性、跨页选中、播放全部/随机播放的完整列表语义、offset 分页在增删时的重复/漏项。
 - 若未来要做，先按 [performance.md](performance.md) 的列表分页方案评估，使用游标分页、数据库 predicate 和轻量 DTO，不要只做 UI 分页。
 - 当前仍保留全量 `@Query` 的「全部曲目」/歌单页，属于已知剩余项。
+
+### 36. 窗口关闭前清除工具栏搜索焦点
+- SwiftUI 工具栏 `.searchable` 搜索框有输入且仍是 first responder 时关闭窗口，会触发：
+  `Cannot remove an observer <SwiftUI.BarAppearanceBridge> for key path "displayMode" ... it is not registered as an observer`，崩溃类型为 `NSRangeException`。
+- 这是 SwiftUI 内部 `BarAppearanceBridge` 的工具栏 KVO 问题；最小 SwiftUI 工程可独立复现，不是 WhaleSong 业务代码造成的。
+- 当前规避：`ContentView.onDisappear` 先 `dismissSearch()`，再 `NSApp.keyWindow?.makeFirstResponder(nil)`。这一顺序实测可以避免崩溃。
+- 不要移除这段清理；也不要为了“更干净”把 `.searchable` 改成自定义搜索框或移动位置，除非重新完整验证「输入 → 中文组词 → 关闭窗口」。
+- `setPlaybackChromeHidden` 在隐藏工具栏前也会先 resign 搜索框，原因相同。
 
 ## 二、被否决 / 已撤销的方向（不要再提）
 

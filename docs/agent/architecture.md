@@ -11,7 +11,7 @@
 | 系统媒体中心 | MediaPlayer（`MPNowPlayingInfoCenter` / `MPRemoteCommandCenter`） |
 | 音频设备 / 音量 / 打断 | Core Audio HAL（macOS 无 `AVAudioSession`） |
 | 元数据 / 封面 | AVFoundation + 自写 FLAC `PICTURE` 解析 + 文件自定义图标（icns） |
-| 工程生成 | `Tools/generate_project.py` 手写 `project.pbxproj` |
+| 工程结构 | Xcode synchronized folders；`project.pbxproj` 只维护 target、build settings 和资源例外 |
 
 无第三方依赖。
 
@@ -94,7 +94,7 @@ Utilities/        无状态工具与轻量协调器
 | 歌单/文件夹排序偏好 | `Playlist.usesDefaultOrder/sortKeyRaw/sortAscending`、`LibraryFolder.sortKeyRaw/sortAscending`（SwiftData） |
 | 固定选项卡排序偏好 | `UserDefaults`：`trackSort.<selection.id>.key` / `.ascending` |
 
-旧版本（NutMusic / MusicPlayer）的资料库由 `StoreLocation.migrateLegacyStoreIfNeeded` 一次性搬入新目录。
+资料库固定读取 `~/Library/Application Support/WhaleSong/WhaleSong.store`；不再读取旧应用目录。
 
 ## 7. 本地化
 
@@ -114,7 +114,6 @@ Utilities/        无状态工具与轻量协调器
 | `WhaleSong/Services/PlayerController.swift` | 播放核心（最复杂的文件） |
 | `WhaleSong/Services/LibraryImporter.swift` | 导入/重扫/去重/丢失标记 |
 | `WhaleSong/Utilities/StoreLocation.swift` | 路径与迁移 |
-| `Tools/generate_project.py` | 工程生成（新增文件必须重跑） |
 | `Tools/check_platform_boundaries.py` | 检查共享核心是否引入 macOS 专属模块 |
 
 

@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-![version](https://img.shields.io/badge/version-0.4.11-blue)
+![version](https://img.shields.io/badge/version-0.4.12-blue)
 ![required](https://img.shields.io/badge/required-macOS14+-blue)
 ![license](https://img.shields.io/badge/license-GPL--3.0-blue)
 
@@ -113,11 +113,7 @@ cd WhaleSong
 open build/WhaleSong.app
 ```
 
-也可以直接用 Xcode 打开 `WhaleSong.xcodeproj`，选 `WhaleSong` scheme 后 `⌘R`。工程文件由 `Tools/generate_project.py` 生成，新增源文件后需要重新跑一次：
-
-```bash
-python3 Tools/generate_project.py
-```
+也可以直接用 Xcode 打开 `WhaleSong.xcodeproj`，选 `WhaleSong` scheme 后 `⌘R`。工程使用 Xcode synchronized folders，`WhaleSong/` 和 `WhaleSongTests/` 下新增的文件会自动加入对应 target，不需要重新生成工程。
 
 跑测试：
 

@@ -705,7 +705,7 @@ final class PlayerController {
         let order = Dictionary(
             uniqueKeysWithValues: uniqueIDs.enumerated().map { ($0.element, $0.offset) }
         )
-        var restored = fetched.sorted {
+        let restored = fetched.sorted {
             (order[$0.uid] ?? .max) < (order[$1.uid] ?? .max)
         }
         syncMissingStatus(in: restored)
