@@ -86,7 +86,7 @@ Utilities/        无状态工具与轻量协调器
 | 数据 | 位置 |
 |---|---|
 | 资料库 | `~/Library/Application Support/WhaleSong/WhaleSong.store`（SwiftData SQLite） |
-| 队列/进度/音量/循环/随机 | `UserDefaults`：`player.queue.trackIDs`、`player.currentTrackPath`、`player.lastPosition`、`player.volume`、`player.repeatMode`、`player.shuffle` |
+| 队列/当前曲目/音量/循环/随机 | `UserDefaults`：`player.queue.trackIDs`、`player.currentTrackID`、`player.currentTrackPath`、`player.volume`、`player.repeatMode`、`player.shuffle` |
 | 系统媒体中心开关 | `nowPlaying.enabled` |
 | 频谱样式 | `player.spectrumStyle` |
 | 界面语言 | `app.language` + Foundation 的 `AppleLanguages`（重启生效） |

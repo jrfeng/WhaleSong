@@ -167,10 +167,10 @@ for track in folder.tracks { track.exists ... }
 - 只查队列 UUID，不 fetch 全库
 - 先完成卷路径重映射，再恢复
 - 当前曲目优先按 `currentTrackID`，旧版本回退到路径
-- 恢复位置会 `seek`，并做 `max(0, min(position, duration))`
-- 播放进度：暂停、seek、播放中每 5 秒保存
+- 冷启动只恢复队列和当前曲目，播放进度固定从 0 开始
+- 不保存、不恢复播放位置；不要重新引入 `seek` 恢复进度，除非重新评估播放稳定性
 
-不要改回“全表 fetch 后按 ids 过滤”，也不要只恢复 `currentTime` 而不 seek。
+不要改回“全表 fetch 后按 ids 过滤”。
 
 ## 5. UI 侧的当前策略
 

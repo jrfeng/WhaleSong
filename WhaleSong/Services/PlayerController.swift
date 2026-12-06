@@ -29,8 +29,6 @@ final class PlayerController {
     private var timeObserverToken: Any?
     private var itemFailureObserver: NSObjectProtocol?
     private var lastExistenceCheck = Date.distantPast
-    private var lastPositionPersist = Date.distantPast
-    private var isRestoringPosition = false
     private var isSeeking = false
     /// 「下一首播放」指定的一次性曲目
     private var queuedNextTrackID: UUID?
@@ -49,7 +47,6 @@ final class PlayerController {
     private static let queueKey = "player.queue.trackIDs"
     private static let currentIDKey = "player.currentTrackID"
     private static let currentPathKey = "player.currentTrackPath"
-    private static let positionKey = "player.lastPosition"
     private static let volumeKey = "player.volume"
     private static let repeatKey = "player.repeatMode"
     private static let shuffleKey = "player.shuffle"
@@ -87,7 +84,6 @@ final class PlayerController {
         guard isPlaying else { return }
         player.pause()
         isPlaying = false
-        persistPlaybackPosition()
         updateSpectrumActivity()
         notifyPlaybackObserver()
     }
@@ -108,7 +104,6 @@ final class PlayerController {
         if isPlaying {
             player.pause()
             isPlaying = false
-            persistPlaybackPosition()
             updateSpectrumActivity()
             notifyPlaybackObserver()
         } else {
@@ -174,7 +169,6 @@ final class PlayerController {
             Task { @MainActor in
                 self?.isSeeking = false
                 self?.currentTime = seconds
-                self?.persistPlaybackPosition()
                 self?.playbackRevision &+= 1
                 self?.notifyPlaybackObserver()
             }
@@ -611,7 +605,7 @@ final class PlayerController {
         timeObserverToken = player.addPeriodicTimeObserver(forInterval: interval, queue: .main) { [weak self] time in
             let seconds = time.isValid && time.seconds.isFinite ? max(time.seconds, 0) : nil
             Task { @MainActor in
-                guard let self, !self.isSeeking, !self.isRestoringPosition else { return }
+                guard let self, !self.isSeeking else { return }
                 if self.isPlaying, let track = self.currentTrack {
                     let now = Date()
                     if now.timeIntervalSince(self.lastExistenceCheck) >= 1.0 {
@@ -625,11 +619,6 @@ final class PlayerController {
                 }
                 if let seconds {
                     self.currentTime = seconds
-                    if self.isPlaying,
-                       Date().timeIntervalSince(self.lastPositionPersist) >= 5 {
-                        self.lastPositionPersist = .now
-                        self.persistPlaybackPosition()
-                    }
                     self.notifyPlaybackObserver()
                 }
             }
@@ -660,28 +649,21 @@ final class PlayerController {
     private func persistQueue() {
         let ids = queue.map { $0.uid.uuidString }
         defaults.set(ids, forKey: Self.queueKey)
-        if currentTrack != nil {
-            persistPlaybackPosition()
+        if let track = currentTrack {
+            defaults.set(track.uid.uuidString, forKey: Self.currentIDKey)
+            defaults.set(track.filePath, forKey: Self.currentPathKey)
         } else {
-            // 当前曲目为空时清掉旧路径和旧位置，避免下次启动恢复出幽灵曲目。
+            // 当前曲目为空时清掉旧路径，避免下次启动恢复出幽灵曲目。
             defaults.removeObject(forKey: Self.currentIDKey)
             defaults.removeObject(forKey: Self.currentPathKey)
-            defaults.removeObject(forKey: Self.positionKey)
         }
-    }
-
-    /// 保存当前曲目的身份和播放位置；身份优先用 UUID，路径只做兼容兜底。
-    private func persistPlaybackPosition() {
-        guard let track = currentTrack else { return }
-        defaults.set(track.uid.uuidString, forKey: Self.currentIDKey)
-        defaults.set(track.filePath, forKey: Self.currentPathKey)
-        let position = currentTime.isFinite ? max(0, currentTime) : 0
-        defaults.set(position, forKey: Self.positionKey)
     }
 
     /// 冷启动时恢复上次的播放队列（不自动播放）
     func restoreLastSession() {
         guard queue.isEmpty else { return }
+        // 进度恢复已移除；清掉旧版本留下的位置，避免将来重新启用时误用旧值。
+        defaults.removeObject(forKey: "player.lastPosition")
         let raw = defaults.stringArray(forKey: Self.queueKey) ?? []
         guard !raw.isEmpty else { return }
         let ids = raw.compactMap { UUID(uuidString: $0) }
@@ -729,22 +711,9 @@ final class PlayerController {
             if track.exists {
                 currentTrack = track
                 duration = track.duration
-                let rawPosition = defaults.double(forKey: Self.positionKey)
-                currentTime = rawPosition.isFinite
-                    ? max(0, min(rawPosition, duration))
-                    : 0
+                currentTime = 0
                 let item = makeItem(for: track.fileURL)
                 player.replaceCurrentItem(with: item)
-                isRestoringPosition = true
-                player.seek(
-                    to: CMTime(seconds: currentTime, preferredTimescale: 600),
-                    toleranceBefore: .zero,
-                    toleranceAfter: .zero
-                ) { [weak self] _ in
-                    Task { @MainActor in
-                        self?.isRestoringPosition = false
-                    }
-                }
                 player.volume = Float(volume)
                 player.isMuted = isMuted
             }

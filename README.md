@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-Hans.md) | English
 
-![version](https://img.shields.io/badge/version-0.4.12-blue)
+![version](https://img.shields.io/badge/version-0.4.13-blue)
 ![required](https://img.shields.io/badge/required-macOS14+-blue)
 ![license](https://img.shields.io/badge/license-GPL--3.0-blue)
 
@@ -57,7 +57,7 @@ Requires macOS 14 or later.
 - Right-click a track and choose “Play Next” to queue it right after the current song
 - Floating player bar with progress, volume, mute, and favorite — content scrolls behind the glass
 - Queue sidebar: inspect, clear, remove, drag to reorder, jump to the current song, double-click to play
-- Restores the last queue and playback position on launch (without auto-playing)
+- Restores the last queue and current track on launch, starting from 0 (without auto-playing)
 
 **Now Playing**
 
@@ -126,7 +126,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 ## Data and privacy
 
 - Library: `~/Library/Application Support/WhaleSong/WhaleSong.store` (SwiftData SQLite)
-- Preferences (volume, repeat, shuffle, last playback position, interface language): system `UserDefaults`
+- Preferences (volume, repeat, shuffle, interface language): system `UserDefaults`
 - No network access, no accounts, no telemetry; artwork is read from the files themselves
 
 ## Known limitations
