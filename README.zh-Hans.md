@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-![version](https://img.shields.io/badge/version-0.4.13-blue)
+![version](https://img.shields.io/badge/version-0.4.14-blue)
 ![required](https://img.shields.io/badge/required-macOS14+-blue)
 ![license](https://img.shields.io/badge/license-GPL--3.0-blue)
 
@@ -138,6 +138,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 - iCloud 云端文件下载没有百分比进度（系统不提供）
 - 歌曲列表暂未做分页或懒加载，曲目数量特别大的歌单或音乐文件夹在打开、搜索、排序时可能出现卡顿
 - 网络卷支持仍属实验性功能，尚未经过完整测试。App 不直接实现 SMB/WebDAV 协议，而是依赖 macOS 通过 Finder 挂载的卷；建议先备份资料库再使用
+- 个别高码率 Ogg/Vorbis 文件在冷启动后、首次播放前立即 seek，可能出现短暂反复静音；先播放再 seek 可避开。这是 AVFoundation 的 Ogg/Vorbis 限制，不是文件损坏
 - 未做 App Store 沙盒与公证
 
 ## 相关链接

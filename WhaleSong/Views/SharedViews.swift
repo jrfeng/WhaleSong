@@ -246,6 +246,66 @@ struct GlassPanelSurface: ViewModifier {
     }
 }
 
+/// 进度条只在松手时 seek；拖动过程中只更新本地位置，避免连续 seek。
+struct SeekSlider: View {
+    let currentTime: Double
+    let duration: Double
+    var onEditingChanged: ((Bool) -> Void)?
+    let onSeek: (Double) -> Void
+
+    @Binding var scrubTime: Double?
+    @State private var isScrubbing = false
+
+    init(
+        currentTime: Double,
+        duration: Double,
+        scrubTime: Binding<Double?>,
+        onEditingChanged: ((Bool) -> Void)? = nil,
+        onSeek: @escaping (Double) -> Void
+    ) {
+        self.currentTime = currentTime
+        self.duration = duration
+        self._scrubTime = scrubTime
+        self.onEditingChanged = onEditingChanged
+        self.onSeek = onSeek
+    }
+
+    var body: some View {
+        Slider(
+            value: Binding(
+                get: { scrubTime ?? currentTime },
+                set: { newValue in
+                    guard isScrubbing else { return }
+                    scrubTime = newValue
+                }
+            ),
+            in: 0...max(duration, 1),
+            onEditingChanged: { editing in
+                if editing {
+                    isScrubbing = true
+                    scrubTime = currentTime
+                } else {
+                    isScrubbing = false
+                    if let target = scrubTime {
+                        if abs(target - currentTime) < 0.05 {
+                            scrubTime = nil
+                        } else {
+                            onSeek(target)
+                        }
+                    }
+                }
+                onEditingChanged?(editing)
+            }
+        )
+        .onChange(of: currentTime) { _, newValue in
+            guard !isScrubbing, let target = scrubTime else { return }
+            if abs(newValue - target) < 0.25 {
+                scrubTime = nil
+            }
+        }
+    }
+}
+
 #Preview("封面占位") {
     HStack(spacing: 16) {
         ArtworkImage(data: nil, size: 96, title: "Whale Song")

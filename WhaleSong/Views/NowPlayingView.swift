@@ -22,6 +22,7 @@ struct NowPlayingView: View {
     @State private var closeHideTask: Task<Void, Never>?
     @State private var controlsVisible = true
     @State private var controlsHideTask: Task<Void, Never>?
+    @State private var scrubTime: Double?
     @AppStorage(SpectrumStyle.defaultsKey) private var spectrumStyleRaw = SpectrumStyle.defaultStyle.rawValue
     @AppStorage(ArtworkPlaceholderStyle.defaultsKey) private var placeholderStyleRaw =
         ArtworkPlaceholderStyle.defaultStyle.rawValue
@@ -453,18 +454,16 @@ struct NowPlayingView: View {
 
     private var progressBar: some View {
         HStack(spacing: 10) {
-            Text(TimeFormatting.string(player.currentTime))
+            Text(TimeFormatting.string(scrubTime ?? player.currentTime))
                 .font(.caption)
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
                 .frame(width: 44, alignment: .trailing)
 
-            Slider(
-                value: Binding(
-                    get: { player.currentTime },
-                    set: { player.seek($0) }
-                ),
-                in: 0...max(player.duration, 1),
+            SeekSlider(
+                currentTime: player.currentTime,
+                duration: player.duration,
+                scrubTime: $scrubTime,
                 onEditingChanged: { editing in
                     // 拖拽期间不要隐藏控制区；松手后重新开始 5 秒计时。
                     if editing {
@@ -472,7 +471,8 @@ struct NowPlayingView: View {
                     } else {
                         revealControls()
                     }
-                }
+                },
+                onSeek: { player.seek($0) }
             )
 
             Text(TimeFormatting.string(player.duration))
