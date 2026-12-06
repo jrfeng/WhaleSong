@@ -31,11 +31,7 @@ Whale Song（鲸歌）：macOS 本地音乐播放器，SwiftUI + SwiftData + AVF
    DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild ...
    ```
    否则 SwiftData / SwiftUI 宏会报 `external macro implementation type ... could not be found`。
-2. **新增或删除 `WhaleSong/`、`WhaleSongTests/` 下的源文件后，必须重新生成工程**：
-   ```bash
-   python3 Tools/generate_project.py
-   ```
-   `project.pbxproj` 是脚本生成的，不是 Xcode 自动维护的。
+2. **工程使用 Xcode synchronized folders**：`WhaleSong/`、`WhaleSongTests/` 是同步目录，新增/删除源文件会自动加入对应 target，不需要重新生成 `project.pbxproj`。只有新增 target、资源例外、entitlement 或 build setting 时才改工程文件。
 3. **分支约定**：日常开发在 `dev`，**`dev` 的推送由代理自行决定**；`main` 只在发版时合并，**合并前必须得到用户明确同意**。
 4. **AI 提交身份**：提交时用 `git -c user.name="AI-Assistant" -c user.email="$(git config user.email)" commit -m "…"`。`user.name` 固定为 `"AI-Assistant"`，`user.email` 保持仓库已有邮箱；不要改全局/仓库配置，也不要把邮箱写死。
 5. **UI 用原生 SwiftUI**：`NavigationSplitView`、`List(selection:)`、`Form`、工具栏、SF Symbols。不要自绘图标、不要彩色渐变占位图（用户明确要求过）。
@@ -57,8 +53,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
   xcodebuild -project WhaleSong.xcodeproj -scheme WhaleSong \
   -configuration Debug -derivedDataPath build/DiagDerived test
 
-# 重新生成工程
-python3 Tools/generate_project.py
+# 新增源文件无需命令；Xcode 和 xcodebuild 会自动扫描同步目录
 
 # 平台边界：共享核心不能引入 AppKit / Core Audio HAL 等
 python3 Tools/check_platform_boundaries.py
@@ -72,7 +67,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 
 - [ ] `./build.sh` 成功，`build/WhaleSong.app` 能启动
 - [ ] `xcodebuild test` 全绿（当前 132 个）
-- [ ] 新增/删除源文件后跑过 `generate_project.py`
+- [ ] 新增/删除源文件无需改工程；必要时确认同步目录已生效
 - [ ] 新增代码是否跨平台；macOS 专属 API 是否已隔离，或已在汇报中说明平台限制
 - [ ] 共享核心改动后跑过 `python3 Tools/check_platform_boundaries.py`
 - [ ] 没有引入全局 `.animation` / 根视图固定尺寸（会复现侧栏抖动）
@@ -92,7 +87,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 | `WhaleSong/Utilities/` | 格式化、存储位置、窗口重建、播放条高度、打开文件协调、语言 |
 | `WhaleSong/Resources/` | `Info.plist`、`AppIcon.icns`、String Catalogs |
 | `WhaleSongTests/` | 13 个测试文件、132 个用例 |
-| `Tools/` | 工程生成、图标绘制、音频 tap 探针 |
+| `Tools/` | 图标绘制、音频 tap 探针、校验脚本 |
 | `docs/agent/` | 这套代理文档 |
 
 ## 7. 与用户协作
