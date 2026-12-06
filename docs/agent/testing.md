@@ -8,7 +8,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
   -configuration Debug -derivedDataPath build/DiagDerived test
 ```
 
-当前 **97 个用例，全绿**。测试宿主是 App 本体，跑完可能残留进程：
+当前 **132 个用例，全绿**。测试宿主是 App 本体，跑完可能残留进程：
 
 ```bash
 pkill -9 -f "DerivedData.*WhaleSong.app/Contents/MacOS" 2>/dev/null
@@ -18,7 +18,7 @@ pkill -9 -f "DerivedData.*WhaleSong.app/Contents/MacOS" 2>/dev/null
 
 | 文件 | 用例数 | 覆盖 |
 |---|---|---|
-| `PlayerControllerTests.swift` | 11 | 队列构建、随机、循环、会话恢复、进度回写 |
+| `PlayerControllerTests.swift` | 11 | 队列构建、随机、循环、会话恢复（不恢复播放进度） |
 | `LibraryImporterTests.swift` | 16 | WAV 导入、按路径去重、重扫、丢失标记、元数据、封面配色提取 |
 | `LibraryActionsTests.swift` | 16 | 歌单增删改、曲目删除清理引用、筛选/排序 |
 | `NowPlayingTests.swift` | 9 | 正在播放元数据字典、发布/暂停、命令判定 |

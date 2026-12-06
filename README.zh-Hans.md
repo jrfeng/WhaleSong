@@ -57,7 +57,7 @@ xattr -dr com.apple.quarantine /Applications/WhaleSong.app
 - 曲目右键「下一首播放」：插到当前曲目之后，下一次切歌优先播它
 - 底部悬浮播放条：进度、音量、静音、收藏，内容从毛玻璃下滚过
 - 播放列表侧栏：查看、清空、移除、拖拽排序、定位到正在播放、双击切歌
-- 冷启动恢复上次的队列和进度（不自动播放）
+- 冷启动恢复上次的队列和当前曲目，从 0 秒开始（不自动播放）
 
 **播放界面**
 
@@ -126,7 +126,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 ## 数据与隐私
 
 - 资料库：`~/Library/Application Support/WhaleSong/WhaleSong.store`（SwiftData SQLite）
-- 偏好（音量、循环、随机、上次播放进度、界面语言）：系统 `UserDefaults`
+- 偏好（音量、循环、随机、界面语言）：系统 `UserDefaults`
 - 不联网、无账号、无遥测；封面只读文件里自带的
 
 ## 已知限制
