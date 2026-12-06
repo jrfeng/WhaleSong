@@ -138,6 +138,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 - iCloud downloads show no percentage progress (the system doesn't provide one)
 - The track list is not paginated or lazily loaded; very large playlists or music folders may lag when opening, searching, or sorting
 - Network volume support is experimental and has not been fully tested. The app does not implement SMB/WebDAV itself; it relies on volumes mounted by macOS via Finder. Back up your library first
+- Some high-bitrate Ogg/Vorbis files can produce brief, repeated audio dropouts if you seek immediately after launch, before the first playback. Playing first and then seeking avoids the issue; this is an AVFoundation Ogg/Vorbis limitation, not file corruption
 - Not sandboxed or notarized for the App Store
 
 ## Links

@@ -191,6 +191,13 @@
 - 不要移除这段清理；也不要为了“更干净”把 `.searchable` 改成自定义搜索框或移动位置，除非重新完整验证「输入 → 中文组词 → 关闭窗口」。
 - `setPlaybackChromeHidden` 在隐藏工具栏前也会先 resign 搜索框，原因相同。
 
+### 37. 高码率 Ogg/Vorbis 的首次 seek 限制
+- 现象：冷启动后、首次播放前立即 seek，个别高码率 Ogg/Vorbis 文件会反复出现短暂静音；先播放再 seek 正常。
+- 已排除：频谱 tap（不挂 tap 仍复现）、文件大小/码率本身（60 MB、1.7 Mbps 的 FLAC 正常）、低码率 OGG（107 kbps 正常）、Ogg 容器/编码器结构（重新编码到 288 kbps 仍复现）。
+- 结论：这是 AVFoundation 对高码率 Vorbis 的首次播放前 seek 路径限制，不是 WhaleSong 的 seek 状态机或 UI 问题。
+- 不要再用“延迟 seek / 播放后二次 seek / 使用实时进度二次 seek”等时序补丁；已实验均无效，且会引入额外跳变。
+- 可选规避：先播放再 seek；或对问题 OGG 使用低码率/无损播放缓存；或换独立 Ogg/Vorbis 解码路径（成本高）。
+
 ## 二、被否决 / 已撤销的方向（不要再提）
 
 | 方向 | 原因 |
