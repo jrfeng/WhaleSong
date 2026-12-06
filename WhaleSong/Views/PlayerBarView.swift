@@ -8,6 +8,7 @@ struct PlayerBarView: View {
 
     /// 播放条可用宽度（右侧栏展开时会变窄，布局随之收紧）
     @State private var isCompact = false
+    @State private var scrubTime: Double?
 
     /// 紧凑布局用滞回阈值：窄于 680 进入、宽于 740 退出，避免宽度连续变化时来回抖动
     private static let compactEnterWidth: CGFloat = 680
@@ -143,18 +144,17 @@ struct PlayerBarView: View {
 
     private var progressBar: some View {
         HStack(spacing: 8) {
-            Text(TimeFormatting.string(player.currentTime))
+            Text(TimeFormatting.string(scrubTime ?? player.currentTime))
                 .font(.caption)
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
                 .frame(width: isCompact ? 36 : 44, alignment: .trailing)
 
-            Slider(
-                value: Binding(
-                    get: { player.currentTime },
-                    set: { player.seek($0) }
-                ),
-                in: 0...max(player.duration, 1)
+            SeekSlider(
+                currentTime: player.currentTime,
+                duration: player.duration,
+                scrubTime: $scrubTime,
+                onSeek: { player.seek($0) }
             )
             .disabled(player.currentTrack == nil)
 
