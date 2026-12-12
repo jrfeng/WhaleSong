@@ -4,6 +4,7 @@ import SwiftUI
 /// 占满窗口的「正在播放」界面：点击底部播放条封面进入
 struct NowPlayingView: View {
     @Environment(PlayerController.self) private var player
+    @Environment(\.scenePhase) private var scenePhase
     @Binding var isPresented: Bool
     @State private var showQueue = false
     
@@ -26,6 +27,8 @@ struct NowPlayingView: View {
     @AppStorage(SpectrumStyle.defaultsKey) private var spectrumStyleRaw = SpectrumStyle.defaultStyle.rawValue
     @AppStorage(ArtworkPlaceholderStyle.defaultsKey) private var placeholderStyleRaw =
         ArtworkPlaceholderStyle.defaultStyle.rawValue
+
+    private var sceneIsActive: Bool { scenePhase == .active }
 
     private var accentColor: Color {
         auroraPalette.first ?? .accentColor
@@ -140,7 +143,9 @@ struct NowPlayingView: View {
         .onAppear {
             updateAuroraPalette()
             backdropImage = player.currentTrack?.artworkData.flatMap(NSImage.init(data:))
-            player.startSpectrumTap()
+            if sceneIsActive {
+                player.startSpectrumTap()
+            }
 
             let mainWindow = NSApp.windows.first { $0.identifier?.rawValue.hasPrefix("main") == true }
             mainWindow?.acceptsMouseMovedEvents = true
@@ -179,6 +184,22 @@ struct NowPlayingView: View {
 
             revealCloseButton()
             revealControls()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            switch phase {
+            case .active:
+                guard isPresented else { return }
+                player.startSpectrumTap()
+                revealControls()
+            case .inactive, .background:
+                player.stopSpectrumTap()
+                controlsHideTask?.cancel()
+                controlsHideTask = nil
+                closeHideTask?.cancel()
+                closeHideTask = nil
+            @unknown default:
+                break
+            }
         }
         .onDisappear {
             player.stopSpectrumTap()
@@ -251,8 +272,17 @@ struct NowPlayingView: View {
                     .blur(radius: 80)
                     .opacity(0.35)
             }
-            Rectangle()
-                .fill(.ultraThinMaterial)
+            // 全屏 Material 在 Mission Control 的窗口快照中会持续重采样并闪烁，
+            // 用静态半透明渐变替代，保留模糊封面与极光的层次感。
+            LinearGradient(
+                colors: [
+                    .black.opacity(0.25),
+                    .white.opacity(0.06),
+                    .black.opacity(0.2)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
             auroraGlow
         }
     }
@@ -260,7 +290,7 @@ struct NowPlayingView: View {
     /// 双层反向旋转的极光，让背景持续流动
     private var auroraGlow: some View {
         ZStack {
-            TimelineView(.animation(minimumInterval: 1.0 / 24.0)) { context in
+            TimelineView(.animation(minimumInterval: 1.0 / 24.0, paused: !sceneIsActive)) { context in
                 let time = context.date.timeIntervalSinceReferenceDate
                 let angle = Angle.degrees((time * 9).truncatingRemainder(dividingBy: 360))
                 AngularGradient(
@@ -279,7 +309,7 @@ struct NowPlayingView: View {
                 .opacity(0.55)
             }
 
-            TimelineView(.animation(minimumInterval: 1.0 / 24.0)) { context in
+            TimelineView(.animation(minimumInterval: 1.0 / 24.0, paused: !sceneIsActive)) { context in
                 let time = context.date.timeIntervalSinceReferenceDate
                 let angle = Angle.degrees(-(time * 5).truncatingRemainder(dividingBy: 360))
                 AngularGradient(
@@ -339,7 +369,7 @@ struct NowPlayingView: View {
                                     analyzer: analyzer,
                                     palette: auroraPalette,
                                     side: artSide,
-                                    isActive: player.currentTrack != nil
+                                    isActive: player.currentTrack != nil && sceneIsActive
                                 )
                             }
                         }
@@ -356,7 +386,7 @@ struct NowPlayingView: View {
                                 analyzer: analyzer,
                                 palette: auroraPalette,
                                 style: currentStyle,
-                                isActive: player.currentTrack != nil
+                                isActive: player.currentTrack != nil && sceneIsActive
                             )
                         } else {
                             Color.clear

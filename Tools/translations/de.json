@@ -278,7 +278,8 @@
     "暂停": "Pausieren",
     "上一曲": "Vorheriger Titel",
     "下一曲": "Nächster Titel",
-    "顺序播放": "In Reihenfolge"
+    "顺序播放": "In Reihenfolge",
+    "清除搜索": "Suche löschen"
   },
   "plurals": {
     "%lld 声道": {
