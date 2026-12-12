@@ -272,8 +272,17 @@ struct NowPlayingView: View {
                     .blur(radius: 80)
                     .opacity(0.35)
             }
-            Rectangle()
-                .fill(.ultraThinMaterial)
+            // 全屏 Material 在 Mission Control 的窗口快照中会持续重采样并闪烁，
+            // 用静态半透明渐变替代，保留模糊封面与极光的层次感。
+            LinearGradient(
+                colors: [
+                    .black.opacity(0.25),
+                    .white.opacity(0.06),
+                    .black.opacity(0.2)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
             auroraGlow
         }
     }
